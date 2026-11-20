@@ -1,8 +1,16 @@
 import streamlit as st
 from datetime import datetime
+from backend.database import Database
+from backend.orchestrator import Orchestrator
 
 st.set_page_config(page_title="Orbitx Dashboard", page_icon="✦", layout="wide", initial_sidebar_state="expanded")
+@st.cache_resource
+def get_backend_services():
+    database = Database()
+    orchestrator = Orchestrator()
+    return database, orchestrator
 
+database, orchestrator = get_backend_services()
 # نقرأ سمة Streamlit نفسها (وليس تفضيل نظام التشغيل) حتى يتغير التطبيق
 # عندما يختار المستخدم Light أو Dark من قائمة Streamlit.
 try:
@@ -15,7 +23,7 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 :root { --bg:#08111f; --panel:#101d30; --panel2:#14253b; --line:#223751; --text:#f2f6ff; --muted:#91a4bf; --cyan:#61d9ff; --purple:#9b8cff; --green:#59df9a; --sidebar:#0b1728; --input:#122238; --input-border:#2b4664; }
 * { font-family:'Cairo', sans-serif; }
-.stApp { background: radial-gradient(circle at 80% 0%, #132b4b 0, var(--bg) 38%); color:var(--text); }
+.stApp { background: radial-gradient(circle at 80% ,0%, #132b4b 0, var(--bg) 38%); color:var(--text); }
 [data-testid="stSidebar"] { background:#0b1728; border-right:1px solid var(--line); }
 [data-testid="stSidebar"] * { direction:rtl; text-align:right; }
 .block-container { padding:2rem 3rem 3rem; max-width:1500px; }
@@ -114,19 +122,15 @@ with st.sidebar:
     page = st.radio("التنقل", ["نظرة عامة", "الوكلاء", "المهام", "التقارير"], label_visibility="collapsed")
     st.divider()
     st.markdown("**حالة النظام**")
-    st.success("جميع الأنظمة تعمل")
-    st.caption("آخر تحديث: منذ دقيقتين")
+    st.info("Backend متصل · نموذج الذكاء الاصطناعي غير مهيأ")
+    st.caption("حالة الاتصال بقاعدة البيانات والـ Backend")
 
 st.markdown("""<div class='hero rtl'><div class='eyebrow'>لوحة قيادة المشروع · الثلاثاء 17 نوفمبر 2026</div><h1>مرحبًا بك في Orbitx 👋</h1><div class='sub'>تابع أداء الوكلاء، أدر المهام، وحوّل المعرفة إلى نتائج قابلة للتطبيق.</div></div>""", unsafe_allow_html=True)
 
-# بيانات Demo مؤقتة؛ يستبدلها فريق الـ Backend لاحقًا بطلبات API أو قاعدة بيانات.
-if "task_history" not in st.session_state:
-    st.session_state.task_history = [
-        {"task": "تحليل سوق أدوات الذكاء الاصطناعي", "status": "قيد التنفيذ", "date": "اليوم", "report": "مسودة تحليل أولية"},
-        {"task": "إعداد التقرير الأسبوعي", "status": "مكتملة", "date": "أمس", "report": "التقرير الأسبوعي جاهز"},
-    ]
 if "active_task" not in st.session_state:
     st.session_state.active_task = ""
+
+runs = database.get_recent_runs(100)
 
 if page == "نظرة عامة":
     # 3) إدخال المهمة البحثية وتشغيلها
@@ -135,51 +139,126 @@ if page == "نظرة عامة":
         research_task = st.text_area("اكتب المهمة البحثية", placeholder="مثال: حلّل أحدث اتجاهات وكلاء الذكاء الاصطناعي واكتب أهم الفرص والتحديات...", height=90, label_visibility="visible")
         submitted = st.form_submit_button("🚀 بدء تنفيذ المهمة", use_container_width=True)
     if submitted:
-        if research_task.strip():
-            st.session_state.active_task = research_task.strip()
-            st.session_state.task_history.insert(0, {"task": research_task.strip(), "status": "قيد التنفيذ", "date": "الآن", "report": "بانتظار اكتمال الوكلاء"})
-            st.success("تم إنشاء المهمة وبدء توزيعها على الوكلاء — هذه محاكاة مؤقتة حتى يتم ربط الـ Backend.")
+        if not research_task.strip():
+            st.warning("اكتبي المهمة البحثية أولًا.")
         else:
-            st.warning("اكتب المهمة البحثية أولًا.")
-    st.markdown("</div>", unsafe_allow_html=True)
+            try:
+                with st.spinner("يعمل ORBITX على تنفيذ المهمة..."):
+                    result = orchestrator.run(research_task.strip())
+                    result["task"] = research_task.strip()
+                    run_id = database.save_run(result)
 
-    # 2) وكلاء ORBTIX الأربعة ووظيفة كل واحد
-    st.markdown("<div class='card rtl' style='margin-top:18px'><div class='card-title'>وكلاء ORBTIX الأربعة <span class='badge'>4 Agents</span></div>", unsafe_allow_html=True)
-    agent_data = [("🔎", "وكيل البحث", "Research Agent", "يجمع المصادر، يتحقق من موثوقيتها، ويستخرج المعلومات المطلوبة."), ("🧠", "وكيل التحليل", "Analysis Agent", "يحلل البيانات والمصادر ويحوّلها إلى رؤى واستنتاجات."), ("⚙️", "وكيل التطوير", "Development Agent", "يحوّل الأفكار والاستنتاجات إلى حلول وتطبيقات عملية."), ("✅", "وكيل المراجعة", "Review Agent", "يراجع النتائج، يكتشف الأخطاء، ويحسّن جودة التقرير النهائي.")]
-    agent_cols = st.columns(4)
-    for col, (icon, name, role, description) in zip(agent_cols, agent_data):
-        with col:
-            st.markdown(f"<div class='agent rtl' style='min-height:145px'><div style='font-size:27px'>{icon}</div><div class='agent-name'>{name}</div><div class='agent-role'>{role}</div><p style='font-size:12px;color:var(--muted)'>{description}</p></div>", unsafe_allow_html=True)
-    st.markdown("</div>", unsafe_allow_html=True)
+                    st.session_state.active_task = research_task.strip()
+                    st.session_state["last_run_id"] = run_id
 
-    # 4) مراحل التنفيذ وحالة كل وكيل
-    st.markdown("<div class='card rtl' style='margin-top:18px'><div class='card-title'>مراحل تنفيذ المهمة <span class='badge'>تتبع مباشر</span></div>", unsafe_allow_html=True)
-    stages = [("1", "التخطيط والتوزيع", "تحديد المطلوب وتوزيع الأدوار", "مكتملة", 100), ("2", "البحث وجمع المصادر", "يجمع وكيل البحث المصادر ذات الصلة", "قيد التنفيذ", 72), ("3", "التحليل والتطوير", "تحليل النتائج وتحويلها إلى حلول", "قيد الانتظار", 30), ("4", "المراجعة وإنتاج التقرير", "مراجعة المخرجات وتجهيز التقرير النهائي", "قيد الانتظار", 0)]
-    for number, title, detail, status, progress in stages:
-        status_color = "#16845c" if status == "مكتملة" else ("#087ea5" if status == "قيد التنفيذ" else "#8a98aa")
-        st.markdown(f"<div class='agent'><div style='display:flex;align-items:center;gap:12px'><b style='background:#6854c7;color:white;border-radius:50%;width:28px;height:28px;text-align:center;padding-top:3px'>{number}</b><div style='flex:1'><b>{title}</b><br><small style='color:var(--muted)'>{detail}</small></div><span style='color:{status_color};font-size:12px'>{status}</span></div><div class='progress'><div class='fill' style='width:{progress}%'></div></div></div>", unsafe_allow_html=True)
+                if result.get("status") == "completed":
+                    st.success("اكتملت المهمة بنجاح!")
+                elif result.get("status") == "error":
+                    st.error("حدث خطأ أثناء تنفيذ المهمة.")
+                    st.write(result.get("error", "لا توجد تفاصيل إضافية."))
+                else:
+                    st.warning(
+                        f"حالة المهمة: {result.get('status', 'unknown')}"
+                    )
+
+                st.rerun()
+
+            except Exception as error:
+                st.error(f"حدث خطأ أثناء تنفيذ المهمة: {error}")
+
     st.markdown("</div>", unsafe_allow_html=True)
 
     # 5 و6) التقرير النهائي وسجل المهام السابقة
     report_col, history_col = st.columns([1, 1])
     with report_col:
         st.markdown("<div class='card rtl' style='margin-top:18px'><div class='card-title'>التقرير النهائي <span class='badge'>مخرجات الوكلاء</span></div>", unsafe_allow_html=True)
-        if st.session_state.active_task:
-            st.info("التقرير قيد التجهيز. سيظهر هنا بعد انتهاء الوكلاء من العمل.")
-            st.markdown(f"**المهمة الحالية:** {st.session_state.active_task}")
+        if runs:
+            latest_run = runs[0]
+            result = latest_run.get("result", {})
+            report = result.get("final_report")
+
+            st.markdown(f"**المهمة:** {latest_run['task']}")
+
+            if isinstance(report, dict):
+                st.markdown("### الملخص")
+                st.write(report.get("summary", "لا يوجد ملخص."))
+
+                st.markdown("### النتائج الرئيسية")
+                for finding in report.get("key_findings", []):
+                    st.write(f"- {finding}")
+
+                st.markdown("### التوصيات")
+                for recommendation in report.get("recommendations", []):
+                    st.write(f"- {recommendation}")
+
+                st.markdown("### فجوات الأدلة")
+                for gap in report.get("evidence_gaps", []):
+                    st.write(f"- {gap}")
+
+                st.write("مستوى الثقة:", report.get("confidence", "غير محدد"))
+                st.write("نتيجة المراجعة:", report.get("review_score", 0))
+                st.write("اعتماد المراجع:", report.get("approved", False))
+
+                st.download_button(
+                    "تنزيل التقرير",
+                    data=str(report),
+                    file_name=f"orbitx-report-{latest_run['id']}.txt",
+                    use_container_width=True,
+                )
+
+            elif result.get("error"):
+                st.error(result["error"])
+            else:
+                st.info("لم ينتج النظام تقريرًا نهائيًا لهذه المهمة.")
         else:
-            st.caption("لا يوجد تقرير نهائي بعد. اكتب مهمة بحثية واضغط بدء التنفيذ.")
-        st.download_button("⬇️ تنزيل التقرير", "Orbitx Demo Report\n\nسيتم استبدال هذا التقرير بمخرجات الـ Backend.", "orbitx-report.txt", use_container_width=True)
+            st.caption("لا توجد تقارير محفوظة حتى الآن.")
         st.markdown("</div>", unsafe_allow_html=True)
     with history_col:
         st.markdown("<div class='card rtl' style='margin-top:18px'><div class='card-title'>سجل المهام والتقارير السابقة <span class='badge'>History</span></div>", unsafe_allow_html=True)
-        for item in st.session_state.task_history[:5]:
-            st.markdown(f"<div class='activity'><b>{item['task'][:55]}</b><br><small>{item['date']} · {item['status']} · {item['report']}</small></div>", unsafe_allow_html=True)
-        st.markdown("</div>", unsafe_allow_html=True)
+        for item in runs[:5]:
+            st.markdown(
+                f"""
+                <div class='activity'>
+                    <b>{item['task'][:55]}</b><br>
+                    <small>
+                        رقم المهمة: {item['id']} ·
+                        الحالة: {item['status']} ·
+                        التاريخ: {item['created_at']}
+                    </small>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        if not runs:
+            st.caption("لا توجد مهام محفوظة حتى الآن.")
 
 if page == "نظرة عامة":
     cols = st.columns(4)
-    metrics = [("المهام النشطة", "24", "+12% هذا الأسبوع"), ("الوكلاء المتصلون", "08", "كلهم متاحون"), ("نسبة الإنجاز", "78%", "+8% من الأمس"), ("التقارير الجاهزة", "16", "+4 هذا الأسبوع")]
+
+    total_tasks = len(runs)
+
+    completed_tasks = sum(
+        1 for item in runs
+        if item["status"] == "completed"
+    )
+
+    incomplete_tasks = sum(
+    1 for item in runs
+    if item["status"] in ["incomplete", "error"]
+)
+
+    completion_rate = (
+        round(completed_tasks / total_tasks * 100)
+        if total_tasks else 0
+    )
+
+    metrics = [
+        ("إجمالي المهام", str(total_tasks), "من قاعدة البيانات"),
+        ("المهام المكتملة", str(completed_tasks), "تنفيذ ناجح"),
+        ("المهام غير المكتملة", str(incomplete_tasks), "تحتاج مراجعة"),
+        ("نسبة الإنجاز", f"{completion_rate}%", "حسب المهام المسجلة"),
+    ]
     for col, (label, value, delta) in zip(cols, metrics):
         col.markdown(f"<div class='metric rtl'><div class='label'>{label}</div><div class='value'>{value}</div><div class='delta'>↗ {delta}</div></div>", unsafe_allow_html=True)
     st.write("")
@@ -202,16 +281,79 @@ if page == "نظرة عامة":
     with b: st.button("＋ إضافة وكيل", use_container_width=True)
     with c: st.button("عرض آخر تقرير →", use_container_width=True)
 elif page == "الوكلاء":
-    st.markdown("<div class='card rtl'><div class='card-title'>وكلاء Orbitx <span class='badge'>8 متصلون</span></div>", unsafe_allow_html=True)
+    st.markdown("<div class='card rtl'><div class='card-title'>وكلاء Orbitx <span class='badge'>4 وكلاء مسجلون</span></div>", unsafe_allow_html=True)
     for icon, name, role, detail in [("🔎","وكيل البحث","Research Agent","يجمع المصادر ويتحقق من موثوقيتها"),("📊","وكيل التحليل","Analysis Agent","يحوّل البيانات إلى رؤى وتوصيات"),("⚙️","وكيل التطوير","Development Agent","يبني الحلول والتطبيقات العملية"),("🧪","وكيل المراجعة","Review Agent","يراجع النتائج ويقترح التحسينات")]:
         st.markdown(f"<div class='agent-row agent'><div class='avatar'>{icon}</div><div><div class='agent-name'>{name}</div><div class='agent-role'>{role} · {detail}</div></div><span class='status'>● متصل</span></div>", unsafe_allow_html=True)
     st.markdown("</div>", unsafe_allow_html=True)
 elif page == "المهام":
-    st.markdown("<div class='card rtl'><div class='card-title'>إدارة المهام</div>", unsafe_allow_html=True)
-    st.text_input("ابحث عن مهمة", placeholder="اكتب اسم المهمة...")
-    st.selectbox("تصفية حسب الحالة", ["كل المهام", "قيد التنفيذ", "مكتملة", "معلقة"])
-    st.info("هذه نسخة تجريبية ببيانات مؤقتة. سيتم ربط المهام بالـ Back-End لاحقًا.")
+    st.markdown(
+        "<div class='card rtl'>"
+        "<div class='card-title'>إدارة المهام "
+        "<span class='badge'>قاعدة البيانات</span></div>",
+        unsafe_allow_html=True
+    )
+
+    search_query = st.text_input(
+        "ابحث عن مهمة",
+        placeholder="اكتب اسم المهمة..."
+    )
+
+    status_filter = st.selectbox(
+        "تصفية حسب الحالة",
+        ["كل المهام", "مكتملة", "غير مكتملة"]
+    )
+
+    filtered_runs = runs
+
+    if search_query.strip():
+        filtered_runs = [
+            item for item in filtered_runs
+            if search_query.strip().lower() in item["task"].lower()
+        ]
+
+    if status_filter == "مكتملة":
+        filtered_runs = [
+            item for item in filtered_runs
+            if item["status"] == "completed"
+        ]
+
+    elif status_filter == "غير مكتملة":
+        filtered_runs = [
+            item for item in filtered_runs
+            if item["status"] in ["incomplete", "error"]
+        ]
+
+    st.caption(f"عدد المهام المعروضة: {len(filtered_runs)}")
+
+    if filtered_runs:
+        for item in filtered_runs:
+            with st.expander( f"المهمة #{item['id']} — {item['task'][:70]}" ):
+                st.write("**اسم المهمة:**", item["task"])
+                st.write("**الحالة:**", item["status"])
+                st.write("**تاريخ الإنشاء:**", item["created_at"])
+
+                result = item.get("result", {})
+                report = result.get("final_report")
+
+                if isinstance(report, dict):
+                    st.markdown("### التقرير النهائي")
+                    st.write(report.get("summary", "لا يوجد ملخص."))
+                    st.write(
+                        "**مستوى الثقة:**",
+                        report.get("confidence", "غير محدد")
+                    )
+
+                elif result.get("error"):
+                    st.error(result["error"])
+
+                else:
+                    st.info("لا يوجد تقرير نهائي لهذه المهمة.")
+
+    else:
+        st.info("لا توجد مهام تطابق البحث أو التصفية.")
+
     st.markdown("</div>", unsafe_allow_html=True)
+
 else:
     st.markdown("<div class='card rtl'><div class='card-title'>التقارير والمخرجات</div><p style='color:#91a4bf'>ستظهر هنا التقارير التي ينتجها الوكلاء بعد اكتمال المهام ومراجعتها.</p>", unsafe_allow_html=True)
     st.download_button("تنزيل تقرير تجريبي", "Orbitx weekly report\nStatus: Demo", "orbitx-report.txt", use_container_width=True)
