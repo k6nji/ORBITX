@@ -125,7 +125,7 @@ with st.sidebar:
     st.info("Backend متصل · نموذج الذكاء الاصطناعي غير مهيأ")
     st.caption("حالة الاتصال بقاعدة البيانات والـ Backend")
 
-st.markdown("""<div class='hero rtl'><div class='eyebrow'>لوحة قيادة المشروع · الثلاثاء 17 نوفمبر 2026</div><h1>مرحبًا بك في Orbitx 👋</h1><div class='sub'>تابع أداء الوكلاء، أدر المهام، وحوّل المعرفة إلى نتائج قابلة للتطبيق.</div></div>""", unsafe_allow_html=True)
+st.markdown("""<div class='hero rtl'><div class='eyebrow'>لوحة قيادة المشروع · الثلاثاء 17 نوفمبر 2026</div><h1>مرحبًا بك في Orbitx </h1><div class='sub'>تابع أداء الوكلاء، أدر المهام، وحوّل المعرفة إلى نتائج قابلة للتطبيق.</div></div>""", unsafe_allow_html=True)
 
 if "active_task" not in st.session_state:
     st.session_state.active_task = ""
@@ -282,7 +282,7 @@ if page == "نظرة عامة":
     with c: st.button("عرض آخر تقرير →", use_container_width=True)
 elif page == "الوكلاء":
     st.markdown("<div class='card rtl'><div class='card-title'>وكلاء Orbitx <span class='badge'>4 وكلاء مسجلون</span></div>", unsafe_allow_html=True)
-    for icon, name, role, detail in [("🔎","وكيل البحث","Research Agent","يجمع المصادر ويتحقق من موثوقيتها"),("📊","وكيل التحليل","Analysis Agent","يحوّل البيانات إلى رؤى وتوصيات"),("⚙️","وكيل التطوير","Development Agent","يبني الحلول والتطبيقات العملية"),("🧪","وكيل المراجعة","Review Agent","يراجع النتائج ويقترح التحسينات")]:
+    for icon, name, role, detail in [("🔎","وكيل البحث","Research Agent","يجمع المصادر ويتحقق من موثوقيتها"),("📊","وكيل التحليل","Analysis Agent","يحوّل البيانات إلى رؤى وتوصيات"),("📋", "وكيل الإدارة", "Manager Agent", "ينظّم العمل ويوزّع المهام على الوكلاء ويتابع تنفيذها."),("🧪","وكيل المراجعة","Review Agent","يراجع النتائج ويقترح التحسينات")]:
         st.markdown(f"<div class='agent-row agent'><div class='avatar'>{icon}</div><div><div class='agent-name'>{name}</div><div class='agent-role'>{role} · {detail}</div></div><span class='status'>● متصل</span></div>", unsafe_allow_html=True)
     st.markdown("</div>", unsafe_allow_html=True)
 elif page == "المهام":
