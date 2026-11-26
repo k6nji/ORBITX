@@ -122,8 +122,13 @@ with st.sidebar:
     page = st.radio("التنقل", ["نظرة عامة", "الوكلاء", "المهام", "التقارير"], label_visibility="collapsed")
     st.divider()
     st.markdown("**حالة النظام**")
-    st.info("Backend متصل · نموذج الذكاء الاصطناعي غير مهيأ")
-    st.caption("حالة الاتصال بقاعدة البيانات والـ Backend")
+
+llm_ready = orchestrator.llm_client.is_configured()
+
+if llm_ready:
+    st.success("النظام جاهز · نموذج الذكاء الاصطناعي متصل")
+else:
+    st.warning("النظام يعمل دون نموذج ذكاء اصطناعي")
 
 st.markdown("""<div class='hero rtl'><div class='eyebrow'>لوحة قيادة المشروع · الثلاثاء 17 نوفمبر 2026</div><h1>مرحبًا بك في Orbitx </h1><div class='sub'>تابع أداء الوكلاء، أدر المهام، وحوّل المعرفة إلى نتائج قابلة للتطبيق.</div></div>""", unsafe_allow_html=True)
 
@@ -134,7 +139,12 @@ runs = database.get_recent_runs(100)
 
 if page == "نظرة عامة":
     # 3) إدخال المهمة البحثية وتشغيلها
-    st.markdown("<div class='card rtl'><div class='card-title'>ابدأ مهمة بحثية جديدة <span class='badge'>Demo · جاهز للـ Backend</span></div>", unsafe_allow_html=True)
+    st.markdown(
+    "<div class='card rtl'>"
+    "<div class='card-title'>ابدأ مهمة بحثية جديدة "
+    "<span class='badge'>AI Powered</span></div>",
+    unsafe_allow_html=True
+)
     with st.form("research_task_form"):
         research_task = st.text_area("اكتب المهمة البحثية", placeholder="مثال: حلّل أحدث اتجاهات وكلاء الذكاء الاصطناعي واكتب أهم الفرص والتحديات...", height=90, label_visibility="visible")
         submitted = st.form_submit_button("🚀 بدء تنفيذ المهمة", use_container_width=True)
@@ -244,9 +254,9 @@ if page == "نظرة عامة":
     )
 
     incomplete_tasks = sum(
-    1 for item in runs
-    if item["status"] in ["incomplete", "error"]
-)
+        1 for item in runs
+        if item["status"] in ["incomplete", "error"]
+    )
 
     completion_rate = (
         round(completed_tasks / total_tasks * 100)
@@ -259,28 +269,82 @@ if page == "نظرة عامة":
         ("المهام غير المكتملة", str(incomplete_tasks), "تحتاج مراجعة"),
         ("نسبة الإنجاز", f"{completion_rate}%", "حسب المهام المسجلة"),
     ]
+
     for col, (label, value, delta) in zip(cols, metrics):
-        col.markdown(f"<div class='metric rtl'><div class='label'>{label}</div><div class='value'>{value}</div><div class='delta'>↗ {delta}</div></div>", unsafe_allow_html=True)
+        col.markdown(
+            f"<div class='metric rtl'><div class='label'>{label}</div><div class='value'>{value}</div><div class='delta'>↗ {delta}</div></div>",
+            unsafe_allow_html=True
+        )
+
     st.write("")
     left, right = st.columns([1.35, 1])
+
     with left:
-        st.markdown("<div class='card rtl'><div class='card-title'>المهام الحالية <span class='badge'>تحديث مباشر</span></div>", unsafe_allow_html=True)
-        tasks = [("تحليل سوق أدوات الذكاء الاصطناعي", "بحث وتحليل", 82, "قيد التنفيذ"), ("مقارنة حلول تخزين المعرفة", "تطوير", 56, "قيد التنفيذ"), ("إعداد التقرير الأسبوعي", "مراجعة", 100, "مكتملة"), ("جمع مصادر مشروع Orbitx", "بحث وتعلم", 35, "قيد التنفيذ")]
-        for name, kind, progress, status in tasks:
-            color = "#59df9a" if status == "مكتملة" else "#61d9ff"
-            st.markdown(f"<div class='agent'><div style='display:flex;justify-content:space-between'><b>{name}</b><span style='color:{color};font-size:12px'>{status}</span></div><small style='color:#91a4bf'>{kind} · {progress}%</small><div class='progress'><div class='fill' style='width:{progress}%'></div></div></div>", unsafe_allow_html=True)
+        st.markdown(
+            "<div class='card rtl'>"
+            "<div class='card-title'>المهام المسجلة "
+            "<span class='badge'>قاعدة البيانات</span></div>",
+            unsafe_allow_html=True
+        )
+
+        if runs:
+            for item in runs[:5]:
+                status = item.get("status", "unknown")
+
+                status_labels = {
+                    "completed": "مكتملة",
+                    "incomplete": "غير مكتملة",
+                    "error": "فشلت",
+                }
+
+                st.markdown(f"**المهمة #{item['id']}**")
+                st.write(item["task"])
+                st.caption(
+                    f"الحالة: {status_labels.get(status, status)}"
+                    f" · التاريخ: {item['created_at']}"
+                )
+                st.divider()
+        else:
+            st.info("لا توجد مهام مسجلة حتى الآن.")
+
         st.markdown("</div>", unsafe_allow_html=True)
+
     with right:
-        st.markdown("<div class='card rtl'><div class='card-title'>نشاط الوكلاء <span class='badge'>اليوم</span></div>", unsafe_allow_html=True)
-        for icon, title, detail in [("🔎", "وكيل البحث جمع 12 مصدرًا", "منذ 8 دقائق"), ("🧠", "وكيل التحليل اكتشف 3 رؤى جديدة", "منذ 24 دقيقة"), ("✅", "اكتملت مهمة التقرير الأسبوعي", "منذ ساعة"), ("🤝", "بدأت مراجعة مشتركة", "منذ ساعتين")]:
-            st.markdown(f"<div class='activity'><b>{icon} &nbsp;{title}</b><br><small>{detail}</small></div>", unsafe_allow_html=True)
+        st.markdown(
+            "<div class='card rtl'><div class='card-title'>نشاط الوكلاء "
+            "<span class='badge'>اليوم</span></div>",
+            unsafe_allow_html=True
+        )
+
+        for icon, title, detail in [
+            ("🔎", "وكيل البحث جمع 12 مصدرًا", "منذ 8 دقائق"),
+            ("🧠", "وكيل التحليل اكتشف 3 رؤى جديدة", "منذ 24 دقيقة"),
+            ("✅", "اكتملت مهمة التقرير الأسبوعي", "منذ ساعة"),
+            ("🤝", "بدأت مراجعة مشتركة", "منذ ساعتين")
+        ]:
+            st.markdown(
+                f"<div class='activity'><b>{icon} &nbsp;{title}</b><br><small>{detail}</small></div>",
+                unsafe_allow_html=True
+            )
+
         st.markdown("</div>", unsafe_allow_html=True)
+
     st.write("")
     a, b, c = st.columns(3)
-    with a: st.button("＋ إنشاء مهمة جديدة", use_container_width=True)
-    with b: st.button("＋ إضافة وكيل", use_container_width=True)
-    with c: st.button("عرض آخر تقرير →", use_container_width=True)
+
+    with a:
+        st.button("＋ إنشاء مهمة جديدة", use_container_width=True)
+
+    with b:
+        st.button("＋ إضافة وكيل", use_container_width=True)
+
+    with c:
+        st.button("عرض آخر تقرير →", use_container_width=True)
+
 elif page == "الوكلاء":
+
+
+
     st.markdown("<div class='card rtl'><div class='card-title'>وكلاء Orbitx <span class='badge'>4 وكلاء مسجلون</span></div>", unsafe_allow_html=True)
     for icon, name, role, detail in [("🔎","وكيل البحث","Research Agent","يجمع المصادر ويتحقق من موثوقيتها"),("📊","وكيل التحليل","Analysis Agent","يحوّل البيانات إلى رؤى وتوصيات"),("📋", "وكيل الإدارة", "Manager Agent", "ينظّم العمل ويوزّع المهام على الوكلاء ويتابع تنفيذها."),("🧪","وكيل المراجعة","Review Agent","يراجع النتائج ويقترح التحسينات")]:
         st.markdown(f"<div class='agent-row agent'><div class='avatar'>{icon}</div><div><div class='agent-name'>{name}</div><div class='agent-role'>{role} · {detail}</div></div><span class='status'>● متصل</span></div>", unsafe_allow_html=True)

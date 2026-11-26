@@ -1,37 +1,55 @@
-"""ORBTIX - LLM Client
+
+"""
+ORBTIX - LLM Client
 Handles communication with an OpenAI-compatible chat completion API.
 """
 
 import os
 import json
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import requests
+from dotenv import load_dotenv
+
+
+# Load environment variables from the .env file
+load_dotenv()
+
+# Distinguish between omitted arguments and explicitly passed None
+_UNSET = object()
 
 
 class LLMClient:
 
     def __init__(
-
         self,
-        api_key: Optional[str] = None,
-        base_url: Optional[str] = None,
-        model: Optional[str] = None,
+        api_key=_UNSET,
+        base_url=_UNSET,
+        model=_UNSET,
         timeout: int = 60,
     ):
 
-        self.api_key = api_key or os.getenv("LLM_API_KEY")
-
-        self.base_url = (
-            base_url or os.getenv("LLM_BASE_URL")
+        self.api_key = (
+            os.getenv("LLM_API_KEY")
+            if api_key is _UNSET
+            else api_key
         )
 
-        self.model = model or os.getenv("LLM_MODEL")
+        self.base_url = (
+            os.getenv("LLM_BASE_URL")
+            if base_url is _UNSET
+            else base_url
+        )
+
+        self.model = (
+            os.getenv("LLM_MODEL")
+            if model is _UNSET
+            else model
+        )
 
         self.timeout = timeout
 
     def is_configured(self) -> bool:
-
         """Check whether the required API settings exist."""
 
         return bool(
@@ -49,7 +67,6 @@ class LLMClient:
 
         if not isinstance(messages, list) or not messages:
             raise ValueError("Messages must be a non-empty list.")
-
 
         if not self.is_configured():
             raise RuntimeError(
@@ -80,7 +97,6 @@ class LLMClient:
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
-
         }
 
         payload = {
@@ -100,7 +116,6 @@ class LLMClient:
             response.raise_for_status()
 
             data = response.json()
-
             content = data["choices"][0]["message"]["content"]
 
             if not isinstance(content, str):
@@ -112,11 +127,14 @@ class LLMClient:
             raise RuntimeError("The AI request timed out.") from error
 
         except requests.exceptions.ConnectionError as error:
-            raise RuntimeError("Could not connect to the AI service.") from error
+            raise RuntimeError(
+                "Could not connect to the AI service."
+            ) from error
 
         except requests.exceptions.HTTPError as error:
-
-            raise RuntimeError(f"AI service returned HTTP error: {error}" ) from error
+            raise RuntimeError(
+                f"AI service returned HTTP error: {error}"
+            ) from error
 
         except (KeyError, IndexError, ValueError) as error:
             raise RuntimeError(
@@ -131,7 +149,6 @@ class LLMClient:
         """Request a JSON response and parse it."""
 
         json_messages = list(messages)
-
 
         json_messages.append({
             "role": "system",
@@ -151,11 +168,12 @@ class LLMClient:
 
         except json.JSONDecodeError as error:
             raise ValueError(
-
                 "The AI response is not valid JSON."
             ) from error
 
         if not isinstance(result, dict):
-            raise ValueError("The AI JSON response must be an object.")
+            raise ValueError(
+                "The AI JSON response must be an object."
+            )
 
         return result

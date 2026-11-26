@@ -1,8 +1,10 @@
+
 import json
 import sqlite3
 
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from contextlib import contextmanager
 
 
 class Database:
@@ -16,8 +18,20 @@ class Database:
         self.db_path = str(db_path)
         self.initialize()
 
+    @contextmanager
     def _connect(self):
-        return sqlite3.connect(self.db_path, timeout=10)
+        connection = sqlite3.connect(self.db_path, timeout=10)
+
+        try:
+            yield connection
+            connection.commit()
+
+        except Exception:
+            connection.rollback()
+            raise
+
+        finally:
+            connection.close()
 
     def initialize(self) -> None:
         with self._connect() as connection:
@@ -32,7 +46,6 @@ class Database:
             """)
 
     def save_run(self, result: Dict[str, Any]) -> int:
-
 
         if not isinstance(result, dict):
             raise TypeError("Result must be a dictionary.")
@@ -67,7 +80,6 @@ class Database:
 
             row = connection.execute(
                 """
-
                 SELECT id, task, status, created_at, result_json
                 FROM runs
                 WHERE id = ?
@@ -104,7 +116,6 @@ class Database:
                 (limit,)
             ).fetchall()
 
-
         return [
             {
                 "id": row["id"],
@@ -116,13 +127,12 @@ class Database:
             for row in rows
         ]
 
-def delete_run(self, run_id: int) -> bool:
+    def delete_run(self, run_id: int) -> bool:
 
         with self._connect() as connection:
             cursor = connection.execute(
                 "DELETE FROM runs WHERE id = ?",
                 (run_id,)
             )
-
 
             return cursor.rowcount > 0

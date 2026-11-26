@@ -228,4 +228,5 @@ venv/
 .env
 .env.*
 !.env.example
-orbtix.db 
+orbtix.db
+.env
