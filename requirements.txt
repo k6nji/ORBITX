@@ -3,3 +3,5 @@ streamlit
 python-dotenv
 ddgs
 beautifulsoup4
+fpdf2>=2.8.3
+uharfbuzz>=0.39.0
