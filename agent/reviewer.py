@@ -1,9 +1,9 @@
 
 """Reviewer agent for quality-checking ORBITX research results.
 
-This reviewer performs deterministic structural checks and heuristic
-claim-to-evidence matching. Text overlap is not factual verification.
-It does not independently verify source contents or live URLs.
+Performs deterministic structural checks and heuristic claim-to-evidence
+matching. Distinguishes full-page evidence from RSS metadata.
+Text overlap is not factual verification.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ REVIEW_CRITERIA = {
     "sources_present": "Sources are included for evidence-based claims.",
     "source_urls_usable": "Source entries contain usable HTTP/HTTPS URLs.",
     "limitations_reported": "Uncertainties or limitations are disclosed when relevant.",
+    "full_content_available": "Full source content is available where required.",
 }
 
 
@@ -44,7 +45,7 @@ ARABIC_STOP_WORDS = {
     "ان", "او", "بين", "بعد", "قبل", "كل", "بعض", "هناك",
     "حيث", "عند", "ضمن", "بشكل", "حول", "مثل", "التي",
     "الذي", "الذين", "وقد", "وهي", "وهو", "انه", "انها",
-    "به", "بها", "له", "لها", "كما", "ايضا", "أيضا",
+    "به", "بها", "له", "لها", "ايضا",
 }
 
 
@@ -88,10 +89,8 @@ class ReviewerAgent:
     def _source_url(source: Any) -> str:
         if isinstance(source, str):
             return source.strip()
-
         if isinstance(source, dict):
             return ReviewerAgent._text(source.get("url"))
-
         return ""
 
     @staticmethod
@@ -108,23 +107,17 @@ class ReviewerAgent:
 
     @staticmethod
     def _normalize_arabic(text: str) -> str:
-        """Normalize common Arabic character variations."""
         text = unicodedata.normalize("NFKC", text.lower())
-
-        # Remove Arabic diacritics and tatweel.
         text = re.sub(r"[\u064B-\u065F\u0670]", "", text)
         text = text.replace("ـ", "")
 
-        # Normalize common letter variations.
-        text = (
+        return (
             text.replace("أ", "ا")
             .replace("إ", "ا")
             .replace("آ", "ا")
             .replace("ٱ", "ا")
             .replace("ى", "ي")
         )
-
-        return text
 
     @staticmethod
     def _tokens(text: str) -> set:
@@ -133,7 +126,6 @@ class ReviewerAgent:
 
         normalized = ReviewerAgent._normalize_arabic(text)
 
-        # Extract Arabic, English, and numeric tokens.
         words = re.findall(
             r"[a-zA-Z0-9_]+|[\u0621-\u064A]+",
             normalized,
@@ -148,10 +140,7 @@ class ReviewerAgent:
 
     @staticmethod
     def _source_evidence(source: Any) -> str:
-        """Collect textual evidence available in the source object."""
-        if isinstance(source, str):
-            return ""
-
+        """Collect available textual evidence from a source."""
         if not isinstance(source, dict):
             return ""
 
@@ -170,13 +159,33 @@ class ReviewerAgent:
 
         return " ".join(part for part in parts if part)
 
+    @staticmethod
+    def _source_evidence_type(source: Any) -> str:
+        """Classify evidence based on explicit fetching information."""
+        if not isinstance(source, dict):
+            return "unknown"
+
+        fetch_status = ReviewerAgent._text(
+            source.get("fetch_status")
+        ).lower()
+
+        content = ReviewerAgent._text(source.get("content"))
+
+        if fetch_status == "fetched" and content:
+            return "full_page"
+
+        if fetch_status == "rss_only":
+            return "rss_metadata_only"
+
+        return "unknown"
+
     def _review_finding_evidence(
         self,
         finding: Any,
         sources: List[Any],
         finding_index: int,
     ) -> Dict[str, Any]:
-        """Find sources with possible lexical overlap with a finding."""
+        """Find possible textual overlap without claiming verification."""
 
         claim = self._finding_text(finding)
         claim_tokens = self._tokens(claim)
@@ -218,28 +227,40 @@ class ReviewerAgent:
             overlap = claim_tokens.intersection(evidence_tokens)
             overlap_ratio = len(overlap) / len(claim_tokens)
 
-            # A heuristic candidate match, not factual verification.
             if len(overlap) >= 2 and overlap_ratio >= 0.25:
                 matches.append({
                     "source_index": source_index,
                     "url": self._source_url(source),
                     "overlapping_terms": sorted(overlap),
                     "overlap_ratio": round(overlap_ratio, 2),
+                    "evidence_type": self._source_evidence_type(source),
                 })
 
         if matches:
             result["status"] = "potentially_supported"
             result["matched_sources"] = matches
-            result["message"] = (
-                "Textual overlap found with one or more sources. "
-                "The relationship and factual accuracy still need review."
-            )
+
+            if all(
+                item["evidence_type"] == "rss_metadata_only"
+                for item in matches
+            ):
+                result["message"] = (
+                    "Textual overlap was found only in RSS metadata. "
+                    "The full article content was not retrieved."
+                )
+            else:
+                result["message"] = (
+                    "Textual overlap found with one or more sources. "
+                    "This is not independent factual verification."
+                )
+
         elif sources_with_text == 0:
             result["status"] = "insufficient_evidence"
             result["message"] = (
                 "No usable textual source evidence was available "
                 "for comparison."
             )
+
         else:
             result["status"] = "weak_or_unmatched"
             result["message"] = (
@@ -254,6 +275,7 @@ class ReviewerAgent:
         findings: List[Any],
         sources: List[Any],
     ) -> Dict[str, Any]:
+
         assessments = [
             self._review_finding_evidence(
                 finding=finding,
@@ -316,6 +338,7 @@ class ReviewerAgent:
         )
 
         sources = self._items(research_result.get("sources"))
+
         source_urls = [
             self._source_url(source)
             for source in sources
@@ -341,6 +364,18 @@ class ReviewerAgent:
             for item in limitations
         )
 
+        # Explicitly classify sources. Unknown status is not assumed
+        # to mean that a page was or was not fetched.
+        evidence_types = [
+            self._source_evidence_type(source)
+            for source in sources
+        ]
+
+        rss_only_count = evidence_types.count("rss_metadata_only")
+        full_page_count = evidence_types.count("full_page")
+
+        full_content_available = full_page_count > 0
+
         checks = {
             "task_present": task_present,
             "summary_present": summary_present,
@@ -348,6 +383,7 @@ class ReviewerAgent:
             "sources_present": sources_present,
             "source_urls_usable": source_urls_usable,
             "limitations_reported": limitations_reported,
+            "full_content_available": full_content_available,
         }
 
         weights = {
@@ -359,11 +395,14 @@ class ReviewerAgent:
             "limitations_reported": 10,
         }
 
-        score = sum(
+        # Preserve the original structural score.
+        structural_score = sum(
             weight
             for name, weight in weights.items()
             if checks[name]
         )
+
+        score = structural_score
 
         issues: List[str] = []
         suggestions: List[str] = []
@@ -398,6 +437,9 @@ class ReviewerAgent:
         }
 
         for name, passed in checks.items():
+            if name == "full_content_available":
+                continue
+
             if not passed:
                 issues.append(missing_messages[name])
                 suggestions.append(suggestion_messages[name])
@@ -422,11 +464,46 @@ class ReviewerAgent:
                     "passage or supporting reference."
                 )
 
+        # RSS-only evidence is preliminary metadata, not full article
+        # evidence. It must not receive full approval.
+        if sources and rss_only_count == len(sources):
+            score = min(score, 55)
+
+            issues.append(
+                "All available sources contain RSS metadata only. "
+                "No full article content was retrieved."
+            )
+
+            suggestions.append(
+                "Retrieve and review the original publisher pages "
+                "before approving the research report."
+            )
+
+        elif rss_only_count > 0:
+            score = max(0, score - min(20, rss_only_count * 5))
+
+            issues.append(
+                f"{rss_only_count} source(s) contain RSS metadata only."
+            )
+
+            suggestions.append(
+                "Prefer full publisher-page content for important findings."
+            )
+        score = max(0, min(100, score))
+
+        # A report based entirely on RSS metadata cannot be approved,
+        # even if its structure and URLs are complete.
+        evidence_is_adequate = (
+    not sources
+    or rss_only_count == 0
+)
+
         approved = (
             score >= self.approval_threshold
             and task_present
             and summary_present
             and findings_present
+            and evidence_is_adequate
         )
 
         return {
@@ -434,14 +511,23 @@ class ReviewerAgent:
             "status": "reviewed",
             "approved": approved,
             "score": score,
+            "structural_score": structural_score,
             "threshold": self.approval_threshold,
             "checks": checks,
             "criteria": self.criteria.copy(),
+            "source_quality": {
+                "total_sources": len(sources),
+                "full_page_sources": full_page_count,
+                "rss_only_sources": rss_only_count,
+                "unknown_status_sources": evidence_types.count("unknown"),
+                "full_content_available": full_content_available,
+            },
             "evidence_review": evidence_review,
             "issues": issues,
             "suggestions": suggestions,
             "verification_scope": (
                 "Structural checks and heuristic evidence matching only. "
+                "RSS metadata is treated as preliminary evidence. "
                 "No independent factual verification or live URL verification "
                 "was performed."
             ),

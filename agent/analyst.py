@@ -50,6 +50,78 @@ class AnalystAgent:
 
         return result
 
+    @staticmethod
+    def _source_quality(
+        research_result: Dict[str, Any],
+        review_result: Optional[Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        """Summarize source content availability without assuming verification."""
+
+        reviewer_quality = (
+            review_result.get("source_quality", {})
+            if isinstance(review_result, dict)
+            else {}
+        )
+
+        if not isinstance(reviewer_quality, dict):
+            reviewer_quality = {}
+
+        sources = AnalystAgent._items(research_result.get("sources"))
+
+        total = reviewer_quality.get(
+            "total_sources",
+            reviewer_quality.get("total", len(sources)),
+        )
+
+        rss_only = reviewer_quality.get("rss_only_count", 0)
+        full_page = reviewer_quality.get(
+            "full_page_count",
+            reviewer_quality.get("full_content_count", 0),
+        )
+        unknown = reviewer_quality.get("unknown_count", 0)
+
+        # Derive counts from Researcher output when reviewer counts are absent.
+        if sources and not reviewer_quality:
+            rss_only = 0
+            full_page = 0
+            unknown = 0
+
+            for source in sources:
+                if not isinstance(source, dict):
+                    unknown += 1
+                    continue
+
+                fetch_status = source.get("fetch_status")
+                content = AnalystAgent._text(source.get("content"))
+
+                if fetch_status == "rss_only":
+                    rss_only += 1
+                elif fetch_status == "fetched" and content:
+                    full_page += 1
+                else:
+                    unknown += 1
+
+        try:
+            total = max(0, int(total))
+            rss_only = max(0, int(rss_only))
+            full_page = max(0, int(full_page))
+            unknown = max(0, int(unknown))
+        except (TypeError, ValueError):
+            total = len(sources)
+            rss_only = 0
+            full_page = 0
+            unknown = total
+
+        all_rss_only = total > 0 and rss_only >= total
+
+        return {
+            "total_sources": total,
+            "full_page_count": full_page,
+            "rss_only_count": rss_only,
+            "unknown_count": unknown,
+            "all_sources_rss_only": all_rss_only,
+        }
+
     def _analyze_evidence(
         self,
         findings: List[str],
@@ -82,16 +154,15 @@ class AnalystAgent:
 
             index = assessment.get("finding_index")
 
-            if isinstance(index, int) and not isinstance(index, bool) and index >= 0:
+            if (
+                isinstance(index, int)
+                and not isinstance(index, bool)
+                and index >= 0
+            ):
                 assessment_by_index[index] = assessment
 
-        # IMPORTANT:
-        # Do not deduplicate this list before matching reviewer indexes.
-        # The indexes refer to the original Researcher findings.
+        # Keep original finding indexes aligned with Reviewer assessments.
         for index, finding in enumerate(findings):
-
-            # Empty findings are ignored, but their original positions
-            # are preserved so later indexes remain aligned.
             if not finding:
                 continue
 
@@ -110,12 +181,16 @@ class AnalystAgent:
                 continue
 
             status = assessment.get("status", "not_assessed")
+            matched_sources = assessment.get("matched_sources", [])
+
+            if not isinstance(matched_sources, list):
+                matched_sources = []
 
             item = {
                 "finding_index": index,
                 "finding": finding,
                 "status": status,
-                "matched_sources": assessment.get("matched_sources", []),
+                "matched_sources": matched_sources,
                 "message": self._text(assessment.get("message")),
             }
 
@@ -135,7 +210,7 @@ class AnalystAgent:
             "supported_findings": supported,
             "findings_needing_evidence": needs_review,
             "findings_not_assessed": not_assessed,
-            "evidence_review_available": bool(assessments),
+            "evidence_review_available": bool(assessment_by_index),
             "warning": (
                 "Potential textual support does not establish factual accuracy, "
                 "source credibility, or independent verification."
@@ -168,9 +243,7 @@ class AnalystAgent:
             for item in self._items(research_result.get("findings"))
         ]
 
-        # Deduplicate only the findings displayed in the final analysis.
         findings = self._unique(raw_findings)
-
         summary = self._text(research_result.get("summary"))
 
         limitations = self._unique([
@@ -192,7 +265,6 @@ class AnalystAgent:
                 for item in self._items(review_result.get("suggestions"))
             ])
 
-        # Analyze evidence against the original Researcher findings.
         evidence_analysis = self._analyze_evidence(
             findings=raw_findings,
             review_result=review_result,
@@ -201,12 +273,15 @@ class AnalystAgent:
         findings_needing_evidence = (
             evidence_analysis["findings_needing_evidence"]
         )
-
         findings_not_assessed = (
             evidence_analysis["findings_not_assessed"]
         )
 
-        # Build explicit evidence gaps.
+        source_quality = self._source_quality(
+            research_result,
+            review_result,
+        )
+
         generated_evidence_gaps = []
 
         for item in findings_needing_evidence:
@@ -221,6 +296,13 @@ class AnalystAgent:
                 f"against source evidence: {item['finding']}"
             )
 
+        # Explicitly report when all available sources are RSS metadata only.
+        if source_quality["all_sources_rss_only"]:
+            generated_evidence_gaps.append(
+                "All retrieved sources contain RSS metadata only; "
+                "full article content was not available."
+            )
+
         gaps = self._unique(
             limitations
             + review_issues
@@ -231,12 +313,20 @@ class AnalystAgent:
 
         if findings_needing_evidence:
             recommendations.append(
-                "Collect relevant source passages for findings without sufficient textual support."
+                "Collect relevant source passages for findings without "
+                "sufficient textual support."
             )
 
         if findings_not_assessed:
             recommendations.append(
-                "Run evidence assessment for findings that have not yet been reviewed."
+                "Run evidence assessment for findings that have not "
+                "yet been reviewed."
+            )
+
+        if source_quality["all_sources_rss_only"]:
+            recommendations.append(
+                "Retrieve and review full article content before relying "
+                "on these sources for final conclusions."
             )
 
         if not findings and not summary:
@@ -247,7 +337,6 @@ class AnalystAgent:
 
         recommendations = self._unique(recommendations)
 
-        # Build the executive summary.
         if summary:
             executive_summary = summary
         elif findings:
@@ -268,12 +357,19 @@ class AnalystAgent:
             findings_needing_evidence or findings_not_assessed
         )
 
-        # Confidence is deliberately conservative.
-        # Lexical overlap alone can never justify high confidence.
-        if not findings or not summary or approved is False:
+        all_sources_rss_only = source_quality["all_sources_rss_only"]
+
+        # Confidence remains conservative when source content is unavailable.
+        if (
+            not findings
+            or not summary
+            or approved is False
+            or all_sources_rss_only
+        ):
             confidence = "low"
             confidence_basis = (
-                "The research is incomplete or the reviewer did not approve it."
+                "The research is incomplete, the reviewer did not approve it, "
+                "or the available sources contain no full article content."
             )
 
         elif has_evidence_gaps:
@@ -297,8 +393,9 @@ class AnalystAgent:
                 "assessment is unavailable. Independent validation is still needed."
             )
 
-        # Evidence review status.
-        if has_evidence_gaps:
+        if all_sources_rss_only:
+            evidence_review_status = "rss_metadata_only"
+        elif has_evidence_gaps:
             evidence_review_status = "needs_evidence_review"
         elif evidence_review_available:
             evidence_review_status = "no_detected_gaps"
@@ -333,6 +430,7 @@ class AnalystAgent:
             "findings_not_assessed": findings_not_assessed,
             "evidence_review_status": evidence_review_status,
             "evidence_warning": evidence_analysis["warning"],
+            "source_quality": source_quality,
         }
 
     analyze = run
