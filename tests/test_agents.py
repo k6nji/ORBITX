@@ -1,3 +1,4 @@
+
 """Unit tests for ORBITX Researcher, Reviewer, and Analyst agents.
 
 Run from the ORBITX project root:
@@ -12,6 +13,7 @@ from agent.reviewer import ReviewerAgent
 
 
 class TestResearcherAgent(unittest.TestCase):
+
     def test_empty_task_is_rejected(self):
         with self.assertRaises(ValueError):
             ResearcherAgent().run("   ")
@@ -26,16 +28,27 @@ class TestResearcherAgent(unittest.TestCase):
         model = lambda prompt: {
             "summary": "A concise comparison.",
             "findings": ["System A supports feature X."],
-            "sources": [{"title": "Docs", "url": "https://example.com/docs"}],
+            "sources": [
+                {
+                    "title": "Docs",
+                    "url": "https://example.com/docs"
+                }
+            ],
         }
+
         result = ResearcherAgent(model=model).run("Compare systems")
+
         self.assertEqual(result["status"], "completed")
         self.assertEqual(result["summary"], "A concise comparison.")
         self.assertEqual(len(result["sources"]), 1)
 
     def test_model_json_string_response_is_parsed(self):
-        model = lambda prompt: '{"summary":"Done","findings":["Finding 1"],"sources":[]}'
+        model = lambda prompt: (
+            '{"summary":"Done","findings":["Finding 1"],"sources":[]}'
+        )
+
         result = ResearcherAgent(model=model).run("Research a topic")
+
         self.assertEqual(result["summary"], "Done")
         self.assertEqual(result["findings"], ["Finding 1"])
 
@@ -44,20 +57,29 @@ class TestResearcherAgent(unittest.TestCase):
             raise RuntimeError("model unavailable")
 
         result = ResearcherAgent(model=failing_model).run("Research a topic")
+
         self.assertEqual(result["status"], "error")
         self.assertIn("RuntimeError", result["error"])
 
 
 class TestReviewerAgent(unittest.TestCase):
+
     def test_complete_research_result_passes(self):
         research = {
             "task": "Explain database indexing",
             "summary": "Indexes can improve lookup performance.",
             "findings": ["Indexes add lookup structures."],
-            "sources": [{"title": "Database guide", "url": "https://example.com/guide"}],
+            "sources": [
+                {
+                    "title": "Database guide",
+                    "url": "https://example.com/guide"
+                }
+            ],
             "limitations": ["Performance depends on workload."],
         }
+
         result = ReviewerAgent().run(research)
+
         self.assertTrue(result["approved"])
         self.assertEqual(result["score"], 100)
 
@@ -69,7 +91,9 @@ class TestReviewerAgent(unittest.TestCase):
             "sources": [],
             "limitations": [],
         }
+
         result = ReviewerAgent().run(research)
+
         self.assertFalse(result["approved"])
         self.assertFalse(result["checks"]["sources_present"])
         self.assertTrue(result["issues"])
@@ -79,14 +103,22 @@ class TestReviewerAgent(unittest.TestCase):
             "task": "Explain a topic",
             "summary": "A summary.",
             "findings": ["A finding."],
-            "sources": [{"title": "Source", "url": "not-a-url"}],
+            "sources": [
+                {
+                    "title": "Source",
+                    "url": "not-a-url"
+                }
+            ],
             "limitations": ["One limitation."],
         }
+
         result = ReviewerAgent().run(research)
+
         self.assertFalse(result["checks"]["source_urls_usable"])
 
     def test_non_dictionary_input_returns_error(self):
         result = ReviewerAgent().run("not a dictionary")
+
         self.assertEqual(result["status"], "error")
         self.assertFalse(result["approved"])
 
@@ -96,35 +128,124 @@ class TestReviewerAgent(unittest.TestCase):
 
 
 class TestAnalystAgent(unittest.TestCase):
+
     def test_analysis_combines_findings_and_review_feedback(self):
         research = {
             "task": "Assess a sample topic",
             "summary": "The topic has two notable aspects.",
-            "findings": ["Aspect one", "Aspect two", "Aspect one"],
+            "findings": [
+                "Aspect one",
+                "Aspect two",
+                "Aspect one"
+            ],
             "limitations": ["The sample is limited."],
         }
+
         review = {
             "score": 80,
             "approved": True,
             "issues": ["The evidence scope is narrow."],
             "suggestions": ["Add another independent source."],
         }
+
         result = AnalystAgent().run(research, review)
+
         self.assertEqual(result["status"], "completed")
-        self.assertEqual(result["key_findings"], ["Aspect one", "Aspect two"])
+        self.assertEqual(
+            result["key_findings"],
+            ["Aspect one", "Aspect two"]
+        )
         self.assertIn("The sample is limited.", result["evidence_gaps"])
-        self.assertIn("Add another independent source.", result["recommendations"])
+        self.assertIn(
+            "Add another independent source.",
+            result["recommendations"]
+        )
         self.assertEqual(result["review_score"], 80)
 
     def test_missing_research_returns_incomplete_analysis(self):
-        result = AnalystAgent().run({"task": "A task", "summary": "", "findings": []})
+        result = AnalystAgent().run({
+            "task": "A task",
+            "summary": "",
+            "findings": []
+        })
+
         self.assertEqual(result["status"], "incomplete")
         self.assertEqual(result["confidence"], "low")
         self.assertTrue(result["recommendations"])
 
     def test_invalid_input_returns_error(self):
         result = AnalystAgent().run(None)
+
         self.assertEqual(result["status"], "error")
+
+    def test_evidence_indexes_preserve_original_findings_positions(self):
+        research_result = {
+            "task": "Python research",
+            "summary": "Python is a programming language.",
+            "findings": [
+                "Python is a programming language.",
+                "",
+                "Python is a programming language.",
+                "Python supports multiple paradigms.",
+            ],
+        }
+
+        review_result = {
+            "approved": True,
+            "score": 100,
+            "evidence_review": {
+                "assessments": [
+                    {
+                        "finding_index": 0,
+                        "status": "potentially_supported",
+                        "matched_sources": [],
+                    },
+                    {
+                        "finding_index": 2,
+                        "status": "weak_or_unmatched",
+                        "matched_sources": [],
+                    },
+                    {
+                        "finding_index": 3,
+                        "status": "potentially_supported",
+                        "matched_sources": [],
+                    },
+                ]
+            },
+        }
+
+        result = AnalystAgent().run(
+            research_result,
+            review_result
+        )
+
+        # Duplicate findings are removed from the displayed key findings.
+        self.assertEqual(len(result["key_findings"]), 2)
+
+        # Evidence indexes must still refer to original Researcher positions.
+        supported_indexes = [
+            item["finding_index"]
+            for item in result["supported_findings"]
+        ]
+
+        review_indexes = [
+            item["finding_index"]
+            for item in result["findings_needing_evidence"]
+        ]
+
+        self.assertEqual(supported_indexes, [0, 3])
+        self.assertEqual(review_indexes, [2])
+
+        # The empty finding at index 1 must not create a false assessment.
+        self.assertEqual(result["findings_not_assessed"], [])
+
+        # The third original finding must be reported as needing evidence.
+        self.assertTrue(
+            any(
+                "Finding 3 needs additional evidence" in gap
+                for gap in result["evidence_gaps"]
+            )
+        )
 
 
 if __name__ == "__main__":

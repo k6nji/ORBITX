@@ -1,16 +1,60 @@
+
 import streamlit as st
+import logging
+from pathlib import Path
 from datetime import datetime
+
 from backend.database import Database
 from backend.orchestrator import Orchestrator
 
-st.set_page_config(page_title="Orbitx Dashboard", page_icon="✦", layout="wide", initial_sidebar_state="expanded")
+
+# إعداد سجل تشخيص ORBITX
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+LOG_FILE = PROJECT_ROOT / "research_debug.log"
+
+orbitx_logger = logging.getLogger("ORBITX")
+orbitx_logger.setLevel(logging.INFO)
+
+if not any(
+    isinstance(handler, logging.FileHandler)
+    and Path(handler.baseFilename).resolve() == LOG_FILE.resolve()
+    for handler in orbitx_logger.handlers
+):
+    file_handler = logging.FileHandler(
+        LOG_FILE,
+        encoding="utf-8"
+    )
+    file_handler.setFormatter(
+        logging.Formatter(
+            "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+        )
+    )
+    orbitx_logger.addHandler(file_handler)
+
+orbitx_logger.propagate = False
+
+
+st.set_page_config(
+    page_title="Orbitx Dashboard",
+    page_icon="✦",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+
+def navigate_to(page_name):
+    st.session_state.page_navigation = page_name
+
+
 @st.cache_resource
 def get_backend_services():
     database = Database()
     orchestrator = Orchestrator()
     return database, orchestrator
 
+
 database, orchestrator = get_backend_services()
+
 # نقرأ سمة Streamlit نفسها (وليس تفضيل نظام التشغيل) حتى يتغير التطبيق
 # عندما يختار المستخدم Light أو Dark من قائمة Streamlit.
 try:
@@ -114,12 +158,17 @@ if is_light_theme:
     div[data-testid="stButton"] button:active { background:#10263e !important; transform:translateY(0); box-shadow:inset 0 2px 5px rgba(0,0,0,.25); }
     </style>
     """, unsafe_allow_html=True)
-
 with st.sidebar:
     st.markdown("<h2 style='direction:ltr;text-align:left;color:#61d9ff'>✦ ORBITX</h2>", unsafe_allow_html=True)
     st.caption("مجتمع وكلاء الذكاء الاصطناعي")
     st.markdown("### لوحة التحكم")
-    page = st.radio("التنقل", ["نظرة عامة", "الوكلاء", "المهام", "التقارير"], label_visibility="collapsed")
+    page = st.radio(
+    "التنقل",
+    ["نظرة عامة", "مهمة جديدة", "الوكلاء", "المهام", "التقارير"],
+    label_visibility="collapsed",
+    key="page_navigation"
+)
+
     st.divider()
     st.markdown("**حالة النظام**")
 
@@ -131,23 +180,43 @@ else:
     st.warning("النظام يعمل دون نموذج ذكاء اصطناعي")
 
 st.markdown("""<div class='hero rtl'><div class='eyebrow'>لوحة قيادة المشروع · الثلاثاء 17 نوفمبر 2026</div><h1>مرحبًا بك في Orbitx </h1><div class='sub'>تابع أداء الوكلاء، أدر المهام، وحوّل المعرفة إلى نتائج قابلة للتطبيق.</div></div>""", unsafe_allow_html=True)
-
 if "active_task" not in st.session_state:
     st.session_state.active_task = ""
+if "confirm_delete_run_id" not in st.session_state:
+    st.session_state.confirm_delete_run_id = None
 
 runs = database.get_recent_runs(100)
 
-if page == "نظرة عامة":
-    # 3) إدخال المهمة البحثية وتشغيلها
+if page == "مهمة جديدة":
+
     st.markdown(
-    "<div class='card rtl'>"
-    "<div class='card-title'>ابدأ مهمة بحثية جديدة "
-    "<span class='badge'>AI Powered</span></div>",
-    unsafe_allow_html=True
-)
+        "<div class='hero rtl'>"
+        "<div class='eyebrow'>ORBITX · NEW RESEARCH TASK</div>"
+        "<h1>إنشاء مهمة بحثية جديدة</h1>"
+        "<div class='sub'>اكتبي هدف البحث ودعي الوكلاء يتولون تنفيذه.</div>"
+        "</div>",
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        "<div class='card rtl'>"
+        "<div class='card-title'>تفاصيل المهمة "
+        "<span class='badge'>AI Powered</span></div>",
+        unsafe_allow_html=True
+    )
+
     with st.form("research_task_form"):
-        research_task = st.text_area("اكتب المهمة البحثية", placeholder="مثال: حلّل أحدث اتجاهات وكلاء الذكاء الاصطناعي واكتب أهم الفرص والتحديات...", height=90, label_visibility="visible")
-        submitted = st.form_submit_button("🚀 بدء تنفيذ المهمة", use_container_width=True)
+        research_task = st.text_area(
+            "اكتبي المهمة البحثية",
+            placeholder="مثال: حلّل أحدث اتجاهات الذكاء الاصطناعي...",
+            height=130
+        )
+
+        submitted = st.form_submit_button(
+            "🚀 بدء تنفيذ المهمة",
+            use_container_width=True
+        )
+
     if submitted:
         if not research_task.strip():
             st.warning("اكتبي المهمة البحثية أولًا.")
@@ -178,6 +247,13 @@ if page == "نظرة عامة":
 
     st.markdown("</div>", unsafe_allow_html=True)
 
+if page == "نظرة عامة":
+    st.button(
+    "🚀 إنشاء مهمة جديدة",
+    use_container_width=True,
+    on_click=navigate_to,
+    args=("مهمة جديدة",)
+)
     # 5 و6) التقرير النهائي وسجل المهام السابقة
     report_col, history_col = st.columns([1, 1])
     with report_col:
@@ -200,14 +276,103 @@ if page == "نظرة عامة":
                 st.markdown("### التوصيات")
                 for recommendation in report.get("recommendations", []):
                     st.write(f"- {recommendation}")
+                st.markdown("### مراجعة الأدلة")
+                evidence_status = report.get(
+                    "evidence_review_status",
+                    "not_available"
+                )
 
-                st.markdown("### فجوات الأدلة")
-                for gap in report.get("evidence_gaps", []):
-                    st.write(f"- {gap}")
+                if evidence_status == "no_detected_gaps":
+                    st.success(
+                        "لم تُكتشف فجوات في المطابقة النصية للنتائج مع المصادر."
+                    )
+                elif evidence_status == "needs_evidence_review":
+                    st.warning(
+                        "بعض النتائج تحتاج إلى أدلة إضافية أو مراجعة."
+                    )
+                else:
+                    st.info("مراجعة الأدلة غير متاحة.")
 
-                st.write("مستوى الثقة:", report.get("confidence", "غير محدد"))
-                st.write("نتيجة المراجعة:", report.get("review_score", 0))
-                st.write("اعتماد المراجع:", report.get("approved", False))
+                assessments = report.get("evidence_assessments", [])
+
+                supported = [
+                    item for item in assessments
+                    if isinstance(item, dict)
+                    and item.get("status") == "potentially_supported"
+                ]
+
+                needs_review = [
+                    item for item in assessments
+                    if isinstance(item, dict)
+                    and item.get("status") in [
+                        "weak_or_unmatched",
+                        "insufficient_evidence",
+                    ]
+                ]
+
+                not_assessed = [
+                    item for item in assessments
+                    if isinstance(item, dict)
+                    and item.get("status") == "not_assessed"
+                ]
+
+                st.markdown("#### النتائج ذات الدعم النصي المحتمل")
+                if supported:
+                    for item in supported:
+                        st.write(f"✓ {item.get('finding', 'نتيجة غير محددة')}")
+                else:
+                    st.caption("لا توجد نتائج في هذه الفئة.")
+
+                st.markdown("#### نتائج تحتاج إلى أدلة إضافية")
+                if needs_review:
+                    for item in needs_review:
+                        st.warning(
+                            item.get("finding", "نتيجة غير محددة")
+                        )
+                        st.caption(
+                            f"حالة التقييم: {item.get('status')}"
+                        )
+                else:
+                    st.caption("لا توجد نتائج في هذه الفئة.")
+
+                st.markdown("#### نتائج لم تُقيّم")
+                if not_assessed:
+                    for item in not_assessed:
+                        st.write(
+                            f"• {item.get('finding', 'نتيجة غير محددة')}"
+                        )
+                else:
+                    st.caption("لا توجد نتائج غير مُقيّمة.")
+
+                st.markdown("#### فجوات الأدلة")
+                evidence_gaps = report.get("evidence_gaps", [])
+
+                if evidence_gaps:
+                    for gap in evidence_gaps:
+                        st.write(f"- {gap}")
+                else:
+                    st.caption("لا توجد فجوات مسجلة.")
+
+                st.markdown("#### مستوى الثقة والمراجعة")
+                st.write(
+                    "مستوى الثقة:",
+                    report.get("confidence", "غير محدد")
+                )
+                st.write(
+                    "نتيجة المراجعة:",
+                    report.get("review_score", 0)
+                )
+                st.write(
+                    "اعتماد المراجع:",
+                    report.get("approved", False)
+                )
+
+                st.caption(
+                    "ملاحظة: الدعم النصي المحتمل يعتمد على تشابه نص النتيجة "
+                    "مع محتوى المصادر، ولا يُعد تحققًا مستقلًا من صحة المعلومة "
+                    "أو موثوقية المصدر."
+                )
+
 
                 st.download_button(
                     "تنزيل التقرير",
@@ -247,16 +412,21 @@ if page == "نظرة عامة":
     cols = st.columns(4)
 
     total_tasks = len(runs)
-
     completed_tasks = sum(
-        1 for item in runs
-        if item["status"] == "completed"
-    )
+    1 for item in runs
+    if item.get("status") == "completed"
+)
 
     incomplete_tasks = sum(
-        1 for item in runs
-        if item["status"] in ["incomplete", "error"]
-    )
+      1 for item in runs
+    if item.get("status") in [
+        "incomplete",
+        "error",
+        "needs_attention",
+        "needs_evidence_review",
+    ]
+)
+
 
     completion_rate = (
         round(completed_tasks / total_tasks * 100)
@@ -266,7 +436,7 @@ if page == "نظرة عامة":
     metrics = [
         ("إجمالي المهام", str(total_tasks), "من قاعدة البيانات"),
         ("المهام المكتملة", str(completed_tasks), "تنفيذ ناجح"),
-        ("المهام غير المكتملة", str(incomplete_tasks), "تحتاج مراجعة"),
+        ("مهام تحتاج مراجعة", str(incomplete_tasks), "تحتاج انتباهًا أو أدلة إضافية"),
         ("نسبة الإنجاز", f"{completion_rate}%", "حسب المهام المسجلة"),
     ]
 
@@ -290,12 +460,14 @@ if page == "نظرة عامة":
         if runs:
             for item in runs[:5]:
                 status = item.get("status", "unknown")
-
                 status_labels = {
-                    "completed": "مكتملة",
-                    "incomplete": "غير مكتملة",
-                    "error": "فشلت",
-                }
+    "completed": "مكتملة",
+    "incomplete": "غير مكتملة",
+    "error": "فشلت",
+    "needs_attention": "تحتاج مراجعة",
+    "needs_evidence_review": "تحتاج مراجعة الأدلة",
+}
+
 
                 st.markdown(f"**المهمة #{item['id']}**")
                 st.write(item["task"])
@@ -309,37 +481,95 @@ if page == "نظرة عامة":
 
         st.markdown("</div>", unsafe_allow_html=True)
 
+
     with right:
         st.markdown(
-            "<div class='card rtl'><div class='card-title'>نشاط الوكلاء "
-            "<span class='badge'>اليوم</span></div>",
+            "<div class='card rtl'>"
+            "<div class='card-title'>آخر المهام الفعلية "
+            "<span class='badge'>سجل التنفيذ</span></div>",
             unsafe_allow_html=True
         )
 
-        for icon, title, detail in [
-            ("🔎", "وكيل البحث جمع 12 مصدرًا", "منذ 8 دقائق"),
-            ("🧠", "وكيل التحليل اكتشف 3 رؤى جديدة", "منذ 24 دقيقة"),
-            ("✅", "اكتملت مهمة التقرير الأسبوعي", "منذ ساعة"),
-            ("🤝", "بدأت مراجعة مشتركة", "منذ ساعتين")
-        ]:
-            st.markdown(
-                f"<div class='activity'><b>{icon} &nbsp;{title}</b><br><small>{detail}</small></div>",
-                unsafe_allow_html=True
-            )
+        status_labels = {
+            "completed": "مكتملة",
+            "incomplete": "غير مكتملة",
+            "error": "فشلت",
+            "needs_attention": "تحتاج مراجعة",
+            "needs_evidence_review": "تحتاج مراجعة الأدلة",
+        }
+
+        if runs:
+            for item in runs[:5]:
+                result = item.get("result", {})
+                research = result.get("research", {})
+
+                if not isinstance(research, dict):
+                    research = {}
+
+                web_search = research.get("web_search", {})
+
+                if not isinstance(web_search, dict):
+                    web_search = {}
+
+                st.markdown(
+                    f"**المهمة #{item['id']}**"
+                )
+
+                st.write(item.get("task", "مهمة بدون اسم"))
+
+                status = item.get("status", "unknown")
+
+                st.caption(
+                    f"الحالة: {status_labels.get(status, status)}"
+                    f" · التاريخ: {item.get('created_at', 'غير متاح')}"
+                )
+
+                result_count = web_search.get("result_count")
+                fetched_count = web_search.get("fetched_count")
+
+                if result_count is not None:
+                    st.caption(
+                        f"نتائج البحث: {result_count}"
+                    )
+
+                if fetched_count is not None:
+                    st.caption(
+                        f"صفحات تم جلبها: {fetched_count}"
+                    )
+
+                st.divider()
+
+        else:
+            st.info("لا توجد مهام مسجلة حتى الآن.")
 
         st.markdown("</div>", unsafe_allow_html=True)
 
+
     st.write("")
     a, b, c = st.columns(3)
-
     with a:
-        st.button("＋ إنشاء مهمة جديدة", use_container_width=True)
+      st.button(
+            "＋ إنشاء مهمة جديدة",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("مهمة جديدة",)
+        )
 
     with b:
-        st.button("＋ إضافة وكيل", use_container_width=True)
+        st.button(
+            "＋ إضافة وكيل",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("الوكلاء",)
+        )
 
     with c:
-        st.button("عرض آخر تقرير →", use_container_width=True)
+        st.button(
+            "عرض آخر تقرير →",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("التقارير",)
+        )
 
 elif page == "الوكلاء":
 
@@ -362,9 +592,10 @@ elif page == "المهام":
         placeholder="اكتب اسم المهمة..."
     )
 
+
     status_filter = st.selectbox(
         "تصفية حسب الحالة",
-        ["كل المهام", "مكتملة", "غير مكتملة"]
+        ["كل المهام", "مكتملة", "تحتاج مراجعة"]
     )
 
     filtered_runs = runs
@@ -380,11 +611,15 @@ elif page == "المهام":
             item for item in filtered_runs
             if item["status"] == "completed"
         ]
-
-    elif status_filter == "غير مكتملة":
-        filtered_runs = [
+    elif status_filter == "تحتاج مراجعة":
+            filtered_runs = [
             item for item in filtered_runs
-            if item["status"] in ["incomplete", "error"]
+            if item.get("status") in [
+                "incomplete",
+                "error",
+                "needs_attention",
+                "needs_evidence_review",
+            ]
         ]
 
     st.caption(f"عدد المهام المعروضة: {len(filtered_runs)}")
@@ -398,27 +633,229 @@ elif page == "المهام":
 
                 result = item.get("result", {})
                 report = result.get("final_report")
-
                 if isinstance(report, dict):
                     st.markdown("### التقرير النهائي")
                     st.write(report.get("summary", "لا يوجد ملخص."))
+
                     st.write(
                         "**مستوى الثقة:**",
                         report.get("confidence", "غير محدد")
                     )
 
+                    st.write(
+                        "**حالة مراجعة الأدلة:**",
+                        report.get(
+                            "evidence_review_status",
+                            "غير متاحة"
+                        )
+                    )
+
+                    for assessment in report.get(
+                        "evidence_assessments", []
+                    ):
+                        if not isinstance(assessment, dict):
+                            continue
+
+                        finding = assessment.get(
+                            "finding",
+                            "نتيجة غير محددة"
+                        )
+                        status = assessment.get("status")
+
+                        if status == "potentially_supported":
+                            st.success(f"دعم نصي محتمل: {finding}")
+                        elif status in [
+                            "weak_or_unmatched",
+                            "insufficient_evidence",
+                        ]:
+                            st.warning(f"تحتاج أدلة إضافية: {finding}")
+                        elif status == "not_assessed":
+                            st.info(f"لم تُقيّم: {finding}")
+
+                    st.caption(
+                        "التطابق النصي لا يثبت صحة المعلومة بشكل مستقل."
+                    )
                 elif result.get("error"):
                     st.error(result["error"])
-
                 else:
                     st.info("لا يوجد تقرير نهائي لهذه المهمة.")
+                st.divider()
+                run_id = item["id"]
+                if st.session_state.confirm_delete_run_id == run_id:
+                    st.warning(
+                        f"هل أنت متأكدة من حذف المهمة #{run_id} "
+                        "ونتيجتها؟ لا يمكن التراجع عن هذا الإجراء."
+                    )
+                    confirm_col, cancel_col = st.columns(2)
+
+                    with confirm_col:
+                        if st.button(
+                            "تأكيد الحذف",
+                            key=f"confirm_delete_{run_id}",
+                            use_container_width=True
+                        ):
+                            deleted = database.delete_run(run_id)
+
+                            if deleted:
+                                st.session_state.confirm_delete_run_id = None
+                                st.success("تم حذف المهمة ونتيجتها.")
+                                st.rerun()
+                            else:
+                                st.error("لم يتم العثور على المهمة.")
+
+                    with cancel_col:
+                        if st.button(
+                            "إلغاء",
+                            key=f"cancel_delete_{run_id}",
+                            use_container_width=True
+                        ):
+                            st.session_state.confirm_delete_run_id = None
+                            st.rerun()
+
+                else:
+                    if st.button(
+                        "🗑️ حذف المهمة",
+                        key=f"delete_run_{run_id}",
+                        use_container_width=True
+                    ):
+                        st.session_state.confirm_delete_run_id = run_id
+                        st.rerun()
+
 
     else:
         st.info("لا توجد مهام تطابق البحث أو التصفية.")
 
     st.markdown("</div>", unsafe_allow_html=True)
 
-else:
-    st.markdown("<div class='card rtl'><div class='card-title'>التقارير والمخرجات</div><p style='color:#91a4bf'>ستظهر هنا التقارير التي ينتجها الوكلاء بعد اكتمال المهام ومراجعتها.</p>", unsafe_allow_html=True)
-    st.download_button("تنزيل تقرير تجريبي", "Orbitx weekly report\nStatus: Demo", "orbitx-report.txt", use_container_width=True)
+elif page == "التقارير":
+    st.markdown(
+        "<div class='card rtl'>"
+        "<div class='card-title'>التقارير والمخرجات "
+        "<span class='badge'>تقارير ORBITX</span></div>",
+        unsafe_allow_html=True
+    )
+    reports = []
+    for item in runs:
+        result = item.get("result", {})
+        report = result.get("final_report")
+
+        if isinstance(report, dict):
+            reports.append((item, report))
+    st.markdown("### التقارير المحفوظة")
+    st.caption(f"عدد التقارير المتاحة: {len(reports)}")
+    if reports:
+        for item, report in reports:
+            run_id = item.get("id", "unknown")
+            status = item.get("status", "unknown")
+            with st.expander(
+                f"التقرير #{run_id} — {item.get('task', 'مهمة بدون اسم')[:65]}"
+            ):
+                st.write("**تاريخ الإنشاء:**", item.get("created_at"))
+                st.write("**حالة المهمة:**", status)
+                st.markdown("#### الملخص")
+                st.write(report.get("summary", "لا يوجد ملخص."))
+                st.markdown("#### النتائج الرئيسية")
+                findings = report.get("key_findings", [])
+                if findings:
+                    for finding in findings:
+                        st.write(f"- {finding}")
+                else:
+                    st.caption("لا توجد نتائج رئيسية.")
+                st.markdown("#### التوصيات")
+                recommendations = report.get("recommendations", [])
+                if recommendations:
+                    for recommendation in recommendations:
+                        st.write(f"- {recommendation}")
+                else:
+                    st.caption("لا توجد توصيات.")
+                st.markdown("#### مراجعة الأدلة")
+                evidence_status = report.get(
+                    "evidence_review_status",
+                    "not_available"
+                )
+                st.write("حالة مراجعة الأدلة:", evidence_status)
+                assessments = report.get("evidence_assessments", [])
+                if assessments:
+                    for assessment in assessments:
+                        if not isinstance(assessment, dict):
+                            continue
+                        finding = assessment.get(
+                            "finding", "نتيجة غير محددة"
+                        )
+                        evidence_state = assessment.get("status")
+                        if evidence_state == "potentially_supported":
+                            st.success(f"دعم نصي محتمل: {finding}")
+                        elif evidence_state in [
+                            "weak_or_unmatched",
+                            "insufficient_evidence",
+                        ]:
+                            st.warning(f"تحتاج أدلة إضافية: {finding}")
+                        elif evidence_state == "not_assessed":
+                            st.info(f"لم تُقيّم: {finding}")
+                else:
+                    st.caption("لا توجد تقييمات أدلة محفوظة لهذا التقرير.")
+                st.markdown("#### فجوات الأدلة")
+                for gap in report.get("evidence_gaps", []):
+                    st.write(f"- {gap}")
+                st.markdown("#### التقييم النهائي")
+                st.write("مستوى الثقة:", report.get("confidence", "غير محدد"))
+                st.write("نتيجة المراجعة:", report.get("review_score", 0))
+                st.write("اعتماد المراجع:", report.get("approved", False))
+                # إنشاء نسخة نصية فعلية من التقرير
+                report_lines = [
+                    "ORBITX - Research Report",
+                    "=" * 50,
+                    f"Task ID: {run_id}",
+                    f"Task: {item.get('task', '')}",
+                    f"Date: {item.get('created_at', '')}",
+                    f"Task Status: {status}",
+                    "",
+                    "SUMMARY",
+                    report.get("summary", ""),
+                    "",
+                    "KEY FINDINGS",
+                ]
+                for finding in report.get("key_findings", []):
+                    report_lines.append(f"- {finding}")
+
+                report_lines.extend(["", "RECOMMENDATIONS"])
+
+                for recommendation in report.get("recommendations", []):
+                    report_lines.append(f"- {recommendation}")
+
+                report_lines.extend([
+                    "",
+                    "EVIDENCE REVIEW",
+                    f"Status: {evidence_status}",
+                ])
+                for assessment in assessments:
+                    if isinstance(assessment, dict):
+                        report_lines.append(
+                            f"- [{assessment.get('status', 'unknown')}] "
+                            f"{assessment.get('finding', '')}"
+                        )
+                report_lines.extend(["", "EVIDENCE GAPS"])
+                for gap in report.get("evidence_gaps", []):
+                    report_lines.append(f"- {gap}")
+                report_lines.extend([
+                    "",
+                    "FINAL EVALUATION",
+                    f"Confidence: {report.get('confidence', 'unknown')}",
+                    f"Review Score: {report.get('review_score', 0)}",
+                    f"Reviewer Approved: {report.get('approved', False)}",
+                    "",
+                    "Note: Potential textual support does not independently "
+                    "verify factual accuracy or source reliability.",
+                ])
+                report_text = "\n".join(report_lines)
+                st.download_button(
+                    "تنزيل التقرير الكامل",
+                    data=report_text,
+                    file_name=f"ORBITX-report-{run_id}.txt",
+                    mime="text/plain",
+                    use_container_width=True,
+                    key=f"download_report_{run_id}",
+                )
+    else:
+        st.info("لا توجد تقارير محفوظة حتى الآن.")
     st.markdown("</div>", unsafe_allow_html=True)

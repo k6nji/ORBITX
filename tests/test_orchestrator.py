@@ -77,8 +77,7 @@ class TestOrchestrator(unittest.TestCase):
         result = self.orchestrator.run("Research AI")
 
         self.assertEqual(result["status"], "completed")
-        self.assertEqual(result["project"], "ORBTIX")
-
+        self.assertEqual(result["project"], "ORBITX")
     def test_manager_receives_task_and_context(self):
         context = {"language": "Arabic"}
 
