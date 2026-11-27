@@ -9,11 +9,10 @@ import json
 from typing import Any, Dict, List
 
 import requests
-from dotenv import load_dotenv
+
 
 
 # Load environment variables from the .env file
-load_dotenv()
 
 # Distinguish between omitted arguments and explicitly passed None
 _UNSET = object()
