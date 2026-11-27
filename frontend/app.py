@@ -1,7 +1,12 @@
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import streamlit as st
 import logging
-from pathlib import Path
 from datetime import datetime
 from html import escape
 import json
@@ -9,9 +14,8 @@ import json
 from backend.database import Database
 from backend.orchestrator import Orchestrator
 
-
 # إعداد سجل تشخيص ORBITX
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+LOG_FILE = PROJECT_ROOT / "research_debug.log"
 LOG_FILE = PROJECT_ROOT / "research_debug.log"
 
 orbitx_logger = logging.getLogger("ORBITX")
