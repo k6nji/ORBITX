@@ -1,6 +1,9 @@
 # ORBITX
 ### A Multi-Agent AI Research and Innovation System
 
+**Live Demo:** https://orbitx-kaivo.streamlit.app/  
+> The live web application is publicly accessible on both desktop and mobile browsers with no login required.
+
 ORBITX is a multi-agent AI system designed to coordinate specialized AI agents to perform research tasks, review research outputs, and generate structured analytical reports.
 
 The project aims to build an intelligent research environment where multiple agents collaborate through an organized workflow, with each agent contributing a specific capability.
@@ -70,32 +73,43 @@ ORBITX/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
-## Technologies
 
-- Python
-- Streamlit
-- SQLite
-- Requests
-- OpenAI-compatible Chat Completion API
-- Unit Testing (`unittest`)
+Technologies
+Python
+
+Streamlit
+
+SQLite
+
+Requests
+
+OpenAI-compatible Chat Completion API
+
+Unit Testing (unittest)
+
 Installation
-1. Clone the repository
+1.Clone the repository:
 git clone [https://github.com/k6nji/ORBITX.git](https://github.com/k6nji/ORBITX.git)
 cd ORBITX
-2. Create a virtual environment
-python -m venv .
-3. Activate the virtual environment
-Windows PowerShell:
+
+2.Create a virtual environment:
+python -m venv .venv
+
+3.Activate the virtual environment (Windows PowerShell):
 .\.venv\Scripts\Activate.ps1
-4. Install dependencies
+
+4.Install dependencies:
 pip install -r requirements.txt
 
-AI Model ConfigurationORBITX supports communication with an OpenAI-compatible Chat Completion API (such as Groq).Configure the following environment variables in a local .env file (do not commit .env or real API keys to Git):VariableDescriptionLLM_API_KEYAPI authentication keyLLM_BASE_URLAPI base URL (for example, https://api.groq.com/openai/v1)LLM_MODELModel identifier (for example, openai/gpt-oss-120b)AI-powered research requires a valid model configuration.
+AI Model ConfigurationORBITX supports communication with an OpenAI-compatible Chat Completion API (such as Groq). Configure the following environment variables in a local .env file (do not commit .env or real API keys to Git):VariableDescriptionLLM_API_KEYAPI authentication keyLLM_BASE_URLAPI base URL (for example, https://api.groq.com/openai/v1)LLM_MODELModel identifier (for example, openai/gpt-oss-120b)
+AI-powered research requires a valid model configuration.
+
+For cloud deployment on **Streamlit Community Cloud**, configure these same variables inside the app's **Secrets** settings using TOML format (`KEY = "value"`).
 
 Running the Application
-Launch the Streamlit dashboard:
+1.Launch the Streamlit dashboard:
 .\.venv\Scripts\python.exe -m streamlit run frontend/app.py
-Or run the CLI entry point:
+2.Or run the CLI entry point:
 .\.venv\Scripts\python.exe main.py
 
 Running Tests
@@ -103,7 +117,7 @@ Run the automated test suite from the project root:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
 Current Limitations
-.ORBITX is an evolving prototype with clear boundaries on verification:
+ORBITX is an evolving prototype with clear boundaries on verification:
 
 .Text overlap and fetched page content do not constitute independent factual or live URL verification.
 
@@ -111,8 +125,8 @@ Current Limitations
 
 .AI-powered research synthesis requires a configured compatible model.
 
-.Future Development
-.Planned improvements include:
+Future Development
+Planned improvements include:
 
 .Expanding multi-source retrieval and source credibility scoring.
 
@@ -123,8 +137,7 @@ Current Limitations
 .Supporting deeper research and innovation workflows.
 
 Project Status
-Development Stage: Prototype
-
+.Development Stage: Prototype
 ORBITX is under active development as a multi-agent research and innovation system.
 
 Built by Team Kaivo.
