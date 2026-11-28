@@ -1,18 +1,29 @@
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from agent.manager import ManagerAgent
 
-manager = ManagerAgent()
 
-result = manager.run(
-    "Research how artificial intelligence improves cybersecurity"
-)
+def main() -> None:
+    manager = ManagerAgent()
 
-print("Manager Status:", result["status"])
-print("Task:", result["task"])
-print("Execution Order:", result["execution_order"])
+    result = manager.run(
+        "Research how artificial intelligence improves cybersecurity"
+    )
 
-print("\nExecution Plan:")
+    print("Manager Status:", result["status"])
+    print("Task:", result["task"])
+    print("Execution Order:", result["execution_order"])
 
-for step in result["plan"]:
-    print(step["step"], "-", step["agent"])
-    print(step["objective"])
+    print("\nExecution Plan:")
+    for step in result["plan"]:
+        print(f"{step['step']} - {step['agent']}")
+        print(step["objective"])
+
+
+if __name__ == "__main__":
+    main()

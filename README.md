@@ -17,26 +17,26 @@ ORBITX aims to evolve into a flexible multi-agent environment that can support r
 
 The current prototype includes:
 
-- **Manager Agent:** Receives tasks and creates an execution plan.
-- **Researcher Agent:** Processes research tasks and generates structured research outputs through an AI model when configured.
-- **Reviewer Agent:** Evaluates research output structure, completeness, and the presence of supporting evidence.
-- **Analyst Agent:** Combines research and review results into a structured analytical report.
-- **Orchestration System:** Coordinates the agents and manages the workflow.
-- **Database:** Stores tasks and their results using SQLite.
+- **Manager Agent:** Receives tasks, validates inputs, and creates an execution plan.
+- **Researcher Agent:** Collects web evidence when a search service is configured and generates structured research outputs through a compatible AI model.
+- **Reviewer Agent:** Evaluates research structure, URL usability, limitations reporting, and heuristic claim-to-evidence overlap while distinguishing full-page content from RSS metadata.
+- **Analyst Agent:** Combines research and review results into a structured analytical report with key findings, evidence gaps, and recommendations.
+- **Orchestration System:** Coordinates the agents across stages, handles errors cleanly, and builds the final report.
+- **Database:** Stores tasks and execution results using SQLite with input validation and safe connection handling.
 - **Streamlit Dashboard:** Provides an interface for submitting tasks and viewing reports and task history.
-- **Automated Tests:** Tests the main agents, database, LLM client, and orchestration workflow.
+- **Automated Tests:** Unit tests (`unittest`) covering the agents, database, LLM client, and orchestration workflow.
 
 ## Agent Workflow
 
 The current workflow follows these stages:
 
 1. The user submits a research task.
-2. The Manager Agent creates an execution plan.
-3. The Researcher Agent processes the task when an AI model is configured.
-4. The Reviewer Agent evaluates the generated research output.
-5. The Analyst Agent produces a structured analytical report.
-6. The Orchestrator combines the results and returns the final task status.
-7. The database stores the task and its results.
+2. The Manager Agent validates the task and creates an execution plan.
+3. The Researcher Agent gathers evidence and generates structured findings when an AI model is configured.
+4. The Reviewer Agent checks structure, source quality, and preliminary evidence overlap.
+5. The Analyst Agent synthesizes findings, gaps, and recommendations into an analytical report.
+6. The Orchestrator combines the stage outputs and determines the final task status.
+7. The SQLite database stores the task and its results.
 
 ## Project Structure
 
@@ -52,7 +52,8 @@ ORBITX/
 ├── backend/
 │   ├── orchestrator.py
 │   ├── database.py
-│   └── llm_client.py
+│   ├── llm_client.py
+│   └── search_service.py
 │
 ├── frontend/
 │   └── app.py
@@ -65,11 +66,10 @@ ORBITX/
 │   └── test_orchestrator.py
 │
 ├── main.py
-├── requirements.txt
+├── .env.example
 ├── .gitignore
+├── requirements.txt
 └── README.md
-```
-
 ## Technologies
 
 - Python
@@ -78,96 +78,53 @@ ORBITX/
 - Requests
 - OpenAI-compatible Chat Completion API
 - Unit Testing (`unittest`)
-
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/k6nji/ORBITX.git
+Installation
+1. Clone the repository
+git clone [https://github.com/k6nji/ORBITX.git](https://github.com/k6nji/ORBITX.git)
 cd ORBITX
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activate the virtual environment
-
-**Windows PowerShell:**
-
-```powershell
+2. Create a virtual environment
+python -m venv .
+3. Activate the virtual environment
+Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
-```
-
-### 4. Install dependencies
-
-```bash
+4. Install dependencies
 pip install -r requirements.txt
-```
 
-## AI Model Configuration
+AI Model ConfigurationORBITX supports communication with an OpenAI-compatible Chat Completion API (such as Groq).Configure the following environment variables in a local .env file (do not commit .env or real API keys to Git):VariableDescriptionLLM_API_KEYAPI authentication keyLLM_BASE_URLAPI base URL (for example, https://api.groq.com/openai/v1)LLM_MODELModel identifier (for example, openai/gpt-oss-120b)AI-powered research requires a valid model configuration.
 
-ORBITX supports communication with an OpenAI-compatible Chat Completion API.
-
-Configure the following environment variables:
-
-| Variable | Description |
-|---|---|
-| `LLM_API_KEY` | API authentication key |
-| `LLM_BASE_URL` | API base URL |
-| `LLM_MODEL` | Model identifier |
-
-Do not commit API keys or other private credentials to the repository.
-
-The AI-powered research functionality requires a valid model configuration.
-
-## Running the Application
-
+Running the Application
 Launch the Streamlit dashboard:
+.\.venv\Scripts\python.exe -m streamlit run frontend/app.py
+Or run the CLI entry point:
+.\.venv\Scripts\python.exe main.py
 
-```bash
-streamlit run frontend/app.py
-```
-
-## Running Tests
-
-Run the automated test suite:
-
-```powershell
+Running Tests
+Run the automated test suite from the project root:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
 
-## Current Limitations
+Current Limitations
+.ORBITX is an evolving prototype with clear boundaries on verification:
 
-ORBITX is an evolving prototype. Some capabilities are still under development:
+.Text overlap and fetched page content do not constitute independent factual or live URL verification.
 
-- The external Search Tool is not yet integrated.
-- Independent verification of source content and live URLs is not yet implemented.
-- The Reviewer Agent currently performs structural checks and checks for the presence of evidence; it does not independently establish factual accuracy.
-- AI-powered research requires a configured compatible model.
+.RSS-only search results provide preliminary metadata rather than full article text and cannot receive full approval on their own.
 
-These limitations will be addressed as the project develops.
+.AI-powered research synthesis requires a configured compatible model.
 
-## Future Development
+.Future Development
+.Planned improvements include:
 
-Planned improvements include:
+.Expanding multi-source retrieval and source credibility scoring.
 
-- Integrating an external Search Tool.
-- Adding source verification capabilities.
-- Improving agent collaboration and task coordination.
-- Expanding the number of specialized agents.
-- Improving report generation and evaluation.
-- Supporting more advanced research and innovation workflows.
+.Improving agent collaboration and task coordination.
 
-## Project Status
+.Expanding specialized agents and report export formats.
 
-**Development Stage:** Prototype
+.Supporting deeper research and innovation workflows.
+
+Project Status
+Development Stage: Prototype
 
 ORBITX is under active development as a multi-agent research and innovation system.
 
----
-
-*Built by Team Kaivo.*
+Built by Team Kaivo.

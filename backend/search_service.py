@@ -1,24 +1,25 @@
-
-"""ORBITX - Google News RSS Search and Source Fetching Service."""
+"""ORBITX - Multi-Source Search (Google News RSS + Wikipedia) and Fetching Service."""
 
 from __future__ import annotations
 
 import logging
+import re
 import time
-from typing import Any, Dict
-from urllib.parse import urlparse
+from typing import Any, Dict, List
+from urllib.parse import quote, urlparse
 
-import requests
 from bs4 import BeautifulSoup
+import requests
 
 
 logger = logging.getLogger("ORBITX.SearchService")
 
 
 class SearchService:
-    """Search Google News RSS, rank sources, and fetch readable pages."""
+    """Search Google News RSS and Wikipedia, rank sources, and fetch pages."""
 
     RSS_URL = "https://news.google.com/rss/search"
+    WIKIPEDIA_API_TEMPLATE = "https://{lang}.wikipedia.org/w/api.php"
 
     OFFICIAL_DOMAINS = {
         "python.org",
@@ -43,6 +44,7 @@ class SearchService:
         "springer.com",
         "sciencedirect.com",
         "pubmed.ncbi.nlm.nih.gov",
+        "wikipedia.org",
     }
 
     LOWER_PRIORITY_DOMAINS = {
@@ -65,9 +67,8 @@ class SearchService:
 
         self.headers = {
             "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/120.0.0.0 Safari/537.36"
+                "ORBITX-ResearchBot/1.0 "
+                "(Mozilla/5.0; +https://github.com/k6nji/ORBITX)"
             ),
             "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
         }
@@ -76,25 +77,16 @@ class SearchService:
     def _valid_url(url: str) -> bool:
         try:
             parsed = urlparse(url)
-            return (
-                parsed.scheme in ("http", "https")
-                and bool(parsed.netloc)
-            )
+            return parsed.scheme in ("http", "https") and bool(parsed.netloc)
         except (TypeError, ValueError):
             return False
 
     @staticmethod
     def _get_domain(url: str) -> str:
         try:
-            hostname = (
-                (urlparse(url).hostname or "")
-                .lower()
-                .strip(".")
-            )
-
+            hostname = (urlparse(url).hostname or "").lower().strip(".")
             if hostname.startswith("www."):
                 hostname = hostname[4:]
-
             return hostname
         except (TypeError, ValueError):
             return ""
@@ -102,54 +94,36 @@ class SearchService:
     @classmethod
     def _is_google_news_url(cls, url: str) -> bool:
         domain = cls._get_domain(url)
-        return (
-            domain == "news.google.com"
-            or domain.endswith(".news.google.com")
-        )
+        return domain == "news.google.com" or domain.endswith(".news.google.com")
 
     @staticmethod
     def _matches_domain(domain: str, trusted_domain: str) -> bool:
-        return (
-            domain == trusted_domain
-            or domain.endswith("." + trusted_domain)
-        )
+        return domain == trusted_domain or domain.endswith("." + trusted_domain)
 
     @classmethod
     def _source_priority(cls, url: str) -> int:
         """Ranking heuristic, not a factual trust score."""
         domain = cls._get_domain(url)
-
         if not domain:
             return 4
-
-        if any(
-            cls._matches_domain(domain, item)
-            for item in cls.LOWER_PRIORITY_DOMAINS
-        ):
+        if any(cls._matches_domain(domain, item) for item in cls.LOWER_PRIORITY_DOMAINS):
             return 4
-
-        if any(
-            cls._matches_domain(domain, item)
-            for item in cls.OFFICIAL_DOMAINS
-        ):
+        if any(cls._matches_domain(domain, item) for item in cls.OFFICIAL_DOMAINS):
             return 0
-
         if domain.endswith(".gov"):
             return 0
-
         if domain.endswith(".edu"):
             return 1
-
-        if any(
-            cls._matches_domain(domain, item)
-            for item in cls.RESEARCH_DOMAINS
-        ):
+        if any(cls._matches_domain(domain, item) for item in cls.RESEARCH_DOMAINS):
             return 1
-
         if domain.startswith(("docs.", "developer.")):
             return 2
-
         return 3
+
+    @staticmethod
+    def _detect_wiki_lang(query: str) -> str:
+        """Choose Arabic Wikipedia if Arabic script is present, otherwise English."""
+        return "ar" if re.search(r"[\u0600-\u06FF]", query) else "en"
 
     def _get_with_retries(self, url: str, **kwargs: Any) -> Any:
         """Send an HTTP request with limited retries."""
@@ -158,160 +132,207 @@ class SearchService:
         for attempt in range(1, total_attempts + 1):
             try:
                 return self.session.get(url, **kwargs)
-
             except requests.RequestException:
                 if attempt >= total_attempts:
                     raise
-
                 delay = self.retry_delay * (2 ** (attempt - 1))
-
                 logger.warning(
                     "Request failed. Retrying (%s/%s) in %.1f seconds.",
                     attempt,
                     self.max_retries,
                     delay,
                 )
-
                 time.sleep(delay)
 
         raise requests.RequestException("Request failed.")
 
-    def search(self, query: str) -> Dict[str, Any]:
-        """Search Google News RSS and prioritize useful sources."""
-        query = str(query).strip()
-
-        if not query:
-            raise ValueError("Search query must not be empty.")
-
-        logger.info(
-            "Starting Google News RSS search | Query: %s",
-            query,
+    def _search_google_news(self, query: str) -> List[Dict[str, Any]]:
+        """Search Google News RSS and return normalized source items."""
+        response = self._get_with_retries(
+            self.RSS_URL,
+            params={
+                "q": query,
+                "hl": "en-US",
+                "gl": "US",
+                "ceid": "US:en",
+            },
+            headers=self.headers,
+            timeout=self.timeout,
         )
+        response.raise_for_status()
 
-        try:
-            response = self._get_with_retries(
-                self.RSS_URL,
-                params={
-                    "q": query,
-                    "hl": "en-US",
-                    "gl": "US",
-                    "ceid": "US:en",
-                },
-                headers=self.headers,
-                timeout=self.timeout,
+        soup = BeautifulSoup(response.content, "xml")
+        items = soup.find_all("item")
+
+        results: List[Dict[str, Any]] = []
+        for item in items:
+            title_tag = item.find("title")
+            link_tag = item.find("link")
+            source_tag = item.find("source")
+            description_tag = item.find("description")
+            date_tag = item.find("pubDate")
+
+            title = title_tag.get_text(" ", strip=True) if title_tag else ""
+            url = link_tag.get_text(strip=True) if link_tag else ""
+
+            if not title or not self._valid_url(url):
+                continue
+
+            publisher = (
+                source_tag.get_text(" ", strip=True)
+                if source_tag
+                else self._get_domain(url)
+            )
+            publisher_url = source_tag.get("url", "") if source_tag else ""
+
+            description = ""
+            if description_tag:
+                description = BeautifulSoup(
+                    description_tag.get_text(),
+                    "html.parser",
+                ).get_text(" ", strip=True)
+
+            priority_url = (
+                publisher_url if self._valid_url(publisher_url) else url
             )
 
-            response.raise_for_status()
-
-            soup = BeautifulSoup(response.content, "xml")
-            items = soup.find_all("item")
-
-            sources = []
-            seen_urls = set()
-
-            for item in items:
-                title_tag = item.find("title")
-                link_tag = item.find("link")
-                source_tag = item.find("source")
-                description_tag = item.find("description")
-                date_tag = item.find("pubDate")
-
-                title = (
-                    title_tag.get_text(" ", strip=True)
-                    if title_tag
-                    else ""
-                )
-
-                url = (
-                    link_tag.get_text(strip=True)
-                    if link_tag
-                    else ""
-                )
-
-                if not title or not self._valid_url(url):
-                    continue
-
-                if url in seen_urls:
-                    continue
-
-                seen_urls.add(url)
-
-                publisher = (
-                    source_tag.get_text(" ", strip=True)
-                    if source_tag
-                    else self._get_domain(url)
-                )
-
-                publisher_url = (
-                    source_tag.get("url", "")
-                    if source_tag
-                    else ""
-                )
-
-                description = ""
-
-                if description_tag:
-                    description = BeautifulSoup(
-                        description_tag.get_text(),
-                        "html.parser",
-                    ).get_text(" ", strip=True)
-
-                priority_url = (
-                    publisher_url
-                    if self._valid_url(publisher_url)
-                    else url
-                )
-
-                sources.append({
+            results.append(
+                {
                     "title": title,
                     "url": url,
                     "publisher": publisher,
                     "publisher_url": publisher_url,
                     "snippet": description,
                     "published_at": (
-                        date_tag.get_text(strip=True)
-                        if date_tag
-                        else ""
+                        date_tag.get_text(strip=True) if date_tag else ""
                     ),
                     "search_status": "found",
                     "fetch_status": "not_attempted",
                     "verified": False,
-                    "source_priority": self._source_priority(
-                        priority_url
-                    ),
-                })
-
-            sources.sort(
-                key=lambda source: source["source_priority"]
+                    "source_priority": self._source_priority(priority_url),
+                }
             )
 
-            sources = sources[:self.max_results]
+        return results
 
-            logger.info(
-                "Google News RSS completed | Results: %s",
-                len(sources),
+    def _search_wikipedia(self, query: str, limit: int = 5) -> List[Dict[str, Any]]:
+        """Search Wikipedia via MediaWiki Action API as a free fallback/supplement."""
+        lang = self._detect_wiki_lang(query)
+        api_url = self.WIKIPEDIA_API_TEMPLATE.format(lang=lang)
+        base_page_url = f"https://{lang}.wikipedia.org/wiki/"
+
+        response = self._get_with_retries(
+            api_url,
+            params={
+                "action": "query",
+                "list": "search",
+                "srsearch": query,
+                "srlimit": max(1, min(limit, 10)),
+                "format": "json",
+                "utf8": 1,
+            },
+            headers=self.headers,
+            timeout=self.timeout,
+        )
+        response.raise_for_status()
+
+        data = response.json()
+        search_items = (data.get("query") or {}).get("search") or []
+
+        results: List[Dict[str, Any]] = []
+        for entry in search_items:
+            title = str(entry.get("title") or "").strip()
+            if not title:
+                continue
+
+            slug = quote(title.replace(" ", "_"), safe="():/@!$&'*+,;=-._~")
+            url = f"{base_page_url}{slug}"
+            if not self._valid_url(url):
+                continue
+
+            raw_snippet = str(entry.get("snippet") or "")
+            snippet = BeautifulSoup(raw_snippet, "html.parser").get_text(
+                " ", strip=True
+            )
+            timestamp = str(entry.get("timestamp") or "")
+
+            results.append(
+                {
+                    "title": title,
+                    "url": url,
+                    "publisher": f"Wikipedia ({lang.upper()})",
+                    "publisher_url": f"https://{lang}.wikipedia.org",
+                    "snippet": snippet,
+                    "published_at": timestamp,
+                    "search_status": "found",
+                    "fetch_status": "not_attempted",
+                    "verified": False,
+                    "source_priority": self._source_priority(url),
+                }
             )
 
+        return results
+
+    def search(self, query: str) -> Dict[str, Any]:
+        """Search Google News RSS with automatic Wikipedia fallback."""
+        query = str(query).strip()
+        if not query:
+            raise ValueError("Search query must not be empty.")
+
+        logger.info("Starting multi-source search | Query: %s", query)
+
+        combined: List[Dict[str, Any]] = []
+        seen_urls = set()
+        errors: List[str] = []
+        used_providers: List[str] = []
+
+        # 1. Google News RSS
+        try:
+            rss_results = self._search_google_news(query)
+            used_providers.append("google_news_rss")
+            for src in rss_results:
+                if src["url"] not in seen_urls:
+                    seen_urls.add(src["url"])
+                    combined.append(src)
+        except requests.RequestException as exc:
+            logger.warning("Google News RSS request failed | Query: %s", query)
+            errors.append(f"Google News RSS: {type(exc).__name__}: {exc}")
+        except Exception as exc:
+            logger.warning("Unexpected RSS search error | Query: %s", query)
+            errors.append(f"Google News RSS: {type(exc).__name__}: {exc}")
+
+        # 2. Wikipedia fallback when RSS yields too few results
+        if len(combined) < self.max_results:
+            try:
+                wiki_results = self._search_wikipedia(
+                    query, limit=self.max_results
+                )
+                used_providers.append("wikipedia")
+                for src in wiki_results:
+                    if src["url"] not in seen_urls:
+                        seen_urls.add(src["url"])
+                        combined.append(src)
+            except requests.RequestException as exc:
+                logger.warning("Wikipedia search failed | Query: %s", query)
+                errors.append(f"Wikipedia: {type(exc).__name__}: {exc}")
+            except Exception as exc:
+                logger.warning("Unexpected Wikipedia search error | Query: %s", query)
+                errors.append(f"Wikipedia: {type(exc).__name__}: {exc}")
+
+        combined.sort(key=lambda source: source["source_priority"])
+        sources = combined[: self.max_results]
+
+        if sources:
             return {
-                "status": "completed" if sources else "no_results",
+                "status": "completed",
                 "query": query,
                 "sources": sources,
                 "result_count": len(sources),
-                "limitations": (
-                    []
-                    if sources
-                    else [
-                        "Google News RSS returned no usable results."
-                    ]
-                ),
+                "providers": used_providers,
+                "limitations": [],
             }
 
-        except requests.RequestException as exc:
-            logger.exception(
-                "Google News RSS request failed | Query: %s",
-                query,
-            )
-
+        if errors and not used_providers:
             return {
                 "status": "error",
                 "query": query,
@@ -321,44 +342,34 @@ class SearchService:
                 "failed_fetch_count": 0,
                 "rss_only_count": 0,
                 "limitations": [
-                    "Google News RSS could not be reached.",
+                    "Search providers could not be reached.",
                     "Check the network connection.",
                 ],
-                "error": f"{type(exc).__name__}: {exc}",
+                "error": " | ".join(errors),
             }
 
-        except Exception as exc:
-            logger.exception(
-                "Unexpected RSS search error | Query: %s",
-                query,
-            )
-
-            return {
-                "status": "error",
-                "query": query,
-                "sources": [],
-                "result_count": 0,
-                "fetched_count": 0,
-                "failed_fetch_count": 0,
-                "rss_only_count": 0,
-                "limitations": [
-                    "An unexpected error occurred during search."
-                ],
-                "error": f"{type(exc).__name__}: {exc}",
-            }
+        return {
+            "status": "no_results",
+            "query": query,
+            "sources": [],
+            "result_count": 0,
+            "limitations": ["No usable results returned from search providers."],
+            "error": " | ".join(errors) if errors else None,
+        }
 
     def fetch(self, source: Dict[str, Any]) -> Dict[str, Any]:
         """Fetch a publisher page and extract readable text."""
         result = dict(source)
-
         url = str(result.get("url") or "").strip()
 
-        result.update({
-            "fetch_status": "failed",
-            "content": "",
-            "http_status": None,
-            "verified": False,
-        })
+        result.update(
+            {
+                "fetch_status": "failed",
+                "content": "",
+                "http_status": None,
+                "verified": False,
+            }
+        )
 
         if not self._valid_url(url):
             result["fetch_error"] = "Invalid HTTP/HTTPS URL."
@@ -379,7 +390,6 @@ class SearchService:
 
             final_url = getattr(response, "url", url)
 
-            # Google News wrapper is not the publisher article.
             if self._is_google_news_url(final_url):
                 result["fetch_status"] = "rss_only"
                 result["content"] = result.get("snippet", "")
@@ -389,63 +399,39 @@ class SearchService:
                 )
                 return result
 
-            content_type = response.headers.get(
-                "Content-Type",
-                "",
-            )
-
+            content_type = response.headers.get("Content-Type", "")
             if "text/html" not in content_type.lower():
-                result["fetch_error"] = (
-                    "The URL did not return an HTML page."
-                )
+                result["fetch_error"] = "The URL did not return an HTML page."
                 return result
 
             response.encoding = response.apparent_encoding
 
-            page = BeautifulSoup(
-                response.text,
-                "html.parser",
-            )
-
-            for element in page([
-                "script",
-                "style",
-                "nav",
-                "footer",
-                "header",
-                "noscript",
-                "svg",
-            ]):
+            page = BeautifulSoup(response.text, "html.parser")
+            for element in page(
+                ["script", "style", "nav", "footer", "header", "noscript", "svg"]
+            ):
                 element.decompose()
 
-            page_title = (
-                page.title.get_text(" ", strip=True)
-                if page.title
-                else ""
-            )
-
+            page_title = page.title.get_text(" ", strip=True) if page.title else ""
             text = page.get_text(" ", strip=True)
 
             if not text:
                 result["fetch_status"] = "empty"
-                result["fetch_error"] = (
-                    "No readable page text was extracted."
-                )
+                result["fetch_error"] = "No readable page text was extracted."
                 return result
 
             if self._valid_url(final_url):
                 result["url"] = final_url
-                result["publisher_domain"] = self._get_domain(
-                    final_url
-                )
+                result["publisher_domain"] = self._get_domain(final_url)
 
-            # Preserve the original RSS headline and publisher.
-            result.update({
-                "title": result.get("title") or page_title,
-                "content": text[:12000],
-                "fetch_status": "fetched",
-                "verified": False,
-            })
+            result.update(
+                {
+                    "title": result.get("title") or page_title,
+                    "content": text[:12000],
+                    "fetch_status": "fetched",
+                    "verified": False,
+                }
+            )
 
             logger.info(
                 "Page fetched | URL: %s | Characters: %s",
@@ -454,34 +440,18 @@ class SearchService:
             )
 
         except requests.RequestException as exc:
-            result["fetch_error"] = (
-                f"{type(exc).__name__}: {exc}"
-            )
-
-            logger.warning(
-                "Page fetch failed | URL: %s | Error: %s",
-                url,
-                exc,
-            )
+            result["fetch_error"] = f"{type(exc).__name__}: {exc}"
+            logger.warning("Page fetch failed | URL: %s | Error: %s", url, exc)
 
         except Exception as exc:
-            result["fetch_error"] = (
-                f"{type(exc).__name__}: {exc}"
-            )
-
-            logger.exception(
-                "Unexpected page fetching error | URL: %s",
-                url,
-            )
+            result["fetch_error"] = f"{type(exc).__name__}: {exc}"
+            logger.exception("Unexpected page fetching error | URL: %s", url)
 
         return result
 
     def search_and_fetch(self, query: str) -> Dict[str, Any]:
         """Search, prioritize results, and fetch returned sources."""
-        logger.info(
-            "Starting search_and_fetch | Query: %s",
-            query,
-        )
+        logger.info("Starting search_and_fetch | Query: %s", query)
 
         search_result = self.search(query)
 
@@ -490,7 +460,6 @@ class SearchService:
                 "Search did not complete | Error: %s",
                 search_result.get("error"),
             )
-
             return {
                 **search_result,
                 "fetched_count": 0,
@@ -498,22 +467,18 @@ class SearchService:
                 "rss_only_count": 0,
             }
 
-        fetched = [
-            self.fetch(source)
-            for source in search_result["sources"]
-        ]
+        fetched = [self.fetch(source) for source in search_result["sources"]]
 
         fetched_count = sum(
-            source["fetch_status"] == "fetched"
-            for source in fetched
+            source["fetch_status"] == "fetched" for source in fetched
         )
-
         rss_only_count = sum(
-            source["fetch_status"] == "rss_only"
+            source["fetch_status"] == "rss_only" for source in fetched
+        )
+        failed_count = sum(
+            source["fetch_status"] not in ("fetched", "rss_only")
             for source in fetched
         )
-
-        failed_count = len(fetched) - fetched_count
 
         logger.info(
             "Search and fetch completed | Found: %s | "
@@ -530,10 +495,10 @@ class SearchService:
             "fetched_count": fetched_count,
             "failed_fetch_count": failed_count,
             "rss_only_count": rss_only_count,
-            "limitations": search_result["limitations"] + [
-                "Google News RSS focuses on news and published articles.",
-                "Some Google News links may not redirect to publisher pages.",
-                "RSS-only results contain metadata and snippets, not full articles.",
+            "limitations": search_result["limitations"]
+            + [
+                "Search combines news RSS feeds and Wikipedia articles.",
+                "Some news links may not redirect to full publisher articles.",
                 "Fetching a page does not independently verify its claims.",
                 "Source priority is a ranking heuristic, not proof of reliability.",
             ],

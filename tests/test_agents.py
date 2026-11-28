@@ -1,4 +1,3 @@
-
 """Unit tests for ORBITX Researcher, Reviewer, and Analyst agents.
 
 Run from the ORBITX project root:
@@ -10,6 +9,27 @@ import unittest
 from agent.analyst import AnalystAgent
 from agent.researcher import ResearcherAgent
 from agent.reviewer import ReviewerAgent
+
+
+def _dict_model(prompt: str):
+    return {
+        "summary": "A concise comparison.",
+        "findings": ["System A supports feature X."],
+        "sources": [
+            {
+                "title": "Docs",
+                "url": "https://example.com/docs",
+            }
+        ],
+    }
+
+
+def _json_string_model(prompt: str) -> str:
+    return '{"summary":"Done","findings":["Finding 1"],"sources":[]}'
+
+
+def _failing_model(prompt: str):
+    raise RuntimeError("model unavailable")
 
 
 class TestResearcherAgent(unittest.TestCase):
@@ -25,39 +45,18 @@ class TestResearcherAgent(unittest.TestCase):
         self.assertEqual(result["sources"], [])
 
     def test_model_dictionary_response_is_normalised(self):
-        model = lambda prompt: {
-            "summary": "A concise comparison.",
-            "findings": ["System A supports feature X."],
-            "sources": [
-                {
-                    "title": "Docs",
-                    "url": "https://example.com/docs"
-                }
-            ],
-        }
-
-        result = ResearcherAgent(model=model).run("Compare systems")
-
+        result = ResearcherAgent(model=_dict_model).run("Compare systems")
         self.assertEqual(result["status"], "completed")
         self.assertEqual(result["summary"], "A concise comparison.")
         self.assertEqual(len(result["sources"]), 1)
 
     def test_model_json_string_response_is_parsed(self):
-        model = lambda prompt: (
-            '{"summary":"Done","findings":["Finding 1"],"sources":[]}'
-        )
-
-        result = ResearcherAgent(model=model).run("Research a topic")
-
+        result = ResearcherAgent(model=_json_string_model).run("Research a topic")
         self.assertEqual(result["summary"], "Done")
         self.assertEqual(result["findings"], ["Finding 1"])
 
     def test_model_failure_is_returned_as_error(self):
-        def failing_model(prompt):
-            raise RuntimeError("model unavailable")
-
-        result = ResearcherAgent(model=failing_model).run("Research a topic")
-
+        result = ResearcherAgent(model=_failing_model).run("Research a topic")
         self.assertEqual(result["status"], "error")
         self.assertIn("RuntimeError", result["error"])
 
@@ -72,14 +71,13 @@ class TestReviewerAgent(unittest.TestCase):
             "sources": [
                 {
                     "title": "Database guide",
-                    "url": "https://example.com/guide"
+                    "url": "https://example.com/guide",
                 }
             ],
             "limitations": ["Performance depends on workload."],
         }
 
         result = ReviewerAgent().run(research)
-
         self.assertTrue(result["approved"])
         self.assertEqual(result["score"], 100)
 
@@ -93,7 +91,6 @@ class TestReviewerAgent(unittest.TestCase):
         }
 
         result = ReviewerAgent().run(research)
-
         self.assertFalse(result["approved"])
         self.assertFalse(result["checks"]["sources_present"])
         self.assertTrue(result["issues"])
@@ -106,19 +103,17 @@ class TestReviewerAgent(unittest.TestCase):
             "sources": [
                 {
                     "title": "Source",
-                    "url": "not-a-url"
+                    "url": "not-a-url",
                 }
             ],
             "limitations": ["One limitation."],
         }
 
         result = ReviewerAgent().run(research)
-
         self.assertFalse(result["checks"]["source_urls_usable"])
 
     def test_non_dictionary_input_returns_error(self):
         result = ReviewerAgent().run("not a dictionary")
-
         self.assertEqual(result["status"], "error")
         self.assertFalse(result["approved"])
 
@@ -136,7 +131,7 @@ class TestAnalystAgent(unittest.TestCase):
             "findings": [
                 "Aspect one",
                 "Aspect two",
-                "Aspect one"
+                "Aspect one",
             ],
             "limitations": ["The sample is limited."],
         }
@@ -149,25 +144,20 @@ class TestAnalystAgent(unittest.TestCase):
         }
 
         result = AnalystAgent().run(research, review)
-
         self.assertEqual(result["status"], "completed")
-        self.assertEqual(
-            result["key_findings"],
-            ["Aspect one", "Aspect two"]
-        )
+        self.assertEqual(result["key_findings"], ["Aspect one", "Aspect two"])
         self.assertIn("The sample is limited.", result["evidence_gaps"])
-        self.assertIn(
-            "Add another independent source.",
-            result["recommendations"]
-        )
+        self.assertIn("Add another independent source.", result["recommendations"])
         self.assertEqual(result["review_score"], 80)
 
     def test_missing_research_returns_incomplete_analysis(self):
-        result = AnalystAgent().run({
-            "task": "A task",
-            "summary": "",
-            "findings": []
-        })
+        result = AnalystAgent().run(
+            {
+                "task": "A task",
+                "summary": "",
+                "findings": [],
+            }
+        )
 
         self.assertEqual(result["status"], "incomplete")
         self.assertEqual(result["confidence"], "low")
@@ -175,7 +165,6 @@ class TestAnalystAgent(unittest.TestCase):
 
     def test_invalid_input_returns_error(self):
         result = AnalystAgent().run(None)
-
         self.assertEqual(result["status"], "error")
 
     def test_evidence_indexes_preserve_original_findings_positions(self):
@@ -214,32 +203,20 @@ class TestAnalystAgent(unittest.TestCase):
             },
         }
 
-        result = AnalystAgent().run(
-            research_result,
-            review_result
-        )
+        result = AnalystAgent().run(research_result, review_result)
 
-        # Duplicate findings are removed from the displayed key findings.
         self.assertEqual(len(result["key_findings"]), 2)
 
-        # Evidence indexes must still refer to original Researcher positions.
         supported_indexes = [
-            item["finding_index"]
-            for item in result["supported_findings"]
+            item["finding_index"] for item in result["supported_findings"]
         ]
-
         review_indexes = [
-            item["finding_index"]
-            for item in result["findings_needing_evidence"]
+            item["finding_index"] for item in result["findings_needing_evidence"]
         ]
 
         self.assertEqual(supported_indexes, [0, 3])
         self.assertEqual(review_indexes, [2])
-
-        # The empty finding at index 1 must not create a false assessment.
         self.assertEqual(result["findings_not_assessed"], [])
-
-        # The third original finding must be reported as needing evidence.
         self.assertTrue(
             any(
                 "Finding 3 needs additional evidence" in gap

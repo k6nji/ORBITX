@@ -1,4 +1,3 @@
-
 """Reviewer agent for quality-checking ORBITX research results.
 
 Performs deterministic structural checks and heuristic claim-to-evidence
@@ -47,6 +46,18 @@ ARABIC_STOP_WORDS = {
     "الذي", "الذين", "وقد", "وهي", "وهو", "انه", "انها",
     "به", "بها", "له", "لها", "ايضا",
 }
+
+
+def _dedupe_preserve_order(items: List[str]) -> List[str]:
+    result: List[str] = []
+    seen = set()
+    for item in items:
+        cleaned = item.strip()
+        key = cleaned.casefold()
+        if cleaned and key not in seen:
+            seen.add(key)
+            result.append(cleaned)
+    return result
 
 
 class ReviewerAgent:
@@ -125,14 +136,14 @@ class ReviewerAgent:
             return set()
 
         normalized = ReviewerAgent._normalize_arabic(text)
-
         words = re.findall(
             r"[a-zA-Z0-9_]+|[\u0621-\u064A]+",
             normalized,
         )
 
         return {
-            word for word in words
+            word
+            for word in words
             if len(word) > 2
             and word not in STOP_WORDS
             and word not in ARABIC_STOP_WORDS
@@ -151,12 +162,7 @@ class ReviewerAgent:
             "description",
             "content",
         )
-
-        parts = [
-            ReviewerAgent._text(source.get(field))
-            for field in fields
-        ]
-
+        parts = [ReviewerAgent._text(source.get(field)) for field in fields]
         return " ".join(part for part in parts if part)
 
     @staticmethod
@@ -165,10 +171,7 @@ class ReviewerAgent:
         if not isinstance(source, dict):
             return "unknown"
 
-        fetch_status = ReviewerAgent._text(
-            source.get("fetch_status")
-        ).lower()
-
+        fetch_status = ReviewerAgent._text(source.get("fetch_status")).lower()
         content = ReviewerAgent._text(source.get("content"))
 
         if fetch_status == "fetched" and content:
@@ -186,7 +189,6 @@ class ReviewerAgent:
         finding_index: int,
     ) -> Dict[str, Any]:
         """Find possible textual overlap without claiming verification."""
-
         claim = self._finding_text(finding)
         claim_tokens = self._tokens(claim)
 
@@ -213,28 +215,27 @@ class ReviewerAgent:
 
         for source_index, source in enumerate(sources):
             evidence_text = self._source_evidence(source)
-
             if not evidence_text:
                 continue
 
             evidence_tokens = self._tokens(evidence_text)
-
             if not evidence_tokens:
                 continue
 
             sources_with_text += 1
-
             overlap = claim_tokens.intersection(evidence_tokens)
             overlap_ratio = len(overlap) / len(claim_tokens)
 
             if len(overlap) >= 2 and overlap_ratio >= 0.25:
-                matches.append({
-                    "source_index": source_index,
-                    "url": self._source_url(source),
-                    "overlapping_terms": sorted(overlap),
-                    "overlap_ratio": round(overlap_ratio, 2),
-                    "evidence_type": self._source_evidence_type(source),
-                })
+                matches.append(
+                    {
+                        "source_index": source_index,
+                        "url": self._source_url(source),
+                        "overlapping_terms": sorted(overlap),
+                        "overlap_ratio": round(overlap_ratio, 2),
+                        "evidence_type": self._source_evidence_type(source),
+                    }
+                )
 
         if matches:
             result["status"] = "potentially_supported"
@@ -275,7 +276,6 @@ class ReviewerAgent:
         findings: List[Any],
         sources: List[Any],
     ) -> Dict[str, Any]:
-
         assessments = [
             self._review_finding_evidence(
                 finding=finding,
@@ -333,46 +333,23 @@ class ReviewerAgent:
 
         findings = self._items(research_result.get("findings"))
         findings_present = any(
-            bool(self._finding_text(item))
-            for item in findings
+            bool(self._finding_text(item)) for item in findings
         )
 
         sources = self._items(research_result.get("sources"))
-
-        source_urls = [
-            self._source_url(source)
-            for source in sources
-        ]
-
-        usable_urls = [
-            url for url in source_urls
-            if self._usable_url(url)
-        ]
+        source_urls = [self._source_url(source) for source in sources]
+        usable_urls = [url for url in source_urls if self._usable_url(url)]
 
         sources_present = bool(sources)
-        source_urls_usable = (
-            bool(usable_urls)
-            and len(usable_urls) == len(sources)
-        )
+        source_urls_usable = bool(usable_urls) and len(usable_urls) == len(sources)
 
-        limitations = self._items(
-            research_result.get("limitations")
-        )
+        limitations = self._items(research_result.get("limitations"))
+        limitations_reported = any(bool(self._text(item)) for item in limitations)
 
-        limitations_reported = any(
-            bool(self._text(item))
-            for item in limitations
-        )
-
-        # Explicitly classify sources. Unknown status is not assumed
-        # to mean that a page was or was not fetched.
-        evidence_types = [
-            self._source_evidence_type(source)
-            for source in sources
-        ]
-
+        evidence_types = [self._source_evidence_type(source) for source in sources]
         rss_only_count = evidence_types.count("rss_metadata_only")
         full_page_count = evidence_types.count("full_page")
+        unknown_count = evidence_types.count("unknown")
 
         full_content_available = full_page_count > 0
 
@@ -395,13 +372,9 @@ class ReviewerAgent:
             "limitations_reported": 10,
         }
 
-        # Preserve the original structural score.
         structural_score = sum(
-            weight
-            for name, weight in weights.items()
-            if checks[name]
+            weight for name, weight in weights.items() if checks[name]
         )
-
         score = structural_score
 
         issues: List[str] = []
@@ -458,45 +431,33 @@ class ReviewerAgent:
                     f"Finding {assessment['finding_index'] + 1}: "
                     f"{assessment['message']}"
                 )
-
                 suggestions.append(
                     "Review this finding and attach a relevant source "
                     "passage or supporting reference."
                 )
 
-        # RSS-only evidence is preliminary metadata, not full article
-        # evidence. It must not receive full approval.
         if sources and rss_only_count == len(sources):
             score = min(score, 55)
-
             issues.append(
                 "All available sources contain RSS metadata only. "
                 "No full article content was retrieved."
             )
-
             suggestions.append(
                 "Retrieve and review the original publisher pages "
                 "before approving the research report."
             )
-
         elif rss_only_count > 0:
             score = max(0, score - min(20, rss_only_count * 5))
-
             issues.append(
                 f"{rss_only_count} source(s) contain RSS metadata only."
             )
-
             suggestions.append(
                 "Prefer full publisher-page content for important findings."
             )
+
         score = max(0, min(100, score))
 
-        # A report based entirely on RSS metadata cannot be approved,
-        # even if its structure and URLs are complete.
-        evidence_is_adequate = (
-    not sources
-    or rss_only_count == 0
-)
+        evidence_is_adequate = not sources or rss_only_count == 0
 
         approved = (
             score >= self.approval_threshold
@@ -519,12 +480,15 @@ class ReviewerAgent:
                 "total_sources": len(sources),
                 "full_page_sources": full_page_count,
                 "rss_only_sources": rss_only_count,
-                "unknown_status_sources": evidence_types.count("unknown"),
+                "unknown_status_sources": unknown_count,
+                "full_page_count": full_page_count,
+                "rss_only_count": rss_only_count,
+                "unknown_count": unknown_count,
                 "full_content_available": full_content_available,
             },
             "evidence_review": evidence_review,
-            "issues": issues,
-            "suggestions": suggestions,
+            "issues": _dedupe_preserve_order(issues),
+            "suggestions": _dedupe_preserve_order(suggestions),
             "verification_scope": (
                 "Structural checks and heuristic evidence matching only. "
                 "RSS metadata is treated as preliminary evidence. "

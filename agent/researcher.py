@@ -1,4 +1,3 @@
-
 """Researcher agent for ORBITX.
 
 The agent accepts an optional model callable and an optional search service.
@@ -55,6 +54,32 @@ limitations instead of guessing.
 """
 
 
+def _strip_markdown_fences(text: str) -> str:
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        lines = cleaned.splitlines()
+        if len(lines) >= 2:
+            lines = lines[1:]
+            if lines and lines[-1].strip() == "```":
+                lines = lines[:-1]
+            cleaned = "\n".join(lines).strip()
+    return cleaned
+
+
+def _dedupe_strings(values: List[Any]) -> List[str]:
+    result: List[str] = []
+    seen = set()
+    for item in values:
+        if item is None:
+            continue
+        text = str(item).strip()
+        key = text.casefold()
+        if text and key not in seen:
+            seen.add(key)
+            result.append(text)
+    return result
+
+
 class ResearcherAgent:
     """Create a structured research result from a task and optional context."""
 
@@ -92,10 +117,8 @@ class ResearcherAgent:
     def _as_list(value: Any) -> List[Any]:
         if value is None:
             return []
-
         if isinstance(value, list):
             return value
-
         return [value]
 
     @staticmethod
@@ -103,7 +126,6 @@ class ResearcherAgent:
         search_result: Optional[Dict[str, Any]],
     ) -> Dict[str, int]:
         """Calculate search, fetched, RSS-only, and failed counts."""
-
         if not isinstance(search_result, dict):
             return {
                 "result_count": 0,
@@ -113,22 +135,15 @@ class ResearcherAgent:
             }
 
         sources = search_result.get("sources") or []
-
         if not isinstance(sources, list):
             sources = []
 
-        result_count = search_result.get(
-            "result_count",
-            len(sources),
-        )
-
+        result_count = search_result.get("result_count", len(sources))
         fetched_count = search_result.get("fetched_count", 0)
-
         rss_only_count = sum(
             1
             for source in sources
-            if isinstance(source, dict)
-            and source.get("fetch_status") == "rss_only"
+            if isinstance(source, dict) and source.get("fetch_status") == "rss_only"
         )
 
         try:
@@ -147,15 +162,9 @@ class ResearcherAgent:
         )
 
         try:
-            failed_fetch_count = max(
-                0,
-                int(failed_fetch_count or 0),
-            )
+            failed_fetch_count = max(0, int(failed_fetch_count or 0))
         except (TypeError, ValueError):
-            failed_fetch_count = max(
-                0,
-                result_count - fetched_count,
-            )
+            failed_fetch_count = max(0, result_count - fetched_count)
 
         return {
             "result_count": result_count,
@@ -170,14 +179,13 @@ class ResearcherAgent:
         task: str,
     ) -> Dict[str, Any]:
         if isinstance(response, str):
-            text = response.strip()
-
+            text = _strip_markdown_fences(response)
             try:
                 response = json.loads(text)
             except json.JSONDecodeError:
                 response = {
-                    "summary": text,
-                    "findings": [text] if text else [],
+                    "summary": response.strip(),
+                    "findings": [response.strip()] if response.strip() else [],
                 }
 
         if not isinstance(response, dict):
@@ -186,27 +194,18 @@ class ResearcherAgent:
                 "findings": [],
             }
 
-        summary = response.get(
-            "summary",
-            response.get("answer", ""),
-        )
-
+        summary = response.get("summary", response.get("answer", ""))
         findings = self._as_list(response.get("findings"))
+        limitations = _dedupe_strings(self._as_list(response.get("limitations")))
 
         return {
             "agent": "researcher",
-            "status": (
-                "completed"
-                if (summary or findings)
-                else "incomplete"
-            ),
+            "status": "completed" if (summary or findings) else "incomplete",
             "task": task,
             "summary": str(summary or "").strip(),
             "findings": findings,
             "sources": self._as_list(response.get("sources")),
-            "limitations": self._as_list(
-                response.get("limitations")
-            ),
+            "limitations": limitations,
             "follow_up_questions": self._as_list(
                 response.get("follow_up_questions")
             ),
@@ -218,13 +217,8 @@ class ResearcherAgent:
         context: Optional[Dict[str, Any]],
     ) -> Dict[str, Any]:
         """Search and fetch pages, returning evidence and limitations."""
-
         if self.search_service is None:
-            logger.warning(
-                "No search service configured | Task: %s",
-                task,
-            )
-
+            logger.warning("No search service configured | Task: %s", task)
             return {
                 "attempted": False,
                 "result": None,
@@ -234,45 +228,30 @@ class ResearcherAgent:
         context = context or {}
         query = str(context.get("search_query") or task).strip()
 
-        logger.info(
-            "Starting web evidence collection | Query: %s",
-            query,
-        )
+        logger.info("Starting web evidence collection | Query: %s", query)
 
         try:
             result = self.search_service.search_and_fetch(query)
-
             if not isinstance(result, dict):
-                raise TypeError(
-                    "Search service must return a dictionary."
-                )
+                raise TypeError("Search service must return a dictionary.")
 
-            limitations = self._as_list(
-                result.get("limitations")
-            )
+            limitations = self._as_list(result.get("limitations"))
 
             if result.get("status") == "error":
                 logger.error(
                     "Web search returned an error | Error: %s",
                     result.get("error", "No error details"),
                 )
-
                 limitations.append(
-                    "Web search failed. No reliable web evidence "
-                    "was available."
+                    "Web search failed. No reliable web evidence was available."
                 )
 
             sources = result.get("sources") or []
-
             if not isinstance(sources, list):
                 sources = []
 
             if not sources:
-                logger.warning(
-                    "No usable web sources returned | Query: %s",
-                    query,
-                )
-
+                logger.warning("No usable web sources returned | Query: %s", query)
                 limitations.append(
                     "No usable web sources were found for this query."
                 )
@@ -297,10 +276,7 @@ class ResearcherAgent:
                     "content was not retrieved."
                 )
 
-            if (
-                counts["result_count"] > 0
-                and counts["fetched_count"] == 0
-            ):
+            if counts["result_count"] > 0 and counts["fetched_count"] == 0:
                 limitations.append(
                     "No full article pages were successfully fetched. "
                     "Research findings must remain limited to available "
@@ -314,22 +290,16 @@ class ResearcherAgent:
                 )
 
             result["rss_only_count"] = counts["rss_only_count"]
-            result["failed_fetch_count"] = (
-                counts["failed_fetch_count"]
-            )
+            result["failed_fetch_count"] = counts["failed_fetch_count"]
 
             return {
                 "attempted": True,
                 "result": result,
-                "limitations": limitations,
+                "limitations": _dedupe_strings(limitations),
             }
 
         except Exception as exc:
-            logger.exception(
-                "Web evidence collection failed | Query: %s",
-                query,
-            )
-
+            logger.exception("Web evidence collection failed | Query: %s", query)
             return {
                 "attempted": True,
                 "result": {
@@ -353,7 +323,6 @@ class ResearcherAgent:
         search_result: Optional[Dict[str, Any]],
     ) -> Dict[str, Any]:
         """Prepare compact, explicitly unverified evidence for the model."""
-
         if not isinstance(search_result, dict):
             return {
                 "status": "not_available",
@@ -362,7 +331,6 @@ class ResearcherAgent:
 
         compact_sources = []
         sources = search_result.get("sources") or []
-
         if not isinstance(sources, list):
             sources = []
 
@@ -372,11 +340,7 @@ class ResearcherAgent:
 
             content = str(source.get("content") or "")
             snippet = str(source.get("snippet") or "")
-
-            fetch_status = source.get(
-                "fetch_status",
-                "unknown",
-            )
+            fetch_status = source.get("fetch_status", "unknown")
 
             if fetch_status == "fetched" and content.strip():
                 evidence_type = "full_page"
@@ -385,31 +349,28 @@ class ResearcherAgent:
             else:
                 evidence_type = "search_result"
 
-            compact_sources.append({
-                "title": str(source.get("title") or ""),
-                "url": str(source.get("url") or ""),
-                "publisher": str(source.get("publisher") or ""),
-                "published_at": source.get("published_at"),
-                "source_priority": source.get("source_priority"),
-                "snippet": snippet[:500],
-                "content": content[:1800],
-                "search_status": source.get(
-                    "search_status",
-                    "unknown",
-                ),
-                "fetch_status": fetch_status,
-                "http_status": source.get("http_status"),
-                "evidence_type": evidence_type,
-                "content_available": bool(content.strip()),
-                "verified": False,
-            })
+            compact_sources.append(
+                {
+                    "title": str(source.get("title") or ""),
+                    "url": str(source.get("url") or ""),
+                    "publisher": str(source.get("publisher") or ""),
+                    "published_at": source.get("published_at"),
+                    "source_priority": source.get("source_priority"),
+                    "snippet": snippet[:500],
+                    "content": content[:1800],
+                    "search_status": source.get("search_status", "unknown"),
+                    "fetch_status": fetch_status,
+                    "http_status": source.get("http_status"),
+                    "evidence_type": evidence_type,
+                    "content_available": bool(content.strip()),
+                    "verified": False,
+                }
+            )
 
             if len(compact_sources) >= 3:
                 break
 
-        counts = ResearcherAgent._get_source_counts(
-            search_result
-        )
+        counts = ResearcherAgent._get_source_counts(search_result)
 
         return {
             "status": search_result.get("status", "unknown"),
@@ -432,13 +393,11 @@ class ResearcherAgent:
         search_result: Optional[Dict[str, Any]],
     ) -> List[Dict[str, Any]]:
         """Return source metadata without including full page contents."""
-
         if not isinstance(search_result, dict):
             return []
 
         public_sources = []
         sources = search_result.get("sources") or []
-
         if not isinstance(sources, list):
             return []
 
@@ -451,17 +410,11 @@ class ResearcherAgent:
                 for key, value in source.items()
                 if key != "content"
             }
-
             public_source["verified"] = False
 
             if source.get("fetch_status") == "rss_only":
-                public_source["evidence_type"] = (
-                    "rss_metadata_only"
-                )
-            elif (
-                source.get("fetch_status") == "fetched"
-                and source.get("content")
-            ):
+                public_source["evidence_type"] = "rss_metadata_only"
+            elif source.get("fetch_status") == "fetched" and source.get("content"):
                 public_source["evidence_type"] = "full_page"
             else:
                 public_source["evidence_type"] = "search_result"
@@ -476,23 +429,14 @@ class ResearcherAgent:
         context: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Run research using web evidence when configured."""
-
         task = str(task).strip()
-
         if not task:
             raise ValueError("Research task must not be empty.")
 
-        logger.info(
-            "Research task started | Task: %s",
-            task,
-        )
+        logger.info("Research task started | Task: %s", task)
 
         if self.model is None:
-            logger.error(
-                "Research model is not configured | Task: %s",
-                task,
-            )
-
+            logger.error("Research model is not configured | Task: %s", task)
             return {
                 "agent": "researcher",
                 "status": "not_configured",
@@ -514,48 +458,28 @@ class ResearcherAgent:
                 "requires_model": True,
             }
 
-        web_research = self._collect_web_evidence(
-            task,
-            context,
-        )
-
+        web_research = self._collect_web_evidence(task, context)
         model_context = dict(context or {})
 
         if web_research["attempted"]:
-            model_context["web_research"] = (
-                self._prepare_evidence_for_prompt(
-                    web_research["result"]
-                )
+            model_context["web_research"] = self._prepare_evidence_for_prompt(
+                web_research["result"]
             )
 
-        prompt = self.build_prompt(
-            task,
-            model_context,
-        )
+        prompt = self.build_prompt(task, model_context)
 
         try:
             logger.info("Sending research prompt to LLM")
-
             response = self.model(prompt)
-
             logger.info("LLM response received")
 
-            result = self._normalise_response(
-                response,
-                task,
-            )
-
+            result = self._normalise_response(response, task)
             result["requires_model"] = False
 
             if web_research["attempted"]:
                 search_result = web_research["result"]
-                counts = self._get_source_counts(
-                    search_result
-                )
-
-                result["sources"] = self._public_sources(
-                    search_result
-                )
+                counts = self._get_source_counts(search_result)
+                result["sources"] = self._public_sources(search_result)
 
                 if counts["fetched_count"] > 0:
                     evidence_quality = "full_pages_available"
@@ -565,22 +489,17 @@ class ResearcherAgent:
                     evidence_quality = "limited"
 
                 result["web_search"] = {
-                    "status": search_result.get(
-                        "status",
-                        "unknown",
-                    ),
+                    "status": search_result.get("status", "unknown"),
                     "query": search_result.get("query", ""),
                     "result_count": counts["result_count"],
                     "fetched_count": counts["fetched_count"],
                     "rss_only_count": counts["rss_only_count"],
-                    "failed_fetch_count": (
-                        counts["failed_fetch_count"]
-                    ),
+                    "failed_fetch_count": counts["failed_fetch_count"],
                     "evidence_quality": evidence_quality,
                 }
 
-                result["limitations"].extend(
-                    web_research["limitations"]
+                result["limitations"] = _dedupe_strings(
+                    result["limitations"] + web_research["limitations"]
                 )
 
             logger.info(
@@ -592,18 +511,10 @@ class ResearcherAgent:
             return result
 
         except Exception as exc:
-            logger.exception(
-                "Research model execution failed"
-            )
-
-            limitations = [
-                "Research execution failed."
-            ]
-
+            logger.exception("Research model execution failed")
+            limitations = ["Research execution failed."]
             if web_research["attempted"]:
-                limitations.extend(
-                    web_research["limitations"]
-                )
+                limitations.extend(web_research["limitations"])
 
             return {
                 "agent": "researcher",
@@ -612,13 +523,11 @@ class ResearcherAgent:
                 "summary": "",
                 "findings": [],
                 "sources": (
-                    self._public_sources(
-                        web_research["result"]
-                    )
+                    self._public_sources(web_research["result"])
                     if web_research["attempted"]
                     else []
                 ),
-                "limitations": limitations,
+                "limitations": _dedupe_strings(limitations),
                 "follow_up_questions": [],
                 "error": f"{type(exc).__name__}: {exc}",
                 "requires_model": True,
