@@ -44,6 +44,18 @@ st.set_page_config(
 )
 
 
+STATUS_LABELS = {
+    "completed": "مكتملة",
+    "completed_with_fallback": "مكتملة بمسار بديل (حدود أدلة موضحة)",
+    "incomplete": "غير مكتملة",
+    "error": "فشلت",
+    "running": "قيد التنفيذ",
+    "pending": "قيد الانتظار",
+    "needs_attention": "تحتاج مراجعة",
+    "needs_evidence_review": "تحتاج مراجعة الأدلة",
+}
+
+
 def navigate_to(page_name: str) -> None:
     if page_name == "مهمة جديدة":
         st.session_state["research_input"] = ""
@@ -164,13 +176,7 @@ def build_report_pdf(run: dict) -> bytes:
             write_text(content)
 
     status = run.get("status")
-    status_text = {
-        "completed": "مكتملة",
-        "incomplete": "غير مكتملة",
-        "error": "فشلت",
-        "running": "قيد التنفيذ",
-        "pending": "قيد الانتظار",
-    }.get(status, status or "غير محددة")
+    status_text = STATUS_LABELS.get(status, status or "غير محددة")
 
     section(
         "بيانات المهمة",
@@ -184,7 +190,7 @@ def build_report_pdf(run: dict) -> bytes:
         ],
     )
 
-    if status != "completed":
+    if status not in ("completed", "completed_with_fallback"):
         section(
             "تنبيه",
             "هذه المهمة غير مكتملة؛ المخرجات لا تمثل تقريرًا مكتملًا "
@@ -228,14 +234,15 @@ def build_report_pdf(run: dict) -> bytes:
     )
 
     score = report.get("review_score")
-    section(
-        "تقييم التقرير",
-        [
-            f"مستوى الثقة: {confidence_text}",
-            f"نتيجة المراجعة: {score if score is not None else 'غير متوفر'}",
-            f"اعتماد المراجع: {approval_text}",
-        ],
-    )
+    eval_items = [
+        f"مستوى الثقة: {confidence_text}",
+        f"نتيجة المراجعة: {score if score is not None else 'غير متوفر'}",
+        f"اعتماد المراجع: {approval_text}",
+    ]
+    if report.get("confidence_basis"):
+        eval_items.append(f"أساس الثقة: {report['confidence_basis']}")
+
+    section("تقييم التقرير", eval_items)
 
     return bytes(pdf.output())
 
@@ -244,15 +251,17 @@ def render_evidence_review(report: dict) -> None:
     with st.container(border=True):
         st.markdown("#### مراجعة الأدلة")
         evidence_status = report.get("evidence_review_status", "not_available")
+        assessments = report.get("evidence_assessments", [])
 
         if evidence_status == "no_detected_gaps":
-            st.success("لم تُكتشف فجوات في المطابقة النصية للنتائج مع المصادر.")
+            if assessments:
+                st.success("لم تُكتشف فجوات في المطابقة النصية للنتائج مع المصادر.")
+            else:
+                st.info("لا توجد فجوات أدلة مسجلة؛ لا توجد مصادر خارجية مرفقة للتحقق النصي.")
         elif evidence_status == "needs_evidence_review":
             st.warning("بعض النتائج تحتاج إلى أدلة إضافية أو مراجعة.")
         else:
             st.info("مراجعة الأدلة غير متاحة.")
-
-        assessments = report.get("evidence_assessments", [])
 
         supported = [
             item
@@ -305,8 +314,10 @@ def render_evidence_review(report: dict) -> None:
 
 
 def render_report(report: dict, run_status: str) -> None:
-    if run_status != "completed":
+    if run_status not in ("completed", "completed_with_fallback"):
         st.warning("المهمة تحتاج مراجعة؛ المخرجات لا تمثل تقريرًا مكتملًا معتمدًا.")
+    elif report.get("fallback_used"):
+        st.info("تم توليد هذه الإجابة عبر مسار بديل (Fallback) مع توضيح حدود الأدلة.")
 
     with st.container(border=True):
         st.markdown("#### 📝 الملخص")
@@ -355,6 +366,8 @@ def render_report(report: dict, run_status: str) -> None:
         st.write("**مستوى الثقة:**", confidence_text)
         st.write("**نتيجة المراجعة:**", score if score is not None else "غير متوفر")
         st.write("**اعتماد المراجع:**", approval_text)
+        if report.get("confidence_basis"):
+            st.caption(f"أساس الثقة: {report['confidence_basis']}")
 
 
 @st.cache_resource
@@ -563,14 +576,6 @@ if "confirm_delete_run_id" not in st.session_state:
 
 runs = database.get_recent_runs(100)
 
-status_labels = {
-    "completed": "مكتملة",
-    "incomplete": "غير مكتملة",
-    "error": "فشلت",
-    "needs_attention": "تحتاج مراجعة",
-    "needs_evidence_review": "تحتاج مراجعة الأدلة",
-}
-
 if page == "مهمة جديدة":
     st.markdown(
         "<div class='hero rtl'>"
@@ -613,13 +618,13 @@ if page == "مهمة جديدة":
                     st.session_state.active_task = research_task.strip()
                     st.session_state["last_run_id"] = run_id
 
-                if result.get("status") == "completed":
+                if result.get("status") in ("completed", "completed_with_fallback"):
                     st.success("اكتملت المهمة بنجاح!")
                 elif result.get("status") == "error":
                     st.error("حدث خطأ أثناء تنفيذ المهمة.")
                     st.write(result.get("error", "لا توجد تفاصيل إضافية."))
                 else:
-                    st.warning(f"حالة المهمة: {result.get('status', 'unknown')}")
+                    st.warning(f"حالة المهمة: {STATUS_LABELS.get(result.get('status', ''), result.get('status', 'unknown'))}")
 
                 st.rerun()
 
@@ -632,7 +637,9 @@ elif page == "نظرة عامة":
     cols = st.columns(4)
 
     total_tasks = len(runs)
-    completed_tasks = sum(1 for item in runs if item.get("status") == "completed")
+    completed_tasks = sum(
+        1 for item in runs if item.get("status") in ("completed", "completed_with_fallback")
+    )
     incomplete_tasks = sum(
         1
         for item in runs
@@ -671,7 +678,7 @@ elif page == "نظرة عامة":
                 st.markdown(f"**المهمة #{item['id']}**")
                 st.write(item["task"])
                 st.caption(
-                    f"الحالة: {status_labels.get(status, status)} · التاريخ: {item['created_at']}"
+                    f"الحالة: {STATUS_LABELS.get(status, status)} · التاريخ: {item['created_at']}"
                 )
                 st.divider()
         else:
@@ -699,7 +706,7 @@ elif page == "نظرة عامة":
                 st.markdown(f"**المهمة #{item['id']}**")
                 st.write(item.get("task", "مهمة بدون اسم"))
                 st.caption(
-                    f"الحالة: {status_labels.get(status, status)} · "
+                    f"الحالة: {STATUS_LABELS.get(status, status)} · "
                     f"التاريخ: {item.get('created_at', 'غير متاح')}"
                 )
 
@@ -761,7 +768,7 @@ elif page == "نظرة عامة":
                     <b>{escape(str(item['task'][:55]))}</b><br>
                     <small>
                         رقم المهمة: {item['id']} ·
-                        الحالة: {item['status']} ·
+                        الحالة: {STATUS_LABELS.get(item['status'], item['status'])} ·
                         التاريخ: {item['created_at']}
                     </small>
                 </div>
@@ -846,7 +853,9 @@ elif page == "المهام":
         ]
 
     if status_filter == "مكتملة":
-        filtered_runs = [item for item in filtered_runs if item["status"] == "completed"]
+        filtered_runs = [
+            item for item in filtered_runs if item["status"] in ("completed", "completed_with_fallback")
+        ]
     elif status_filter == "تحتاج مراجعة":
         filtered_runs = [
             item
@@ -861,7 +870,7 @@ elif page == "المهام":
         for display_number, item in enumerate(filtered_runs, start=1):
             with st.expander(f"المهمة {display_number} — {item['task'][:70]}"):
                 st.write("**اسم المهمة:**", item["task"])
-                st.write("**الحالة:**", item["status"])
+                st.write("**الحالة:**", STATUS_LABELS.get(item["status"], item["status"]))
                 st.write("**تاريخ الإنشاء:**", item["created_at"])
 
                 result = item.get("result", {})
@@ -966,7 +975,7 @@ elif page == "التقارير":
                 f"التقرير {display_number} — {item.get('task', 'مهمة بدون اسم')[:65]}"
             ):
                 st.write("**تاريخ الإنشاء:**", item.get("created_at"))
-                st.write("**حالة المهمة:**", status)
+                st.write("**حالة المهمة:**", STATUS_LABELS.get(status, status))
                 render_report(report, status)
 
                 evidence_status = report.get("evidence_review_status", "not_available")

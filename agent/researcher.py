@@ -18,7 +18,13 @@ logger = logging.getLogger("ORBITX.Researcher")
 
 RESEARCHER_SYSTEM_PROMPT = """You are the Researcher Agent in ORBITX.
 
-Research the user's task carefully and return evidence-based findings.
+Research the user's task carefully and return structured, accurate, and practical findings.
+
+Core rules:
+- Distinguish clearly between confirmed/supported facts, preliminary clues or assumptions, and unknowns that require verification.
+- Do not invent facts, statistics, quotations, URLs, or sources.
+- Match the language of the user's task/context unless explicitly instructed otherwise.
+- Keep findings focused and directly relevant to the task.
 
 When web research evidence is provided:
 - Base factual findings only on the supplied evidence.
@@ -29,15 +35,21 @@ When web research evidence is provided:
 - Remember that fetched page content is not independently verified.
 - Prefer reliable and primary sources when the available evidence allows it.
 - Cite only sources included in the supplied web research evidence.
-- Do not invent facts, statistics, quotations, URLs, or sources.
 - Clearly distinguish supported findings, preliminary clues, assumptions, and unknowns.
 - If evidence is insufficient, state that clearly in limitations.
 - Never describe an RSS-only result as a fully reviewed article.
 
+When no external web evidence is provided or search results are empty:
+- Answer clearly and helpfully using reliable foundational knowledge if applicable, while explicitly marking assumptions or items that need verification.
+- Do not claim that external web sources were searched or verified when they were not.
+- State clearly in limitations what could not be externally verified.
+
 Return ONLY valid JSON with this schema:
 {
   "summary": "concise answer",
-  "findings": ["specific finding"],
+  "findings": [
+    "specific finding (label clearly if assumption or needs verification)"
+  ],
   "sources": [
     {
       "title": "source title",
@@ -45,7 +57,7 @@ Return ONLY valid JSON with this schema:
       "publisher": "..."
     }
   ],
-  "limitations": ["what could not be verified"],
+  "limitations": ["what could not be verified or what is assumed"],
   "follow_up_questions": ["useful unresolved question"]
 }
 
@@ -109,8 +121,9 @@ class ResearcherAgent:
             f"RESEARCH TASK:\n{task}\n\n"
             "ADDITIONAL CONTEXT (JSON):\n"
             f"{json.dumps(context, ensure_ascii=False, default=str, indent=2)}\n\n"
-            "Return the requested JSON object. Do not claim that sources were"
-            " checked unless you actually checked them."
+            "Return ONLY the requested JSON object. Explicitly separate confirmed "
+            "points from assumptions or items needing verification, and do not "
+            "claim sources were checked unless they were actually provided."
         )
 
     @staticmethod
@@ -195,8 +208,26 @@ class ResearcherAgent:
             }
 
         summary = response.get("summary", response.get("answer", ""))
-        findings = self._as_list(response.get("findings"))
+        findings = _dedupe_strings(self._as_list(response.get("findings")))
         limitations = _dedupe_strings(self._as_list(response.get("limitations")))
+        follow_up_questions = _dedupe_strings(
+            self._as_list(response.get("follow_up_questions"))
+        )
+
+        clean_sources: List[Dict[str, Any]] = []
+        for src in self._as_list(response.get("sources")):
+            if isinstance(src, dict):
+                url = str(src.get("url") or "").strip()
+                title = str(src.get("title") or "").strip()
+                publisher = str(src.get("publisher") or "").strip()
+                if title or url:
+                    clean_sources.append(
+                        {
+                            "title": title or url,
+                            "url": url,
+                            "publisher": publisher,
+                        }
+                    )
 
         return {
             "agent": "researcher",
@@ -204,11 +235,9 @@ class ResearcherAgent:
             "task": task,
             "summary": str(summary or "").strip(),
             "findings": findings,
-            "sources": self._as_list(response.get("sources")),
+            "sources": clean_sources,
             "limitations": limitations,
-            "follow_up_questions": self._as_list(
-                response.get("follow_up_questions")
-            ),
+            "follow_up_questions": follow_up_questions,
         }
 
     def _collect_web_evidence(
@@ -218,7 +247,7 @@ class ResearcherAgent:
     ) -> Dict[str, Any]:
         """Search and fetch pages, returning evidence and limitations."""
         if self.search_service is None:
-            logger.warning("No search service configured | Task: %s", task)
+            logger.info("No search service configured | Task: %s", task)
             return {
                 "attempted": False,
                 "result": None,
@@ -243,7 +272,7 @@ class ResearcherAgent:
                     result.get("error", "No error details"),
                 )
                 limitations.append(
-                    "Web search failed. No reliable web evidence was available."
+                    "Web search failed; external web verification was unavailable."
                 )
 
             sources = result.get("sources") or []
@@ -253,7 +282,7 @@ class ResearcherAgent:
             if not sources:
                 logger.warning("No usable web sources returned | Query: %s", query)
                 limitations.append(
-                    "No usable web sources were found for this query."
+                    "No external web sources were returned for this query."
                 )
 
             counts = self._get_source_counts(result)
@@ -465,6 +494,15 @@ class ResearcherAgent:
             model_context["web_research"] = self._prepare_evidence_for_prompt(
                 web_research["result"]
             )
+        else:
+            model_context["web_research"] = {
+                "status": "not_configured",
+                "result_count": 0,
+                "fetched_count": 0,
+                "rss_only_count": 0,
+                "failed_fetch_count": 0,
+                "sources": [],
+            }
 
         prompt = self.build_prompt(task, model_context)
 
@@ -485,8 +523,10 @@ class ResearcherAgent:
                     evidence_quality = "full_pages_available"
                 elif counts["rss_only_count"] > 0:
                     evidence_quality = "rss_metadata_only"
+                elif counts["result_count"] > 0:
+                    evidence_quality = "snippets_only"
                 else:
-                    evidence_quality = "limited"
+                    evidence_quality = "no_web_sources"
 
                 result["web_search"] = {
                     "status": search_result.get("status", "unknown"),
@@ -501,6 +541,17 @@ class ResearcherAgent:
                 result["limitations"] = _dedupe_strings(
                     result["limitations"] + web_research["limitations"]
                 )
+            else:
+                result["sources"] = []
+                result["web_search"] = {
+                    "status": "not_configured",
+                    "query": str((context or {}).get("search_query") or task).strip(),
+                    "result_count": 0,
+                    "fetched_count": 0,
+                    "rss_only_count": 0,
+                    "failed_fetch_count": 0,
+                    "evidence_quality": "no_search_service",
+                }
 
             logger.info(
                 "Research task finished | Status: %s | Findings: %s",

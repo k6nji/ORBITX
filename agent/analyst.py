@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional
 
 
@@ -48,6 +49,36 @@ class AnalystAgent:
                 result.append(cleaned)
 
         return result
+
+    @staticmethod
+    def _extract_context_constraints(research_result: Dict[str, Any]) -> Dict[str, Any]:
+        """Extract budget, scope, or priority hints from task/context if present."""
+        topic = AnalystAgent._text(research_result.get("task"))
+        summary = AnalystAgent._text(research_result.get("summary"))
+        combined = f"{topic} {summary}".lower()
+
+        budget_mentions = re.findall(
+            r"(?:\$|usd|sar|yer|budget|ميزانية|تكلفة|سعر)\s*[:\-]?\s*[\d,]+(?:\.\d+)?(?:\s*(?:k|m|الف|مليون))?",
+            combined,
+            flags=re.IGNORECASE,
+        )
+        has_budget_constraint = bool(
+            budget_mentions
+            or any(
+                k in combined
+                for k in ("budget", "cost", "cheap", "low-cost", "ميزانية", "تكلفة", "محدود")
+            )
+        )
+        has_urgency_or_priority = any(
+            k in combined
+            for k in ("priority", "urgent", "first", "mvp", "أولوية", "عاجل", "البدء", "أهم")
+        )
+
+        return {
+            "has_budget_constraint": has_budget_constraint,
+            "budget_hints": budget_mentions[:3],
+            "has_priority_focus": has_urgency_or_priority,
+        }
 
     @staticmethod
     def _source_quality(
@@ -160,7 +191,7 @@ class AnalystAgent:
                         "status": "not_assessed",
                         "matched_sources": [],
                         "message": (
-                            "No evidence assessment was provided for this finding."
+                            "No separate claim-level evidence assessment was recorded."
                         ),
                     }
                 )
@@ -196,6 +227,53 @@ class AnalystAgent:
                 "source credibility, or independent verification."
             ),
         }
+
+    def _prioritize_recommendations(
+        self,
+        raw_recommendations: List[str],
+        constraints: Dict[str, Any],
+        has_findings_or_summary: bool,
+        has_gaps: bool,
+    ) -> List[Dict[str, Any]]:
+        """Rank recommendations by priority, context, and budget fit."""
+        scored: List[tuple[int, str, str]] = []
+
+        for rec in self._unique(raw_recommendations):
+            lower = rec.lower()
+            priority_score = 50
+
+            if not has_findings_or_summary and (
+                "research" in lower or "additional" in lower or "بحث" in lower
+            ):
+                priority_score = 95
+            elif any(
+                k in lower
+                for k in ("budget", "cost", "low-cost", "ميزانية", "تكلفة", "أولوية", "priority", "core", "essential")
+            ):
+                priority_score = 85 if (constraints["has_budget_constraint"] or constraints["has_priority_focus"]) else 75
+            elif has_gaps and any(
+                k in lower for k in ("verify", "source", "passage", "evidence", "تحقق", "مصدر", "أدلة")
+            ):
+                priority_score = 72
+            elif any(k in lower for k in ("full", "publisher", "article", "كامل", "مقال")):
+                priority_score = 60
+
+            tier = "high" if priority_score >= 80 else ("medium" if priority_score >= 65 else "low")
+            scored.append((priority_score, tier, rec))
+
+        scored.sort(key=lambda entry: (-entry[0], entry[2]))
+
+        prioritized_items: List[Dict[str, Any]] = []
+        for rank, (p_score, tier, text) in enumerate(scored, start=1):
+            prioritized_items.append(
+                {
+                    "rank": rank,
+                    "priority": tier,
+                    "priority_score": p_score,
+                    "recommendation": text,
+                }
+            )
+        return prioritized_items
 
     def run(
         self,
@@ -249,104 +327,119 @@ class AnalystAgent:
         findings_needing_evidence = evidence_analysis["findings_needing_evidence"]
         findings_not_assessed = evidence_analysis["findings_not_assessed"]
         source_quality = self._source_quality(research_result, review_result)
+        constraints = self._extract_context_constraints(research_result)
 
         generated_evidence_gaps: List[str] = []
 
         for item in findings_needing_evidence:
+            if item.get("status") == "no_external_source_text":
+                continue
             generated_evidence_gaps.append(
                 f"Finding {item['finding_index'] + 1} needs additional evidence: "
                 f"{item['finding']}"
             )
 
-        for item in findings_not_assessed:
+        if source_quality["total_sources"] > 0 and source_quality["all_sources_rss_only"]:
             generated_evidence_gaps.append(
-                f"Finding {item['finding_index'] + 1} has not been assessed "
-                f"against source evidence: {item['finding']}"
-            )
-
-        if source_quality["all_sources_rss_only"]:
-            generated_evidence_gaps.append(
-                "All retrieved sources contain RSS metadata only; "
+                "Retrieved sources contain RSS metadata only; "
                 "full article content was not available."
             )
 
         gaps = self._unique(limitations + review_issues + generated_evidence_gaps)
 
-        recommendations = list(review_suggestions)
+        candidate_recommendations: List[str] = []
 
-        if findings_needing_evidence:
-            recommendations.append(
-                "Collect relevant source passages for findings without "
-                "sufficient textual support."
+        if constraints["has_budget_constraint"] or constraints["has_priority_focus"]:
+            candidate_recommendations.append(
+                "Prioritize high-impact, low-cost actions first that fit "
+                "the stated context and budget constraints before expanding scope."
             )
 
-        if findings_not_assessed:
-            recommendations.append(
-                "Run evidence assessment for findings that have not "
-                "yet been reviewed."
+        candidate_recommendations.extend(review_suggestions)
+
+        if findings_needing_evidence and source_quality["total_sources"] > 0:
+            candidate_recommendations.append(
+                "Verify claims that lacked direct source match against "
+                "reliable primary sources."
             )
 
         if source_quality["all_sources_rss_only"]:
-            recommendations.append(
-                "Retrieve and review full article content before relying "
-                "on these sources for final conclusions."
+            candidate_recommendations.append(
+                "Fetch full article pages for key claims when higher "
+                "verification depth is needed."
             )
 
         if not findings and not summary:
-            recommendations.insert(
+            candidate_recommendations.insert(
                 0,
-                "Request additional research before drawing conclusions.",
+                "Provide clearer task context or run an additional research "
+                "pass before drawing conclusions.",
             )
 
-        recommendations = self._unique(recommendations)
+        has_content = bool(findings or summary)
+        has_real_gaps = bool(generated_evidence_gaps or review_issues)
+
+        prioritized = self._prioritize_recommendations(
+            raw_recommendations=candidate_recommendations,
+            constraints=constraints,
+            has_findings_or_summary=has_content,
+            has_gaps=has_real_gaps,
+        )
+        recommendations = [entry["recommendation"] for entry in prioritized]
 
         if summary:
             executive_summary = summary
         elif findings:
             executive_summary = " ".join(findings[:3])
         else:
-            executive_summary = "No research findings are available for analysis yet."
+            executive_summary = (
+                "Limited structured output was produced; review available context "
+                "and refine the request to obtain a fuller answer."
+            )
 
         score = review_result.get("score") if review_result else None
         approved = review_result.get("approved") if review_result else None
 
         evidence_review_available = evidence_analysis["evidence_review_available"]
-        has_evidence_gaps = bool(findings_needing_evidence or findings_not_assessed)
+        has_evidence_gaps = bool(generated_evidence_gaps)
         all_sources_rss_only = source_quality["all_sources_rss_only"]
 
-        if not findings or not summary or approved is False or all_sources_rss_only:
+        if not has_content:
             confidence = "low"
             confidence_basis = (
-                "The research is incomplete, the reviewer did not approve it, "
-                "or the available sources contain no full article content."
+                "No substantive summary or findings were produced yet."
             )
+            evidence_review_status = "insufficient_output"
         elif has_evidence_gaps:
             confidence = "low"
             confidence_basis = (
-                "One or more findings lack sufficient textual evidence "
-                "or have not been assessed."
+                "Some claims or sources have unresolved evidence gaps or "
+                "limited source detail; treat affected points cautiously."
             )
-        elif evidence_review_available:
-            confidence = "medium"
-            confidence_basis = (
-                "All assessed findings have potential textual overlap with "
-                "available sources. This is not independent factual verification."
-            )
-        else:
-            confidence = "medium"
-            confidence_basis = (
-                "A summary and findings are available, but claim-to-evidence "
-                "assessment is unavailable. Independent validation is still needed."
-            )
-
-        if all_sources_rss_only:
-            evidence_review_status = "rss_metadata_only"
-        elif has_evidence_gaps:
             evidence_review_status = "needs_evidence_review"
-        elif evidence_review_available:
+        elif source_quality["total_sources"] > 0 and source_quality["full_page_count"] > 0:
+            confidence = "high" if (score is None or score >= 75) else "medium"
+            confidence_basis = (
+                "Coherent findings supported by available full-page source "
+                "evidence without detected evidence gaps."
+            )
+            evidence_review_status = "no_detected_gaps"
+        elif source_quality["total_sources"] > 0 and all_sources_rss_only:
+            confidence = "medium"
+            confidence_basis = (
+                "Coherent answer with preliminary RSS metadata only; "
+                "no major evidence gaps detected, but full pages were not fetched."
+            )
             evidence_review_status = "no_detected_gaps"
         else:
-            evidence_review_status = "not_available"
+            confidence = "medium" if (score is None or score >= 60) else "low"
+            confidence_basis = (
+                "Coherent response without external web sources; no internal "
+                "evidence gaps detected, though external verification was not run."
+            )
+            evidence_review_status = (
+                "no_detected_gaps" if evidence_review_available else "not_available"
+            )
 
         implications = self._unique(
             [
@@ -357,13 +450,14 @@ class AnalystAgent:
 
         return {
             "agent": "analyst",
-            "status": "completed" if (summary or findings) else "incomplete",
+            "status": "completed" if has_content else "incomplete",
             "topic": self._text(research_result.get("task")),
             "executive_summary": executive_summary,
             "key_findings": findings,
             "implications": implications,
             "evidence_gaps": gaps,
             "recommendations": recommendations,
+            "prioritized_recommendations": prioritized,
             "review_score": score,
             "review_approved": approved,
             "confidence": confidence,
@@ -374,6 +468,7 @@ class AnalystAgent:
             "evidence_review_status": evidence_review_status,
             "evidence_warning": evidence_analysis["warning"],
             "source_quality": source_quality,
+            "context_constraints": constraints,
         }
 
     analyze = run

@@ -1,7 +1,8 @@
 """Reviewer agent for quality-checking ORBITX research results.
 
 Performs deterministic structural checks and heuristic claim-to-evidence
-matching. Distinguishes full-page evidence from RSS metadata.
+matching. Distinguishes full-page evidence from RSS metadata, and balances
+scoring when external web sources are unavailable or limited.
 Text overlap is not factual verification.
 """
 
@@ -17,9 +18,9 @@ REVIEW_CRITERIA = {
     "task_present": "The original research task is clear.",
     "summary_present": "A concise summary is provided.",
     "findings_present": "At least one specific finding is provided.",
-    "sources_present": "Sources are included for evidence-based claims.",
+    "sources_present": "Sources are included when external evidence is used.",
     "source_urls_usable": "Source entries contain usable HTTP/HTTPS URLs.",
-    "limitations_reported": "Uncertainties or limitations are disclosed when relevant.",
+    "limitations_reported": "Uncertainties, assumptions, or limitations are disclosed.",
     "full_content_available": "Full source content is available where required.",
 }
 
@@ -61,7 +62,7 @@ def _dedupe_preserve_order(items: List[str]) -> List[str]:
 
 
 class ReviewerAgent:
-    """Review research structure and potential evidence alignment."""
+    """Review research structure, confidence balance, and evidence alignment."""
 
     def __init__(self, approval_threshold: int = 70) -> None:
         if not 0 <= approval_threshold <= 100:
@@ -182,6 +183,14 @@ class ReviewerAgent:
 
         return "unknown"
 
+    @staticmethod
+    def _confidence_band(score: int) -> str:
+        if score >= 75:
+            return "high"
+        if score >= 45:
+            return "medium"
+        return "low"
+
     def _review_finding_evidence(
         self,
         finding: Any,
@@ -246,27 +255,27 @@ class ReviewerAgent:
                 for item in matches
             ):
                 result["message"] = (
-                    "Textual overlap was found only in RSS metadata. "
-                    "The full article content was not retrieved."
+                    "Textual overlap found in RSS metadata only; "
+                    "full article text was not retrieved."
                 )
             else:
                 result["message"] = (
-                    "Textual overlap found with one or more sources. "
-                    "This is not independent factual verification."
+                    "Textual overlap found with one or more sources "
+                    "(heuristic match, not independent verification)."
                 )
 
         elif sources_with_text == 0:
-            result["status"] = "insufficient_evidence"
+            result["status"] = "no_external_source_text"
             result["message"] = (
-                "No usable textual source evidence was available "
-                "for comparison."
+                "No external source text was provided for comparison; "
+                "treat as unverified externally unless known/assumed."
             )
 
         else:
-            result["status"] = "weak_or_unmatched"
+            result["status"] = "unmatched_in_sources"
             result["message"] = (
-                "No sufficient textual overlap was found. "
-                "This does not prove the finding is false."
+                "No direct lexical match in provided sources; "
+                "requires separate verification if factual or time-sensitive."
             )
 
         return result
@@ -288,8 +297,8 @@ class ReviewerAgent:
 
         counts = {
             "potentially_supported": 0,
-            "weak_or_unmatched": 0,
-            "insufficient_evidence": 0,
+            "unmatched_in_sources": 0,
+            "no_external_source_text": 0,
             "not_assessed": 0,
         }
 
@@ -308,9 +317,9 @@ class ReviewerAgent:
                 "with basic Arabic normalization."
             ),
             "warning": (
-                "Potential textual support is not proof of factual accuracy, "
-                "source credibility, or causal correctness. "
-                "Live URLs and source contents were not independently verified."
+                "Lexical overlap is not proof of factual accuracy or source "
+                "credibility. Absence of external sources does not automatically "
+                "invalidate coherent analysis or foundational knowledge."
             ),
         }
 
@@ -321,6 +330,8 @@ class ReviewerAgent:
                 "status": "error",
                 "approved": False,
                 "score": 0,
+                "confidence_level": "low",
+                "confidence_reason": "Invalid research result structure.",
                 "issues": ["Research result must be a dictionary."],
                 "suggestions": [
                     "Pass the structured output returned by ResearcherAgent."
@@ -341,7 +352,11 @@ class ReviewerAgent:
         usable_urls = [url for url in source_urls if self._usable_url(url)]
 
         sources_present = bool(sources)
-        source_urls_usable = bool(usable_urls) and len(usable_urls) == len(sources)
+        source_urls_usable = (
+            bool(usable_urls) and len(usable_urls) == len(sources)
+            if sources_present
+            else True
+        )
 
         limitations = self._items(research_result.get("limitations"))
         limitations_reported = any(bool(self._text(item)) for item in limitations)
@@ -363,108 +378,128 @@ class ReviewerAgent:
             "full_content_available": full_content_available,
         }
 
-        weights = {
-            "task_present": 10,
-            "summary_present": 20,
-            "findings_present": 25,
-            "sources_present": 15,
-            "source_urls_usable": 20,
-            "limitations_reported": 10,
-        }
+        # Balanced structural + substance score (0..100).
+        score = 0
+        if task_present:
+            score += 10
+        if summary_present:
+            score += 25
+        if findings_present:
+            score += 30
+        if limitations_reported:
+            score += 10
 
-        structural_score = sum(
-            weight for name, weight in weights.items() if checks[name]
-        )
+        if sources_present:
+            if full_page_count > 0:
+                score += 15
+            elif rss_only_count > 0:
+                score += 8
+            else:
+                score += 6
+
+            if len(usable_urls) == len(sources) and usable_urls:
+                score += 10
+            elif usable_urls:
+                score += 5
+        else:
+            # No external sources attached: keep core analytical/explanatory
+            # answers viable instead of penalizing them heavily.
+            score += 5
+
+        structural_score = max(0, min(100, score))
         score = structural_score
 
         issues: List[str] = []
         suggestions: List[str] = []
 
-        missing_messages = {
-            "task_present": "The original research task is missing.",
-            "summary_present": "The research summary is missing.",
-            "findings_present": "No specific findings were provided.",
-            "sources_present": "No sources were provided.",
-            "source_urls_usable": (
-                "One or more source entries do not contain "
-                "a usable HTTP/HTTPS URL."
-            ),
-            "limitations_reported": (
-                "No limitations or uncertainty notes were reported."
-            ),
-        }
+        if not task_present:
+            issues.append("The original research task is missing.")
+            suggestions.append("Include the exact research question or task.")
 
-        suggestion_messages = {
-            "task_present": "Include the exact research question or task.",
-            "summary_present": "Add a concise summary of the result.",
-            "findings_present": (
-                "Add specific, independently understandable findings."
-            ),
-            "sources_present": "Attach sources for factual claims.",
-            "source_urls_usable": (
-                "Use source objects with title, publisher, and a valid URL."
-            ),
-            "limitations_reported": (
-                "State what could not be verified and any scope limitations."
-            ),
-        }
+        if not summary_present:
+            issues.append("The research summary is missing.")
+            suggestions.append("Add a concise summary of the result.")
 
-        for name, passed in checks.items():
-            if name == "full_content_available":
-                continue
+        if not findings_present:
+            issues.append("No specific findings were provided.")
+            suggestions.append(
+                "Add specific, clear points or findings relevant to the task."
+            )
 
-            if not passed:
-                issues.append(missing_messages[name])
-                suggestions.append(suggestion_messages[name])
+        if not limitations_reported:
+            suggestions.append(
+                "State assumptions, scope limits, or items needing verification."
+            )
+
+        if sources_present and not (bool(usable_urls) and len(usable_urls) == len(sources)):
+            issues.append(
+                "One or more provided source entries lack a valid HTTP/HTTPS URL."
+            )
+            suggestions.append(
+                "Ensure attached sources include valid HTTP/HTTPS URLs."
+            )
 
         evidence_review = self._review_evidence(
             findings=findings,
             sources=sources,
         )
 
-        for assessment in evidence_review["assessments"]:
-            if assessment["status"] in (
-                "weak_or_unmatched",
-                "insufficient_evidence",
-            ):
-                issues.append(
-                    f"Finding {assessment['finding_index'] + 1}: "
-                    f"{assessment['message']}"
-                )
+        if sources_present:
+            unmatched_or_no_text = [
+                a
+                for a in evidence_review["assessments"]
+                if a["status"] in ("unmatched_in_sources", "no_external_source_text")
+            ]
+            if unmatched_or_no_text:
+                score = max(0, score - min(12, len(unmatched_or_no_text) * 4))
                 suggestions.append(
-                    "Review this finding and attach a relevant source "
-                    "passage or supporting reference."
+                    "Verify claims without direct source overlap against primary references."
                 )
 
-        if sources and rss_only_count == len(sources):
-            score = min(score, 55)
-            issues.append(
-                "All available sources contain RSS metadata only. "
-                "No full article content was retrieved."
-            )
+            if rss_only_count == len(sources):
+                score = min(score, 68)
+                issues.append(
+                    "Available sources contain RSS metadata only; full article text was not fetched."
+                )
+                suggestions.append(
+                    "Fetch full source pages if detailed verification is needed."
+                )
+            elif rss_only_count > 0:
+                score = max(0, score - min(10, rss_only_count * 4))
+                suggestions.append(
+                    "Prefer full-page sources when verifying key claims."
+                )
+        else:
             suggestions.append(
-                "Retrieve and review the original publisher pages "
-                "before approving the research report."
-            )
-        elif rss_only_count > 0:
-            score = max(0, score - min(20, rss_only_count * 5))
-            issues.append(
-                f"{rss_only_count} source(s) contain RSS metadata only."
-            )
-            suggestions.append(
-                "Prefer full publisher-page content for important findings."
+                "Add external sources if factual or up-to-date verification is required."
             )
 
         score = max(0, min(100, score))
+        confidence_level = self._confidence_band(score)
 
-        evidence_is_adequate = not sources or rss_only_count == 0
+        if sources_present and full_page_count > 0:
+            confidence_reason = (
+                "Structured output with full-page source evidence available."
+            )
+        elif sources_present and rss_only_count > 0:
+            confidence_reason = (
+                "Structured output with preliminary RSS metadata; full pages not retrieved."
+            )
+        elif not sources_present and summary_present and findings_present:
+            confidence_reason = (
+                "Coherent structured response without external web sources; "
+                "external verification not performed."
+            )
+        else:
+            confidence_reason = (
+                "Partial structure or limited supporting details."
+            )
 
         approved = (
             score >= self.approval_threshold
             and task_present
             and summary_present
             and findings_present
-            and evidence_is_adequate
         )
 
         return {
@@ -473,6 +508,8 @@ class ReviewerAgent:
             "approved": approved,
             "score": score,
             "structural_score": structural_score,
+            "confidence_level": confidence_level,
+            "confidence_reason": confidence_reason,
             "threshold": self.approval_threshold,
             "checks": checks,
             "criteria": self.criteria.copy(),
@@ -490,10 +527,9 @@ class ReviewerAgent:
             "issues": _dedupe_preserve_order(issues),
             "suggestions": _dedupe_preserve_order(suggestions),
             "verification_scope": (
-                "Structural checks and heuristic evidence matching only. "
-                "RSS metadata is treated as preliminary evidence. "
-                "No independent factual verification or live URL verification "
-                "was performed."
+                "Structural checks, confidence calibration, and heuristic "
+                "evidence matching. RSS metadata is treated as preliminary. "
+                "Independent factual and live URL verification are not performed."
             ),
         }
 
