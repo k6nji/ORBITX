@@ -36,19 +36,61 @@ class AnalystAgent:
         return AnalystAgent._text(item)
 
     @staticmethod
+    def _is_arabic(text: str) -> bool:
+        return bool(re.search(r"[\u0600-\u06FF]", text or ""))
+
+    @staticmethod
     def _unique(values: List[str]) -> List[str]:
         result: List[str] = []
         seen = set()
 
         for value in values:
-            cleaned = value.strip()
-            key = cleaned.casefold()
+            cleaned = re.sub(r"\s+", " ", value).strip()
+            key = re.sub(r"[^\w\u0600-\u06FF]+", " ", cleaned.casefold()).strip()
 
-            if cleaned and key not in seen:
+            if cleaned and key and key not in seen:
                 seen.add(key)
                 result.append(cleaned)
 
         return result
+
+    @classmethod
+    def _collapse_similar_gaps(cls, raw_gaps: List[str], arabic: bool) -> List[str]:
+        """Collapse repetitive RSS/full-text/search-provider notes while keeping real gaps."""
+        cleaned_items = cls._unique(raw_gaps)
+        rss_or_fetch_phrases = (
+            "rss",
+            "full-text",
+            "full article",
+            "full source",
+            "search providers",
+            "external web sources",
+            "metadata only",
+        )
+        rss_notes: List[str] = []
+        other_gaps: List[str] = []
+
+        for item in cleaned_items:
+            lower = item.lower()
+            if any(phrase in lower for phrase in rss_or_fetch_phrases):
+                rss_notes.append(item)
+            else:
+                other_gaps.append(item)
+
+        merged = list(other_gaps)
+        if rss_notes:
+            if arabic:
+                merged.append(
+                    "لم تتوفر نصوص كاملة للمقالات أو المصادر الخارجية؛ "
+                    "النتائج تعتمد على الملخصات المتاحة والمعرفة العامة."
+                )
+            else:
+                merged.append(
+                    "Full article texts were not retrieved; findings rely on "
+                    "available snippets/metadata and general domain knowledge."
+                )
+
+        return cls._unique(merged)[:6]
 
     @staticmethod
     def _extract_context_constraints(research_result: Dict[str, Any]) -> Dict[str, Any]:
@@ -66,12 +108,32 @@ class AnalystAgent:
             budget_mentions
             or any(
                 k in combined
-                for k in ("budget", "cost", "cheap", "low-cost", "ميزانية", "تكلفة", "محدود")
+                for k in (
+                    "budget",
+                    "cost",
+                    "cheap",
+                    "low-cost",
+                    "limited budget",
+                    "ميزانية",
+                    "تكلفة",
+                    "محدود",
+                )
             )
         )
         has_urgency_or_priority = any(
             k in combined
-            for k in ("priority", "urgent", "first", "mvp", "أولوية", "عاجل", "البدء", "أهم")
+            for k in (
+                "priority",
+                "priorities",
+                "urgent",
+                "first",
+                "mvp",
+                "أولوية",
+                "أولويات",
+                "عاجل",
+                "البدء",
+                "أهم",
+            )
         )
 
         return {
@@ -235,12 +297,30 @@ class AnalystAgent:
         has_findings_or_summary: bool,
         has_gaps: bool,
     ) -> List[Dict[str, Any]]:
-        """Rank recommendations by priority, context, and budget fit."""
-        scored: List[tuple[int, str, str]] = []
+        """Rank recommendations by priority, context, and budget fit without duplicates."""
+        deduped: List[str] = []
+        seen_concepts = set()
 
         for rec in self._unique(raw_recommendations):
             lower = rec.lower()
-            priority_score = 50
+            if any(k in lower for k in ("full article", "full source", "publisher")):
+                concept = "fetch_full_sources"
+            elif any(k in lower for k in ("verify", "primary sources", "تحقق")):
+                concept = "verify_sources"
+            elif any(k in lower for k in ("budget", "low-cost", "prioritize", "ميزانية", "أولوية")):
+                concept = "budget_priority"
+            else:
+                concept = f"other:{re.sub(r'[^\\w\\u0600-\\u06FF]+', ' ', lower).strip()}"
+
+            if concept in seen_concepts:
+                continue
+            seen_concepts.add(concept)
+            deduped.append(rec)
+
+        scored: List[tuple[int, str, str]] = []
+        for rec in deduped:
+            lower = rec.lower()
+            priority_score = 55
 
             if not has_findings_or_summary and (
                 "research" in lower or "additional" in lower or "بحث" in lower
@@ -248,17 +328,36 @@ class AnalystAgent:
                 priority_score = 95
             elif any(
                 k in lower
-                for k in ("budget", "cost", "low-cost", "ميزانية", "تكلفة", "أولوية", "priority", "core", "essential")
+                for k in (
+                    "budget",
+                    "cost",
+                    "low-cost",
+                    "ميزانية",
+                    "تكلفة",
+                    "أولوية",
+                    "priority",
+                    "core",
+                    "essential",
+                )
             ):
-                priority_score = 85 if (constraints["has_budget_constraint"] or constraints["has_priority_focus"]) else 75
+                priority_score = (
+                    85
+                    if (constraints["has_budget_constraint"] or constraints["has_priority_focus"])
+                    else 75
+                )
             elif has_gaps and any(
-                k in lower for k in ("verify", "source", "passage", "evidence", "تحقق", "مصدر", "أدلة")
+                k in lower
+                for k in ("verify", "source", "passage", "evidence", "تحقق", "مصدر", "أدلة")
             ):
                 priority_score = 72
             elif any(k in lower for k in ("full", "publisher", "article", "كامل", "مقال")):
-                priority_score = 60
+                priority_score = 62
 
-            tier = "high" if priority_score >= 80 else ("medium" if priority_score >= 65 else "low")
+            tier = (
+                "high"
+                if priority_score >= 80
+                else ("medium" if priority_score >= 65 else "low")
+            )
             scored.append((priority_score, tier, rec))
 
         scored.sort(key=lambda entry: (-entry[0], entry[2]))
@@ -273,7 +372,7 @@ class AnalystAgent:
                     "recommendation": text,
                 }
             )
-        return prioritized_items
+        return prioritized_items[:5]
 
     def run(
         self,
@@ -300,6 +399,8 @@ class AnalystAgent:
         ]
         findings = self._unique(raw_findings)
         summary = self._text(research_result.get("summary"))
+        task_text = self._text(research_result.get("task"))
+        arabic = self._is_arabic(f"{task_text} {summary} {' '.join(findings[:2])}")
 
         limitations = self._unique(
             [self._text(item) for item in self._items(research_result.get("limitations"))]
@@ -330,54 +431,79 @@ class AnalystAgent:
         constraints = self._extract_context_constraints(research_result)
 
         generated_evidence_gaps: List[str] = []
-
         for item in findings_needing_evidence:
             if item.get("status") == "no_external_source_text":
                 continue
-            generated_evidence_gaps.append(
-                f"Finding {item['finding_index'] + 1} needs additional evidence: "
-                f"{item['finding']}"
-            )
+            if arabic:
+                generated_evidence_gaps.append(
+                    f"النتيجة {item['finding_index'] + 1} تحتاج إلى أدلة إضافية: "
+                    f"{item['finding']}"
+                )
+            else:
+                generated_evidence_gaps.append(
+                    f"Finding {item['finding_index'] + 1} needs additional evidence: "
+                    f"{item['finding']}"
+                )
 
-        if source_quality["total_sources"] > 0 and source_quality["all_sources_rss_only"]:
-            generated_evidence_gaps.append(
-                "Retrieved sources contain RSS metadata only; "
-                "full article content was not available."
-            )
-
-        gaps = self._unique(limitations + review_issues + generated_evidence_gaps)
+        gaps = self._collapse_similar_gaps(
+            limitations + review_issues + generated_evidence_gaps,
+            arabic=arabic,
+        )
 
         candidate_recommendations: List[str] = []
 
         if constraints["has_budget_constraint"] or constraints["has_priority_focus"]:
-            candidate_recommendations.append(
-                "Prioritize high-impact, low-cost actions first that fit "
-                "the stated context and budget constraints before expanding scope."
-            )
+            if arabic:
+                candidate_recommendations.append(
+                    "ابدأ بالخطوات عالية الأثر ومنخفضة التكلفة التي تناسب "
+                    "الميزانية والقيود المحددة قبل التوسع."
+                )
+            else:
+                candidate_recommendations.append(
+                    "Prioritize high-impact, low-cost actions first that fit "
+                    "the stated context and budget constraints before expanding scope."
+                )
 
-        candidate_recommendations.extend(review_suggestions)
+        # Keep reviewer suggestions that match the active language cleanly
+        for sug in review_suggestions:
+            if self._is_arabic(sug) == arabic:
+                candidate_recommendations.append(sug)
 
         if findings_needing_evidence and source_quality["total_sources"] > 0:
-            candidate_recommendations.append(
-                "Verify claims that lacked direct source match against "
-                "reliable primary sources."
-            )
+            if arabic:
+                candidate_recommendations.append(
+                    "تحقق من النقاط التي لم تجد تطابقًا مباشرًا في المصادر "
+                    "بالرجوع إلى مصادر أولية موثوقة."
+                )
+            else:
+                candidate_recommendations.append(
+                    "Verify claims that lacked direct source match against "
+                    "reliable primary sources."
+                )
 
         if source_quality["all_sources_rss_only"]:
-            candidate_recommendations.append(
-                "Fetch full article pages for key claims when higher "
-                "verification depth is needed."
-            )
+            if arabic:
+                candidate_recommendations.append(
+                    "اجلب نصوص المقالات الكاملة للنقاط المحورية عند الحاجة "
+                    "إلى مستوى تحقق أعمق."
+                )
+            else:
+                candidate_recommendations.append(
+                    "Fetch full article pages for key claims when higher "
+                    "verification depth is needed."
+                )
 
         if not findings and not summary:
             candidate_recommendations.insert(
                 0,
-                "Provide clearer task context or run an additional research "
+                "وضّح سياق المهمة أو أعد تنفيذ البحث قبل استخلاص نتائج نهائية."
+                if arabic
+                else "Provide clearer task context or run an additional research "
                 "pass before drawing conclusions.",
             )
 
         has_content = bool(findings or summary)
-        has_real_gaps = bool(generated_evidence_gaps or review_issues)
+        has_real_gaps = bool(findings_needing_evidence or review_issues)
 
         prioritized = self._prioritize_recommendations(
             raw_recommendations=candidate_recommendations,
@@ -393,7 +519,10 @@ class AnalystAgent:
             executive_summary = " ".join(findings[:3])
         else:
             executive_summary = (
-                "Limited structured output was produced; review available context "
+                "لم يتم إنتاج مخرجات مهيكلة كافية؛ راجع السياق المتاح "
+                "وأعد صياغة الطلب للحصول على إجابة أشمل."
+                if arabic
+                else "Limited structured output was produced; review available context "
                 "and refine the request to obtain a fuller answer."
             )
 
@@ -401,40 +530,53 @@ class AnalystAgent:
         approved = review_result.get("approved") if review_result else None
 
         evidence_review_available = evidence_analysis["evidence_review_available"]
-        has_evidence_gaps = bool(generated_evidence_gaps)
         all_sources_rss_only = source_quality["all_sources_rss_only"]
 
         if not has_content:
             confidence = "low"
             confidence_basis = (
-                "No substantive summary or findings were produced yet."
+                "لم يتم إنتاج ملخص أو نتائج جوهرية بعد."
+                if arabic
+                else "No substantive summary or findings were produced yet."
             )
             evidence_review_status = "insufficient_output"
-        elif has_evidence_gaps:
-            confidence = "low"
+        elif findings_needing_evidence:
+            confidence = "medium" if (score is None or score >= 50) else "low"
             confidence_basis = (
-                "Some claims or sources have unresolved evidence gaps or "
-                "limited source detail; treat affected points cautiously."
+                "النتائج متماسكة إجمالًا، لكن بعض النقاط تحتاج إلى أدلة "
+                "أو مصادر إضافية لتعزيز التحقق."
+                if arabic
+                else "Findings are coherent overall, though specific points "
+                "benefit from additional source evidence for stronger verification."
             )
             evidence_review_status = "needs_evidence_review"
         elif source_quality["total_sources"] > 0 and source_quality["full_page_count"] > 0:
             confidence = "high" if (score is None or score >= 75) else "medium"
             confidence_basis = (
-                "Coherent findings supported by available full-page source "
+                "نتائج متماسكة مدعومة بنصوص كاملة لمصادر متاحة دون فجوات "
+                "أدلة حرجة."
+                if arabic
+                else "Coherent findings supported by available full-page source "
                 "evidence without detected evidence gaps."
             )
             evidence_review_status = "no_detected_gaps"
         elif source_quality["total_sources"] > 0 and all_sources_rss_only:
             confidence = "medium"
             confidence_basis = (
-                "Coherent answer with preliminary RSS metadata only; "
+                "إجابة متماسكة تعتمد على ملخصات وبيانات أولية فقط دون "
+                "فجوات جوهرية، مع عدم جلب النصوص الكاملة."
+                if arabic
+                else "Coherent answer with preliminary RSS metadata only; "
                 "no major evidence gaps detected, but full pages were not fetched."
             )
             evidence_review_status = "no_detected_gaps"
         else:
             confidence = "medium" if (score is None or score >= 60) else "low"
             confidence_basis = (
-                "Coherent response without external web sources; no internal "
+                "إجابة متماسكة دون مصادر ويب خارجية؛ لم تُرصد فجوات داخلية "
+                "ولم يُجرَ تحقق خارجي."
+                if arabic
+                else "Coherent response without external web sources; no internal "
                 "evidence gaps detected, though external verification was not run."
             )
             evidence_review_status = (
@@ -451,7 +593,7 @@ class AnalystAgent:
         return {
             "agent": "analyst",
             "status": "completed" if has_content else "incomplete",
-            "topic": self._text(research_result.get("task")),
+            "topic": task_text,
             "executive_summary": executive_summary,
             "key_findings": findings,
             "implications": implications,

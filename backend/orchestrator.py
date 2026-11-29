@@ -224,10 +224,10 @@ class Orchestrator:
         )
 
         analyst_gap_status = analysis_result.get("evidence_review_status")
-        if evidence_gaps_found or analyst_gap_status == "needs_evidence_review":
+        if evidence_gaps_found:
             evidence_review_status = "needs_evidence_review"
-        elif has_sources and assessments:
-            evidence_review_status = "no_detected_gaps"
+        elif analyst_gap_status == "insufficient_output":
+            evidence_review_status = "insufficient_output"
         else:
             evidence_review_status = "no_detected_gaps"
 
@@ -269,7 +269,7 @@ class Orchestrator:
         evidence_gaps: List[Any] = list(analysis_result.get("evidence_gaps") or [])
         if not has_sources:
             no_src_note = (
-                "لم تُرفق مصادر خارجية؛ تعتمد النتيجة على السياق والتحليل المتاح وتُقدَّم بحدود ثقة واضحة."
+                "لم تُرفق مصادر خارجية؛ تعتمد النتيجة على السياق والتحليل المتاح وتُقدَّم بحدود ثقة واضحة."
                 if target_lang == "ar"
                 else "No external sources were attached; output relies on available context and analysis with explicit confidence bounds."
             )
