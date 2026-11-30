@@ -87,7 +87,7 @@ class TestOrchestrator(unittest.TestCase):
         self.orchestrator.run("Research AI")
         self.researcher.run.assert_called_once_with(
             task="Research AI",
-            context={},
+            context={"language": "en"},
         )
 
     def test_reviewer_receives_research_result(self):
@@ -166,6 +166,7 @@ class TestOrchestrator(unittest.TestCase):
         self.reviewer.run.return_value = {
             **self.reviewer.run.return_value,
             "approved": False,
+            "score": 30,
         }
         result = self.orchestrator.run("Research AI")
         self.assertEqual(result["status"], "needs_attention")

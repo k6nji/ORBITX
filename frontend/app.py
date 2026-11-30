@@ -3,6 +3,7 @@ from html import escape
 import json
 import logging
 from pathlib import Path
+import re
 import sys
 import unicodedata
 
@@ -60,7 +61,71 @@ def navigate_to(page_name: str) -> None:
     if page_name == "مهمة جديدة":
         st.session_state["research_input"] = ""
         st.session_state["new_task_notice"] = True
-    st.session_state.page_navigation = page_name
+    st.session_state["pending_page"] = page_name
+    st.rerun()
+
+
+def _format_clean_sources_for_pdf(raw_sources) -> list[str]:
+    """Convert raw source objects into clean human-readable lines without raw JSON dumps."""
+    if not isinstance(raw_sources, list) or not raw_sources:
+        return []
+
+    formatted: list[str] = []
+    for src in raw_sources:
+        if isinstance(src, dict):
+            title = str(src.get("title") or src.get("name") or "").strip()
+            url = str(src.get("url") or src.get("link") or "").strip()
+            snippet = str(src.get("snippet") or src.get("summary") or "").strip()
+
+            parts = []
+            if title:
+                parts.append(title)
+            if url:
+                parts.append(url)
+            if not parts and snippet:
+                parts.append(snippet[:180])
+
+            line = " — ".join(parts) if parts else "مصدر مرجعي"
+            formatted.append(line)
+        else:
+            text = str(src).strip()
+            if text:
+                formatted.append(text[:220])
+
+    return formatted
+
+
+def _format_clean_assessments_for_pdf(raw_assessments) -> list[str]:
+    """Convert evidence assessments into clean Arabic summary lines without raw tags."""
+    if not isinstance(raw_assessments, list) or not raw_assessments:
+        return []
+
+    status_map = {
+        "potentially_supported": "دعم نصي محتمل",
+        "weak_or_unmatched": "تحتاج مراجعة أو أدلة إضافية",
+        "insufficient_evidence": "أدلة غير كافية",
+        "not_assessed": "لم تُقيّم",
+    }
+
+    formatted: list[str] = []
+    for item in raw_assessments:
+        if not isinstance(item, dict):
+            continue
+
+        raw_finding = str(item.get("finding") or "نتيجة غير محددة").strip()
+        cleaned_finding = re.sub(
+            r"\[(?:no_external_source_text|[a-z0-9_:-]+)\]",
+            "",
+            raw_finding,
+            flags=re.IGNORECASE,
+        )
+        cleaned_finding = re.sub(r"\s{2,}", " ", cleaned_finding).strip()
+
+        st_code = str(item.get("status") or "not_assessed").strip()
+        st_label = status_map.get(st_code, st_code)
+        formatted.append(f"[{st_label}] {cleaned_finding or 'نتيجة غير محددة'}")
+
+    return formatted
 
 
 def build_report_pdf(run: dict) -> bytes:
@@ -201,19 +266,23 @@ def build_report_pdf(run: dict) -> bytes:
     section("النتائج الرئيسية", report.get("key_findings") or [])
     section("التوصيات", report.get("recommendations") or [])
 
-    if report.get("sources"):
-        section("المصادر الواردة في التقرير", report["sources"])
+    clean_sources = _format_clean_sources_for_pdf(report.get("sources"))
+    research = result.get("research") or {}
+    if not clean_sources and isinstance(research, dict):
+        clean_sources = _format_clean_sources_for_pdf(research.get("sources"))
+
+    if clean_sources:
+        section("المصادر الواردة في التقرير", clean_sources)
 
     section("حالة مراجعة الأدلة", report.get("evidence_review_status"))
-    section("تقييمات الأدلة", report.get("evidence_assessments") or [])
+    clean_assessments = _format_clean_assessments_for_pdf(
+        report.get("evidence_assessments") or []
+    )
+    section("تقييمات الأدلة", clean_assessments)
     section(
         "حدود مراجعة الأدلة",
         "الدعم النصي المحتمل لا يُعد تحققًا مستقلًا من صحة المعلومة أو موثوقية المصدر.",
     )
-
-    research = result.get("research") or {}
-    if isinstance(research, dict) and research.get("sources") and not report.get("sources"):
-        section("المصادر المسجلة للبحث", research["sources"])
 
     section("فجوات الأدلة", report.get("evidence_gaps") or [])
 
@@ -455,8 +524,8 @@ h1 { font-size:38px !important; margin:4px 0 !important; }
 .metric .label { color:var(--muted); font-size:14px; }
 .metric .value { font-size:32px; font-weight:800; margin:4px 0; }
 .metric .delta { color:var(--green); font-size:13px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:20px; height:100%; }
-.card-title { display:flex; justify-content:space-between; align-items:center; font-size:18px; font-weight:700; margin-bottom:14px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:14px; }
+.card-title { display:flex; justify-content:space-between; align-items:center; font-size:18px; font-weight:700; }
 .badge { background:#173a42; color:var(--green); border-radius:99px; padding:4px 10px; font-size:12px; }
 .agent { background:var(--panel2); border-radius:14px; padding:13px; margin:9px 0; border:1px solid #26415e; }
 .agent-row { display:flex; gap:12px; align-items:center; }
@@ -546,6 +615,8 @@ with st.sidebar:
     )
     st.caption("مجتمع وكلاء الذكاء الاصطناعي")
     st.markdown("### لوحة التحكم")
+    if "pending_page" in st.session_state:
+        st.session_state["page_navigation"] = st.session_state.pop("pending_page")
     page = st.radio(
         "التنقل",
         ["نظرة عامة", "مهمة جديدة", "الوكلاء", "المهام", "التقارير"],
@@ -624,7 +695,9 @@ if page == "مهمة جديدة":
                     st.error("حدث خطأ أثناء تنفيذ المهمة.")
                     st.write(result.get("error", "لا توجد تفاصيل إضافية."))
                 else:
-                    st.warning(f"حالة المهمة: {STATUS_LABELS.get(result.get('status', ''), result.get('status', 'unknown'))}")
+                    st.warning(
+                        f"حالة المهمة: {STATUS_LABELS.get(result.get('status', ''), result.get('status', 'unknown'))}"
+                    )
 
                 st.rerun()
 
@@ -666,142 +739,132 @@ elif page == "نظرة عامة":
     left, right = st.columns([1.35, 1])
 
     with left:
-        st.markdown(
-            "<div class='card rtl'>"
-            "<div class='card-title'>المهام المسجلة "
-            "<span class='badge'>قاعدة البيانات</span></div>",
-            unsafe_allow_html=True,
-        )
-        if runs:
-            for item in runs[:5]:
-                status = item.get("status", "unknown")
-                st.markdown(f"**المهمة #{item['id']}**")
-                st.write(item["task"])
-                st.caption(
-                    f"الحالة: {STATUS_LABELS.get(status, status)} · التاريخ: {item['created_at']}"
-                )
-                st.divider()
-        else:
-            st.info("لا توجد مهام مسجلة حتى الآن.")
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown(
+                "<div class='card-title rtl'>المهام المسجلة "
+                "<span class='badge'>قاعدة البيانات</span></div>",
+                unsafe_allow_html=True,
+            )
+            st.divider()
+            if runs:
+                for idx, item in enumerate(runs[:5]):
+                    status = item.get("status", "unknown")
+                    st.markdown(f"**المهمة #{item['id']}**")
+                    st.write(item["task"])
+                    st.caption(
+                        f"الحالة: {STATUS_LABELS.get(status, status)} · التاريخ: {item['created_at']}"
+                    )
+                    if idx < len(runs[:5]) - 1:
+                        st.divider()
+            else:
+                st.info("لا توجد مهام مسجلة حتى الآن.")
 
     with right:
-        st.markdown(
-            "<div class='card rtl'>"
-            "<div class='card-title'>آخر المهام الفعلية "
-            "<span class='badge'>سجل التنفيذ</span></div>",
-            unsafe_allow_html=True,
-        )
-        if runs:
-            for item in runs[:5]:
-                result = item.get("result", {})
-                research = result.get("research", {})
-                if not isinstance(research, dict):
-                    research = {}
-                web_search = research.get("web_search", {})
-                if not isinstance(web_search, dict):
-                    web_search = {}
+        with st.container(border=True):
+            st.markdown(
+                "<div class='card-title rtl'>آخر المهام الفعلية "
+                "<span class='badge'>سجل التنفيذ</span></div>",
+                unsafe_allow_html=True,
+            )
+            st.divider()
+            if runs:
+                for idx, item in enumerate(runs[:5]):
+                    result = item.get("result", {})
+                    research = result.get("research", {})
+                    if not isinstance(research, dict):
+                        research = {}
+                    web_search = research.get("web_search", {})
+                    if not isinstance(web_search, dict):
+                        web_search = {}
 
-                status = item.get("status", "unknown")
-                st.markdown(f"**المهمة #{item['id']}**")
-                st.write(item.get("task", "مهمة بدون اسم"))
-                st.caption(
-                    f"الحالة: {STATUS_LABELS.get(status, status)} · "
-                    f"التاريخ: {item.get('created_at', 'غير متاح')}"
-                )
+                    status = item.get("status", "unknown")
+                    st.markdown(f"**المهمة #{item['id']}**")
+                    st.write(item.get("task", "مهمة بدون اسم"))
+                    st.caption(
+                        f"الحالة: {STATUS_LABELS.get(status, status)} · "
+                        f"التاريخ: {item.get('created_at', 'غير متاح')}"
+                    )
 
-                result_count = web_search.get("result_count")
-                fetched_count = web_search.get("fetched_count")
+                    result_count = web_search.get("result_count")
+                    fetched_count = web_search.get("fetched_count")
 
-                if result_count is not None:
-                    st.caption(f"نتائج البحث: {result_count}")
-                if fetched_count is not None:
-                    st.caption(f"صفحات تم جلبها: {fetched_count}")
-                st.divider()
-        else:
-            st.info("لا توجد مهام مسجلة حتى الآن.")
-        st.markdown("</div>", unsafe_allow_html=True)
+                    if result_count is not None:
+                        st.caption(f"نتائج البحث: {result_count}")
+                    if fetched_count is not None:
+                        st.caption(f"صفحات تم جلبها: {fetched_count}")
+                    if idx < len(runs[:5]) - 1:
+                        st.divider()
+            else:
+                st.info("لا توجد مهام مسجلة حتى الآن.")
 
     st.write("")
     report_col, history_col = st.columns([1, 1])
 
     with report_col:
-        st.markdown(
-            "<div class='card rtl' style='margin-top:18px'>"
-            "<div class='card-title'>التقرير النهائي "
-            "<span class='badge'>مخرجات الوكلاء</span></div>",
-            unsafe_allow_html=True,
-        )
-        if runs:
-            latest_run = runs[0]
-            result = latest_run.get("result", {})
-            report = result.get("final_report")
-            st.markdown(f"**المهمة:** {latest_run['task']}")
-
-            if isinstance(report, dict):
-                render_report(report, latest_run.get("status"))
-                st.download_button(
-                    "تنزيل التقرير",
-                    data=json.dumps(report, ensure_ascii=False, indent=2),
-                    file_name=f"orbitx-report-{latest_run['id']}.json",
-                    use_container_width=True,
-                )
-            elif result.get("error"):
-                st.error(result["error"])
-            else:
-                st.info("لم ينتج النظام تقريرًا نهائيًا لهذه المهمة.")
-        else:
-            st.caption("لا توجد تقارير محفوظة حتى الآن.")
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    with history_col:
-        st.markdown(
-            "<div class='card rtl' style='margin-top:18px'>"
-            "<div class='card-title'>سجل المهام والتقارير السابقة "
-            "<span class='badge'>History</span></div>",
-            unsafe_allow_html=True,
-        )
-        for item in runs[:5]:
+        with st.container(border=True):
             st.markdown(
-                f"""
-                <div class='activity'>
-                    <b>{escape(str(item['task'][:55]))}</b><br>
-                    <small>
-                        رقم المهمة: {item['id']} ·
-                        الحالة: {STATUS_LABELS.get(item['status'], item['status'])} ·
-                        التاريخ: {item['created_at']}
-                    </small>
-                </div>
-                """,
+                "<div class='card-title rtl'>التقرير النهائي "
+                "<span class='badge'>مخرجات الوكلاء</span></div>",
                 unsafe_allow_html=True,
             )
-        if not runs:
-            st.caption("لا توجد مهام محفوظة حتى الآن.")
-        st.markdown("</div>", unsafe_allow_html=True)
+            st.divider()
+            if runs:
+                latest_run = runs[0]
+                result = latest_run.get("result", {})
+                report = result.get("final_report")
+                st.markdown(f"**المهمة:** {latest_run['task']}")
+
+                if isinstance(report, dict):
+                    render_report(report, latest_run.get("status"))
+                    st.download_button(
+                        "تنزيل التقرير",
+                        data=json.dumps(report, ensure_ascii=False, indent=2),
+                        file_name=f"orbitx-report-{latest_run['id']}.json",
+                        use_container_width=True,
+                    )
+                elif result.get("error"):
+                    st.error(result["error"])
+                else:
+                    st.info("لم ينتج النظام تقريرًا نهائيًا لهذه المهمة.")
+            else:
+                st.caption("لا توجد تقارير محفوظة حتى الآن.")
+
+    with history_col:
+        with st.container(border=True):
+            st.markdown(
+                "<div class='card-title rtl'>سجل المهام والتقارير السابقة "
+                "<span class='badge'>History</span></div>",
+                unsafe_allow_html=True,
+            )
+            st.divider()
+            for item in runs[:5]:
+                st.markdown(
+                    f"""
+                    <div class='activity rtl'>
+                        <b>{escape(str(item['task'][:55]))}</b><br>
+                        <small>
+                            رقم المهمة: {item['id']} ·
+                            الحالة: {STATUS_LABELS.get(item['status'], item['status'])} ·
+                            التاريخ: {item['created_at']}
+                        </small>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+            if not runs:
+                st.caption("لا توجد مهام محفوظة حتى الآن.")
 
     st.write("")
     a, b, c = st.columns(3)
     with a:
-        st.button(
-            "＋ إنشاء مهمة جديدة",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("مهمة جديدة",),
-        )
+        if st.button("＋ إنشاء مهمة جديدة", key="nav_new_task_btn", use_container_width=True):
+            navigate_to("مهمة جديدة")
     with b:
-        st.button(
-            "عرض الوكلاء",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("الوكلاء",),
-        )
+        if st.button("عرض الوكلاء", key="nav_agents_btn", use_container_width=True):
+            navigate_to("الوكلاء")
     with c:
-        st.button(
-            "عرض التقارير →",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("التقارير",),
-        )
+        if st.button("عرض التقارير →", key="nav_reports_btn", use_container_width=True):
+            navigate_to("التقارير")
 
 elif page == "الوكلاء":
     st.markdown(
@@ -854,7 +917,9 @@ elif page == "المهام":
 
     if status_filter == "مكتملة":
         filtered_runs = [
-            item for item in filtered_runs if item["status"] in ("completed", "completed_with_fallback")
+            item
+            for item in filtered_runs
+            if item["status"] in ("completed", "completed_with_fallback")
         ]
     elif status_filter == "تحتاج مراجعة":
         filtered_runs = [

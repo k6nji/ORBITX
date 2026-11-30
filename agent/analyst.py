@@ -56,16 +56,26 @@ class AnalystAgent:
 
     @classmethod
     def _collapse_similar_gaps(cls, raw_gaps: List[str], arabic: bool) -> List[str]:
-        """Collapse repetitive RSS/full-text/search-provider notes while keeping real gaps."""
+        """Collapse repetitive RSS/full-text/search-provider notes (AR & EN) while keeping real gaps."""
         cleaned_items = cls._unique(raw_gaps)
         rss_or_fetch_phrases = (
             "rss",
             "full-text",
+            "full text",
             "full article",
             "full source",
             "search providers",
             "external web sources",
+            "external sources",
+            "no external sources",
             "metadata only",
+            "نصوص كاملة",
+            "النصوص الكاملة",
+            "مصادر ويب",
+            "مصادر خارجية",
+            "لم يتم توفير أي مصادر",
+            "لم تُرفق مصادر",
+            "نقص المصادر",
         )
         rss_notes: List[str] = []
         other_gaps: List[str] = []
@@ -81,16 +91,16 @@ class AnalystAgent:
         if rss_notes:
             if arabic:
                 merged.append(
-                    "لم تتوفر نصوص كاملة للمقالات أو المصادر الخارجية؛ "
-                    "النتائج تعتمد على الملخصات المتاحة والمعرفة العامة."
+                    "لم تتوفر مصادر خارجية أو نصوص كاملة للمقالات؛ "
+                    "النتائج تعتمد على الملخصات المتاحة والمعرفة العامة وتُقدَّم بحدود ثقة واضحة."
                 )
             else:
                 merged.append(
-                    "Full article texts were not retrieved; findings rely on "
-                    "available snippets/metadata and general domain knowledge."
+                    "Full article texts or external web sources were not retrieved; findings rely on "
+                    "available snippets/metadata and general domain knowledge with explicit confidence bounds."
                 )
 
-        return cls._unique(merged)[:6]
+        return cls._unique(merged)[:5]
 
     @staticmethod
     def _extract_context_constraints(research_result: Dict[str, Any]) -> Dict[str, Any]:
@@ -338,16 +348,18 @@ class AnalystAgent:
                     "priority",
                     "core",
                     "essential",
+                    "تطبيق",
+                    "الخطوة الأولى",
                 )
             ):
                 priority_score = (
                     85
                     if (constraints["has_budget_constraint"] or constraints["has_priority_focus"])
-                    else 75
+                    else 78
                 )
             elif has_gaps and any(
                 k in lower
-                for k in ("verify", "source", "passage", "evidence", "تحقق", "مصدر", "أدلة")
+                for k in ("verify", "source", "passage", "evidence", "تحقق", "مصدر", "أدلة", "مراجع")
             ):
                 priority_score = 72
             elif any(k in lower for k in ("full", "publisher", "article", "كامل", "مقال")):
@@ -373,6 +385,48 @@ class AnalystAgent:
                 }
             )
         return prioritized_items[:5]
+
+    @staticmethod
+    def _build_domain_recommendations(
+        task_text: str,
+        findings: List[str],
+        arabic: bool,
+        has_sources: bool,
+    ) -> List[str]:
+        """Create concrete, task-specific next steps derived from the topic and first finding."""
+        topic = task_text or (findings[0][:80] if findings else "")
+        first_step = findings[0] if findings else ""
+        if len(first_step) > 120:
+            first_step = first_step[:117].rstrip() + "..."
+
+        recs: List[str] = []
+        if arabic:
+            if topic:
+                recs.append(
+                    f"ابدأ بتطبيق الخطوة التأسيسية في «{topic}» عمليًا ضمن نطاق تجريبي واضح وقيّم التقدم قبل الانتقال للمراحل التالية."
+                )
+            if first_step:
+                recs.append(
+                    f"حوّل النقطة الأولى ({first_step}) إلى قائمة مهام قابلة للقياس مع جدول زمني يناسب مستواك وإمكاناتك الحالية."
+                )
+            if not has_sources:
+                recs.append(
+                    "راجع أحدث التوثيقات الرسمية أو المراجع المتخصصة في هذا المجال للتحقق من التفاصيل والتحديثات قبل الاعتماد الكامل."
+                )
+        else:
+            if topic:
+                recs.append(
+                    f"Start by executing the foundational step for '{topic}' in a scoped practical setup and measure progress before advancing."
+                )
+            if first_step:
+                recs.append(
+                    f"Turn the primary finding ({first_step}) into a measurable action checklist with a timeline suited to your current resources."
+                )
+            if not has_sources:
+                recs.append(
+                    "Cross-check key details against up-to-date official documentation or domain references before full implementation."
+                )
+        return recs
 
     def run(
         self,
@@ -492,6 +546,16 @@ class AnalystAgent:
                     "Fetch full article pages for key claims when higher "
                     "verification depth is needed."
                 )
+
+        if (findings or summary) and len(candidate_recommendations) < 2:
+            candidate_recommendations.extend(
+                self._build_domain_recommendations(
+                    task_text=task_text,
+                    findings=findings,
+                    arabic=arabic,
+                    has_sources=source_quality["total_sources"] > 0,
+                )
+            )
 
         if not findings and not summary:
             candidate_recommendations.insert(

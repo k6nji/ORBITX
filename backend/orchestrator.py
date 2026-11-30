@@ -29,6 +29,32 @@ def _detect_language(text: str, context: Optional[Dict[str, Any]] = None) -> str
     return "ar" if arabic_chars >= latin_chars and arabic_chars > 0 else "en"
 
 
+def _normalize_for_dedup(text: str) -> str:
+    """Normalize text for near-duplicate comparison."""
+    cleaned = re.sub(r"[^\w\s\u0600-\u06FF]", " ", str(text or "").lower())
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _is_source_gap_note(text: str) -> bool:
+    """Identify notes complaining about missing external sources or full texts."""
+    low = str(text or "").lower()
+    keywords = [
+        "مصادر خارجية",
+        "مصادر ويب",
+        "نصوص كاملة",
+        "نقص المصادر",
+        "لم تُرفق مصادر",
+        "لم يتم توفير أي مصادر",
+        "external sources",
+        "web sources",
+        "full text",
+        "full texts",
+        "no external sources",
+        "missing sources",
+    ]
+    return any(k in low for k in keywords)
+
+
 class Orchestrator:
     """Coordinate the ORBITX agents from task input to final report."""
 
@@ -90,6 +116,96 @@ class Orchestrator:
             f"Processed task '{task}' with available context in the absence of sufficient external sources. "
             "Results are presented with clear confidence bounds; add more context or sources to refine further."
         )
+
+    @staticmethod
+    def _build_tailored_recommendations(
+        task: str,
+        lang: str,
+        key_findings: List[Any],
+        has_sources: bool,
+    ) -> List[str]:
+        """Build practical, task-aware recommendations when none are returned."""
+        clean_task = str(task or "").strip()
+        first_finding = ""
+        for item in key_findings:
+            s = str(item).strip()
+            if s:
+                first_finding = s[:110]
+                break
+
+        if lang == "ar":
+            recs = [
+                f"البدء بتطبيق المحور العملي الأول المتعلق بـ «{clean_task}» على حالة أو بيئة اختبار محددة وقياس الأثر قبل التوسع.",
+                "التحقق من المراجع والبيانات المرتبطة بالنتائج وتحديث خطوات التنفيذ وفق الإمكانات والقيود الفعلية المتاحة.",
+            ]
+            if first_finding:
+                recs.append(
+                    f"مراجعة النقطة المحورية التالية ({first_finding}) وتحديد معايير تحقق واضحة قبل اعتمادها نهائيًا."
+                )
+            if not has_sources:
+                recs.append(
+                    "إضافة مصادر أو وثائق متخصصة داعمة لموضوع المهمة لرفع موثوقية الأدلة وتقليل الاعتماد على التقديرات العامة."
+                )
+            return recs[:3]
+
+        recs = [
+            f"Start by applying the core actionable step for '{clean_task}' in a scoped test environment and measure outcomes before scaling.",
+            "Verify key claims and assumptions against authoritative references, adapting steps to real-world constraints.",
+        ]
+        if first_finding:
+            recs.append(
+                f"Validate the primary finding ({first_finding}) with concrete success criteria before final adoption."
+            )
+        if not has_sources:
+            recs.append(
+                "Attach domain-specific sources or reference documents to strengthen evidence support and reduce reliance on general estimates."
+            )
+        return recs[:3]
+
+    @staticmethod
+    def _clean_evidence_gaps(
+        raw_gaps: List[Any],
+        lang: str,
+        has_sources: bool,
+    ) -> List[str]:
+        """Deduplicate evidence gaps and consolidate repeated missing-source notes."""
+        cleaned: List[str] = []
+        seen_norms = set()
+        added_source_gap = False
+
+        consolidated_no_source = (
+            "لم تتوفر مصادر خارجية أو نصوص كاملة موثقة داعمة؛ تعتمد النتيجة على التحليل والسياق المتاح وتحتاج إلى تحقق ومصادر إضافية."
+            if lang == "ar"
+            else "External sources or full reference texts were not available; results rely on available analysis and context and require verification with additional sources."
+        )
+
+        for item in raw_gaps:
+            text = str(item or "").strip()
+            if not text:
+                continue
+
+            if _is_source_gap_note(text):
+                if not added_source_gap:
+                    note = consolidated_no_source if not has_sources else text
+                    norm = _normalize_for_dedup(note)
+                    if norm and norm not in seen_norms:
+                        seen_norms.add(norm)
+                        cleaned.append(note)
+                        added_source_gap = True
+                continue
+
+            norm = _normalize_for_dedup(text)
+            if norm and norm not in seen_norms:
+                seen_norms.add(norm)
+                cleaned.append(text)
+
+        if not has_sources and not added_source_gap:
+            norm = _normalize_for_dedup(consolidated_no_source)
+            if norm not in seen_norms:
+                seen_norms.add(norm)
+                cleaned.append(consolidated_no_source)
+
+        return cleaned
 
     def run(
         self,
@@ -256,29 +372,38 @@ class Orchestrator:
         if not key_findings:
             key_findings = [summary_text]
 
-        recommendations: List[Any] = list(analysis_result.get("recommendations") or [])
-        if not recommendations:
-            recommendations = (
-                [
-                    "البدء بأعلى نقطة أولوية تتناسب مع السياق والميزانية المتاحة، ثم التحقق من المصادر عند الحاجة."
-                    if target_lang == "ar"
-                    else "Start with the highest-priority step aligned with context and budget, then verify sources as needed."
-                ]
+        raw_recommendations = [
+            str(r).strip()
+            for r in (analysis_result.get("recommendations") or [])
+            if str(r).strip()
+        ]
+        if raw_recommendations:
+            recommendations: List[Any] = raw_recommendations
+        else:
+            recommendations = self._build_tailored_recommendations(
+                task=managed_task,
+                lang=target_lang,
+                key_findings=key_findings,
+                has_sources=has_sources,
             )
 
-        evidence_gaps: List[Any] = list(analysis_result.get("evidence_gaps") or [])
-        if not has_sources:
-            no_src_note = (
-                "لم تُرفق مصادر خارجية؛ تعتمد النتيجة على السياق والتحليل المتاح وتُقدَّم بحدود ثقة واضحة."
-                if target_lang == "ar"
-                else "No external sources were attached; output relies on available context and analysis with explicit confidence bounds."
-            )
-            if no_src_note not in evidence_gaps:
-                evidence_gaps.append(no_src_note)
+        evidence_gaps: List[Any] = self._clean_evidence_gaps(
+            raw_gaps=list(analysis_result.get("evidence_gaps") or []),
+            lang=target_lang,
+            has_sources=has_sources,
+        )
 
         confidence = analysis_result.get("confidence", "medium")
         if fallback_used and confidence == "high":
             confidence = "medium"
+
+        confidence_basis = str(analysis_result.get("confidence_basis") or "").strip()
+        if not confidence_basis:
+            confidence_basis = (
+                "يعتمد مستوى الثقة على اتساق المخرجات وتوفر الأدلة والمصادر الداعمة ضمن سياق المهمة."
+                if target_lang == "ar"
+                else "Confidence reflects output consistency and supporting evidence availability within task context."
+            )
 
         if fallback_used and not has_sources:
             overall_status = "completed_with_fallback"
@@ -300,7 +425,7 @@ class Orchestrator:
             "recommendations": recommendations,
             "evidence_gaps": evidence_gaps,
             "confidence": confidence,
-            "confidence_basis": analysis_result.get("confidence_basis", ""),
+            "confidence_basis": confidence_basis,
             "review_score": review_score,
             "approved": review_approved,
             "review_status": review_status,
