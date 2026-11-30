@@ -65,6 +65,19 @@ def navigate_to(page_name: str) -> None:
     st.rerun()
 
 
+def _strip_internal_tags(text: str) -> str:
+    """Remove bracketed internal tags like [no_external_source_text] and normalize spaces."""
+    cleaned = re.sub(
+        r"\[(?:no_external_source_text|[a-z0-9_:-]+)\]",
+        "",
+        str(text or ""),
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+    cleaned = re.sub(r"\s+([،.؛:!?])", r"\1", cleaned)
+    return cleaned.strip()
+
+
 def _format_clean_sources_for_pdf(raw_sources) -> list[str]:
     """Convert raw source objects into clean human-readable lines without raw JSON dumps."""
     if not isinstance(raw_sources, list) or not raw_sources:
@@ -113,13 +126,7 @@ def _format_clean_assessments_for_pdf(raw_assessments) -> list[str]:
             continue
 
         raw_finding = str(item.get("finding") or "نتيجة غير محددة").strip()
-        cleaned_finding = re.sub(
-            r"\[(?:no_external_source_text|[a-z0-9_:-]+)\]",
-            "",
-            raw_finding,
-            flags=re.IGNORECASE,
-        )
-        cleaned_finding = re.sub(r"\s{2,}", " ", cleaned_finding).strip()
+        cleaned_finding = _strip_internal_tags(raw_finding)
 
         st_code = str(item.get("status") or "not_assessed").strip()
         st_label = status_map.get(st_code, st_code)
