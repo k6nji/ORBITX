@@ -125,6 +125,11 @@ class SearchService:
         """Choose Arabic Wikipedia if Arabic script is present, otherwise English."""
         return "ar" if re.search(r"[\u0600-\u06FF]", query) else "en"
 
+    @staticmethod
+    def _is_arabic_text(text: str) -> bool:
+        """Return True if Arabic characters are present in text."""
+        return bool(re.search(r"[\u0600-\u06FF]", text or ""))
+
     def _get_with_retries(self, url: str, **kwargs: Any) -> Any:
         """Send an HTTP request with limited retries."""
         total_attempts = self.max_retries + 1
@@ -489,17 +494,28 @@ class SearchService:
             failed_count,
         )
 
+        is_ar = self._is_arabic_text(query)
+        default_limitations = (
+            [
+                "يجمع البحث بين خلاصات أخبار RSS ومقالات ويكيبيديا.",
+                "بعض روابط الأخبار قد لا تعيد التوجيه إلى المقال الكامل في موقع الناشر.",
+                "جلب الصفحة لا يتحقق بشكل مستقل من صحة الادعاءات الواردة فيها.",
+                "أولوية المصدر هي معيار ترتيب تقديري وليست إثباتًا لموثوقية المعلومة.",
+            ]
+            if is_ar
+            else [
+                "Search combines news RSS feeds and Wikipedia articles.",
+                "Some news links may not redirect to full publisher articles.",
+                "Fetching a page does not independently verify its claims.",
+                "Source priority is a ranking heuristic, not proof of reliability.",
+            ]
+        )
+
         return {
             **search_result,
             "sources": fetched,
             "fetched_count": fetched_count,
             "failed_fetch_count": failed_count,
             "rss_only_count": rss_only_count,
-            "limitations": search_result["limitations"]
-            + [
-                "Search combines news RSS feeds and Wikipedia articles.",
-                "Some news links may not redirect to full publisher articles.",
-                "Fetching a page does not independently verify its claims.",
-                "Source priority is a ranking heuristic, not proof of reliability.",
-            ],
+            "limitations": search_result["limitations"] + default_limitations,
         }
