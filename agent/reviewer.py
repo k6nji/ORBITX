@@ -151,6 +151,53 @@ class ReviewerAgent:
         }
 
     @staticmethod
+    def _is_underspecified_task(task: str) -> bool:
+        """Detect vague, incomplete, or referent-missing tasks."""
+        cleaned = re.sub(r"\s+", " ", (task or "")).strip()
+        if not cleaned:
+            return True
+
+        normalized = ReviewerAgent._normalize_arabic(cleaned)
+        words = re.findall(r"[a-z0-9_]+|[\u0621-\u064A]+", normalized)
+
+        vague_short_terms = {
+            "الفرق",
+            "فرق",
+            "مقارنة",
+            "مقارنه",
+            "شرح",
+            "اشرح",
+            "تحليل",
+            "تشفير",
+            "difference",
+            "compare",
+            "explain",
+        }
+        if len(words) <= 2 and normalized in vague_short_terms:
+            return True
+
+        ambiguous_markers = (
+            "بينهما",
+            "الاول",
+            "الثاني",
+            "هذا",
+            "هذه",
+            "ذلك",
+            "تلك",
+            "بدون تفاصيل",
+            "بشكل عام",
+            "ما هي افضل طريقة",
+            "خلال ثانية",
+            "without details",
+            "compare them",
+            "how does this work",
+        )
+        if any(marker in normalized for marker in ambiguous_markers) and len(words) <= 10:
+            return True
+
+        return False
+
+    @staticmethod
     def _source_evidence(source: Any) -> str:
         """Collect available textual evidence from a source."""
         if not isinstance(source, dict):
@@ -339,7 +386,9 @@ class ReviewerAgent:
                 "checks": {},
             }
 
-        task_present = bool(self._text(research_result.get("task")))
+        task_text = self._text(research_result.get("task"))
+        task_present = bool(task_text)
+        underspecified_task = self._is_underspecified_task(task_text)
         summary_present = bool(self._text(research_result.get("summary")))
 
         findings = self._items(research_result.get("findings"))
@@ -370,6 +419,7 @@ class ReviewerAgent:
 
         checks = {
             "task_present": task_present,
+            "task_well_specified": task_present and not underspecified_task,
             "summary_present": summary_present,
             "findings_present": findings_present,
             "sources_present": sources_present,
@@ -406,6 +456,9 @@ class ReviewerAgent:
             # answers viable instead of penalizing them heavily.
             score += 5
 
+        if underspecified_task:
+            score -= 18
+
         structural_score = max(0, min(100, score))
         score = structural_score
 
@@ -415,6 +468,13 @@ class ReviewerAgent:
         if not task_present:
             issues.append("The original research task is missing.")
             suggestions.append("Include the exact research question or task.")
+        elif underspecified_task:
+            issues.append(
+                "The research task is underspecified, ambiguous, or missing explicit subject context."
+            )
+            suggestions.append(
+                "Specify the exact subject, entities, or constraints before relying on general assumptions."
+            )
 
         if not summary_present:
             issues.append("The research summary is missing.")
@@ -477,7 +537,12 @@ class ReviewerAgent:
         score = max(0, min(100, score))
         confidence_level = self._confidence_band(score)
 
-        if sources_present and full_page_count > 0:
+        if underspecified_task:
+            confidence_reason = (
+                "Task lacks specific context or clear targets; findings rely on "
+                "general principles or assumptions and require clarification."
+            )
+        elif sources_present and full_page_count > 0:
             confidence_reason = (
                 "Structured output with full-page source evidence available."
             )

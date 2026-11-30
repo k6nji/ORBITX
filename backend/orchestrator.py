@@ -55,6 +55,47 @@ def _is_source_gap_note(text: str) -> bool:
     return any(k in low for k in keywords)
 
 
+def _is_unclear_task(task: str) -> bool:
+    """Detect vague or incomplete tasks before building fallback recommendations."""
+    cleaned = re.sub(r"\s+", " ", str(task or "")).strip()
+    if not cleaned:
+        return True
+
+    words = re.findall(r"[\w\u0600-\u06FF]+", cleaned.casefold())
+    vague_short = {
+        "الفرق",
+        "فرق",
+        "مقارنة",
+        "مقارنه",
+        "شرح",
+        "اشرح",
+        "تحليل",
+        "تشفير",
+        "difference",
+        "compare",
+        "explain",
+    }
+    if len(words) <= 2 and cleaned.casefold() in vague_short:
+        return True
+
+    markers = (
+        "بينهما",
+        "الأول",
+        "الاول",
+        "الثاني",
+        "هذا",
+        "هذه",
+        "ذلك",
+        "تلك",
+        "بدون تفاصيل",
+        "خلال ثانية",
+        "without details",
+        "compare them",
+        "how does this work",
+    )
+    return any(m in cleaned.casefold() for m in markers) and len(words) <= 10
+
+
 class Orchestrator:
     """Coordinate the ORBITX agents from task input to final report."""
 
@@ -126,6 +167,8 @@ class Orchestrator:
     ) -> List[str]:
         """Build practical, task-aware recommendations when none are returned."""
         clean_task = str(task or "").strip()
+        unclear = _is_unclear_task(clean_task)
+
         first_finding = ""
         for item in key_findings:
             s = str(item).strip()
@@ -134,11 +177,17 @@ class Orchestrator:
                 break
 
         if lang == "ar":
-            recs = [
-                f"البدء بتطبيق المحور العملي الأول المتعلق بـ «{clean_task}» على حالة أو بيئة اختبار محددة وقياس الأثر قبل التوسع.",
-                "التحقق من المراجع والبيانات المرتبطة بالنتائج وتحديث خطوات التنفيذ وفق الإمكانات والقيود الفعلية المتاحة.",
-            ]
-            if first_finding:
+            if unclear:
+                recs = [
+                    "توضيح الموضوع أو العناصر المقصودة بدقة وإعادة صياغة الطلب قبل اعتماد أي خطوات عملية.",
+                    "التحقق من المراجع والبيانات المرتبطة بالموضوع وتحديث خطوات التنفيذ وفق الإمكانات والقيود الفعلية المتاحة.",
+                ]
+            else:
+                recs = [
+                    f"البدء بتطبيق المحور العملي الأول المتعلق بـ «{clean_task}» على حالة أو بيئة اختبار محددة وقياس الأثر قبل التوسع.",
+                    "التحقق من المراجع والبيانات المرتبطة بالنتائج وتحديث خطوات التنفيذ وفق الإمكانات والقيود الفعلية المتاحة.",
+                ]
+            if first_finding and not unclear:
                 recs.append(
                     f"مراجعة النقطة المحورية التالية ({first_finding}) وتحديد معايير تحقق واضحة قبل اعتمادها نهائيًا."
                 )
@@ -148,11 +197,17 @@ class Orchestrator:
                 )
             return recs[:3]
 
-        recs = [
-            f"Start by applying the core actionable step for '{clean_task}' in a scoped test environment and measure outcomes before scaling.",
-            "Verify key claims and assumptions against authoritative references, adapting steps to real-world constraints.",
-        ]
-        if first_finding:
+        if unclear:
+            recs = [
+                "Clarify the exact subject or items being asked about and refine the task before taking action.",
+                "Verify key claims and assumptions against authoritative references, adapting steps to real-world constraints.",
+            ]
+        else:
+            recs = [
+                f"Start by applying the core actionable step for '{clean_task}' in a scoped test environment and measure outcomes before scaling.",
+                "Verify key claims and assumptions against authoritative references, adapting steps to real-world constraints.",
+            ]
+        if first_finding and not unclear:
             recs.append(
                 f"Validate the primary finding ({first_finding}) with concrete success criteria before final adoption."
             )

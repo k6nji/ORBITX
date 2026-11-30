@@ -40,6 +40,90 @@ class AnalystAgent:
         return bool(re.search(r"[\u0600-\u06FF]", text or ""))
 
     @staticmethod
+    def _is_underspecified_query(task_text: str, summary: str = "") -> bool:
+        """Detect vague, incomplete, or pronoun-dependent tasks without a clear subject."""
+        cleaned = re.sub(r"\s+", " ", (task_text or "")).strip()
+        if not cleaned:
+            return True
+
+        words = re.findall(r"[\w\u0600-\u06FF]+", cleaned)
+        lowered = cleaned.casefold()
+        summary_lower = (summary or "").casefold()
+
+        vague_exact_or_short = {
+            "الفرق",
+            "فرق",
+            "مقارنة",
+            "شرح",
+            "اشرح",
+            "تحليل",
+            "تشفير",
+            "difference",
+            "compare",
+            "explain",
+        }
+        if len(words) <= 2 and lowered in vague_exact_or_short:
+            return True
+
+        ambiguous_markers = (
+            "بينهما",
+            "الأول",
+            "الاول",
+            "الثاني",
+            "هذا",
+            "هذه",
+            "ذلك",
+            "تلك",
+            "بدون تفاصيل",
+            "بشكل عام",
+            "ما هي أفضل طريقة",
+            "ما هي افضل طريقة",
+            "خلال ثانية",
+            "without details",
+            "compare them",
+            "how does this work",
+        )
+        if any(marker in lowered for marker in ambiguous_markers) and len(words) <= 10:
+            return True
+
+        lack_context_summary_markers = (
+            "بدون توضيح",
+            "لا يمكن تحديد",
+            "لا يمكن إجراء مقارنة",
+            "لا يمكن اجراء مقارنة",
+            "عدم توفر معلومات كافية",
+            "لا توجد معلومات محددة",
+            "بدون معرفة ما هو",
+            "لا توجد مصادر موثوقة في نتائج البحث",
+        )
+        if any(marker in summary_lower for marker in lack_context_summary_markers):
+            return True
+
+        return False
+
+    @staticmethod
+    def _is_missing_context_finding(finding: str) -> bool:
+        """Check whether a finding is merely noting missing context/data rather than an actionable step."""
+        lower = (finding or "").casefold()
+        markers = (
+            "لا توجد معلومات",
+            "لا توجد تفاصيل",
+            "عدم توفر",
+            "غير محدد",
+            "يحتاج إلى توضيح",
+            "يحتاج الى توضيح",
+            "لا توجد مصادر موثوقة",
+            "افتراض:",
+            "ملاحظة:",
+            "no information",
+            "missing context",
+            "unclear",
+            "assumption:",
+            "note:",
+        )
+        return any(marker in lower for marker in markers)
+
+    @staticmethod
     def _unique(values: List[str]) -> List[str]:
         result: List[str] = []
         seen = set()
@@ -386,16 +470,34 @@ class AnalystAgent:
             )
         return prioritized_items[:5]
 
-    @staticmethod
+    @classmethod
     def _build_domain_recommendations(
+        cls,
         task_text: str,
         findings: List[str],
+        summary: str,
         arabic: bool,
         has_sources: bool,
     ) -> List[str]:
-        """Create concrete, task-specific next steps derived from the topic and first finding."""
+        """Create concrete, task-specific next steps only when the topic and findings are clear."""
+        if cls._is_underspecified_query(task_text, summary):
+            if arabic:
+                return [
+                    "حدّد الموضوع أو العنصرين أو النظام المطلوب بدقة وأعد صياغة المهمة بوضوح للحصول على تحليل وتوصيات دقيقة.",
+                    "راجع أحدث التوثيقات الرسمية أو المراجع المتخصصة في هذا المجال للتحقق من التفاصيل والتحديثات قبل الاعتماد الكامل.",
+                ]
+            return [
+                "Specify the exact subject, items, or system and rephrase the request clearly so the analysis can target your goal.",
+                "Cross-check key details against up-to-date official documentation or domain references before full implementation.",
+            ]
+
         topic = task_text or (findings[0][:80] if findings else "")
-        first_step = findings[0] if findings else ""
+        first_step = ""
+        for candidate in findings:
+            if candidate and not cls._is_missing_context_finding(candidate):
+                first_step = candidate
+                break
+
         if len(first_step) > 120:
             first_step = first_step[:117].rstrip() + "..."
 
@@ -552,6 +654,7 @@ class AnalystAgent:
                 self._build_domain_recommendations(
                     task_text=task_text,
                     findings=findings,
+                    summary=summary,
                     arabic=arabic,
                     has_sources=source_quality["total_sources"] > 0,
                 )

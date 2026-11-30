@@ -86,9 +86,9 @@ def _format_clean_sources_for_pdf(raw_sources) -> list[str]:
     formatted: list[str] = []
     for src in raw_sources:
         if isinstance(src, dict):
-            title = str(src.get("title") or src.get("name") or "").strip()
+            title = _strip_internal_tags(src.get("title") or src.get("name") or "")
             url = str(src.get("url") or src.get("link") or "").strip()
-            snippet = str(src.get("snippet") or src.get("summary") or "").strip()
+            snippet = _strip_internal_tags(src.get("snippet") or src.get("summary") or "")
 
             parts = []
             if title:
@@ -101,7 +101,7 @@ def _format_clean_sources_for_pdf(raw_sources) -> list[str]:
             line = " — ".join(parts) if parts else "مصدر مرجعي"
             formatted.append(line)
         else:
-            text = str(src).strip()
+            text = _strip_internal_tags(src)
             if text:
                 formatted.append(text[:220])
 
@@ -177,18 +177,19 @@ def build_report_pdf(run: dict) -> bytes:
 
     def write_text(value) -> None:
         if isinstance(value, (dict, list)):
-            text = json.dumps(value, ensure_ascii=False, indent=2)
+            text = _strip_internal_tags(json.dumps(value, ensure_ascii=False, indent=2))
         else:
-            text = str(value) if value is not None else ""
+            text = _strip_internal_tags(str(value) if value is not None else "")
 
         if not text.strip():
             text = "غير متوفر"
 
         for paragraph in text.splitlines():
+            clean_para = _strip_internal_tags(paragraph)
             direction = next(
                 (
                     unicodedata.bidirectional(char)
-                    for char in paragraph
+                    for char in clean_para
                     if unicodedata.bidirectional(char) in ("L", "R", "AL")
                 ),
                 "R",
@@ -200,7 +201,7 @@ def build_report_pdf(run: dict) -> bytes:
             pdf.multi_cell(
                 0,
                 8,
-                paragraph or " ",
+                clean_para or " ",
                 align=align,
                 new_x="LMARGIN",
                 new_y="NEXT",
@@ -234,13 +235,15 @@ def build_report_pdf(run: dict) -> bytes:
                         write_text(entry)
                     else:
                         if isinstance(entry, (dict, list)):
-                            entry_text = json.dumps(
-                                entry,
-                                ensure_ascii=False,
-                                indent=2,
+                            entry_text = _strip_internal_tags(
+                                json.dumps(
+                                    entry,
+                                    ensure_ascii=False,
+                                    indent=2,
+                                )
                             )
                         else:
-                            entry_text = str(entry)
+                            entry_text = _strip_internal_tags(str(entry))
                         write_text(f"{index}. {entry_text}")
             else:
                 write_text("لا توجد بيانات لهذا القسم.")
@@ -640,7 +643,7 @@ with st.sidebar:
 
 today_label = datetime.now().strftime("%d / %m / %Y")
 st.markdown(
-    f"<div class='hero rtl'><div class='eyebrow'>لوحة قيادة المشروع · {today_label}</div>"
+    f"<div class='hero rtl'><div class='eyebrow'>منظومة ORBITX للتحليل المنهجي والتحقق الذكي · {today_label}</div>"
     "<h1>مرحبًا بك في ORBITX</h1><div class='sub'>"
     "تابع أداء الوكلاء، أدر المهام، وحوّل المعرفة إلى نتائج قابلة للتطبيق."
     "</div></div>",
@@ -794,7 +797,6 @@ elif page == "نظرة عامة":
 
                     result_count = web_search.get("result_count")
                     fetched_count = web_search.get("fetched_count")
-
                     if result_count is not None:
                         st.caption(f"نتائج البحث: {result_count}")
                     if fetched_count is not None:
