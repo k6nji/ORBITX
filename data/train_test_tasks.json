@@ -1,0 +1,41 @@
+{
+  "dev_tuning_tasks": [
+    {
+      "id": "DEV-01",
+      "lang": "ar",
+      "task": "لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية"
+    },
+    {
+      "id": "DEV-02",
+      "lang": "en",
+      "task": "Compare SQLite and PostgreSQL briefly in terms of use cases, scalability, and practical recommendations."
+    },
+    {
+      "id": "DEV-03",
+      "lang": "ar",
+      "task": "حلل أحدث اتجاهات الذكاء الاصطناعي"
+    }
+  ],
+  "test_tasks": [
+    {
+      "id": "TEST-01",
+      "lang": "ar",
+      "task": "ما أبرز مخاطر الهندسة الاجتماعية وكيف تقلل منها المؤسسات الصغيرة بتكلفة منخفضة؟"
+    },
+    {
+      "id": "TEST-02",
+      "lang": "ar",
+      "task": "وضّح الفرق بين التشفير المتماثل وغير المتماثل مع مثال عملي في أمن المعلومات."
+    },
+    {
+      "id": "TEST-03",
+      "lang": "en",
+      "task": "Explain key cybersecurity risks for small organizations and practical mitigation steps."
+    },
+    {
+      "id": "TEST-04",
+      "lang": "en",
+      "task": "Summarize best practices for database backup verification and disaster recovery."
+    }
+  ]
+}
