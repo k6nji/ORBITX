@@ -5,6 +5,7 @@ Handles communication with an OpenAI-compatible chat completion API.
 
 import json
 import os
+import re
 from typing import Any, Dict, List
 import requests
 
@@ -41,6 +42,25 @@ def _strip_code_fences(text: str) -> str:
                 lines = lines[:-1]
             cleaned = "\n".join(lines).strip()
     return cleaned
+
+
+def _extract_json_object(text: str) -> Dict[str, Any]:
+    cleaned = _strip_code_fences(text)
+    try:
+        parsed = json.loads(cleaned)
+        if isinstance(parsed, dict):
+            return parsed
+        raise ValueError("The AI JSON response must be an object.")
+    except json.JSONDecodeError:
+        pass
+
+    match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+    if match:
+        parsed = json.loads(match.group(0))
+        if isinstance(parsed, dict):
+            return parsed
+
+    raise ValueError("The AI response is not valid JSON.")
 
 
 _load_dotenv_if_present()
@@ -158,14 +178,8 @@ class LLMClient:
         })
 
         response_text = self.chat(json_messages, temperature=temperature)
-        cleaned_text = _strip_code_fences(response_text)
 
         try:
-            result = json.loads(cleaned_text)
+            return _extract_json_object(response_text)
         except json.JSONDecodeError as error:
             raise ValueError("The AI response is not valid JSON.") from error
-
-        if not isinstance(result, dict):
-            raise ValueError("The AI JSON response must be an object.")
-
-        return result

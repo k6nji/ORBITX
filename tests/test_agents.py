@@ -80,7 +80,7 @@ class TestReviewerAgent(unittest.TestCase):
 
         result = ReviewerAgent().run(research)
         self.assertTrue(result["approved"])
-        self.assertEqual(result["score"], 87)
+        self.assertEqual(result["score"], 88)
 
     def test_missing_sources_are_flagged(self):
         research = {

@@ -57,6 +57,84 @@ STATUS_LABELS = {
 }
 
 
+def _is_arabic_text(text: str) -> bool:
+    """Return True if the text contains Arabic script characters."""
+    return bool(re.search(r"[\u0600-\u06FF]", str(text or "")))
+
+
+def _resolve_language(task_text: str = "", fallback_text: str = "") -> str:
+    """Return 'ar' for Arabic tasks and 'en' otherwise."""
+    if str(task_text or "").strip():
+        return "ar" if _is_arabic_text(task_text) else "en"
+    if str(fallback_text or "").strip():
+        return "ar" if _is_arabic_text(fallback_text) else "en"
+    return "ar"
+
+
+def format_confidence(value, lang: str = "ar") -> str:
+    """Format confidence level consistently in Arabic or English."""
+    key = str(value or "").strip().lower()
+    if lang == "en":
+        return {
+            "high": "High",
+            "medium": "Medium",
+            "low": "Low",
+        }.get(key, str(value).capitalize() if value else "Not specified")
+    return {
+        "high": "مرتفع",
+        "medium": "متوسط",
+        "low": "منخفض",
+    }.get(key, str(value) if value else "غير محدد")
+
+
+def format_evidence_review_status(value, lang: str = "ar") -> str:
+    """Format evidence review status consistently in Arabic or English."""
+    key = str(value or "").strip().lower()
+    if lang == "en":
+        return {
+            "no_detected_gaps": "No detected gaps",
+            "needs_evidence_review": "Needs evidence review",
+            "not_available": "Not available",
+        }.get(key, str(value).replace("_", " ").capitalize() if value else "Not available")
+    return {
+        "no_detected_gaps": "لا توجد فجوات أدلة مرصودة",
+        "needs_evidence_review": "تحتاج مراجعة الأدلة",
+        "not_available": "غير متاحة",
+    }.get(key, str(value) if value else "غير متاحة")
+
+
+def format_assessment_status(status_code: str, lang: str = "ar") -> str:
+    """Format individual evidence assessment status in Arabic or English."""
+    key = str(status_code or "").strip().lower()
+    if lang == "en":
+        return {
+            "potentially_supported": "Potentially supported",
+            "weak_or_unmatched": "Needs additional evidence",
+            "insufficient_evidence": "Insufficient evidence",
+            "not_assessed": "Not assessed",
+        }.get(key, str(status_code).replace("_", " ").capitalize() if status_code else "Not assessed")
+    return {
+        "potentially_supported": "دعم نصي محتمل",
+        "weak_or_unmatched": "تحتاج أدلة إضافية",
+        "insufficient_evidence": "أدلة غير كافية",
+        "not_assessed": "لم تُقيّم",
+    }.get(key, str(status_code) if status_code else "غير محدد")
+
+
+def _render_auto_dir_line(label: str, value: str, lang: str = "ar") -> None:
+    """Render a label + value line with clean bidi direction and no stray punctuation."""
+    align = "right" if lang == "ar" else "left"
+    dir_attr = "rtl" if lang == "ar" else "ltr"
+    st.markdown(
+        f"<div dir='{dir_attr}' style='text-align:{align}; margin:6px 0; "
+        f"line-height:1.7; unicode-bidi:isolate;'>"
+        f"<strong>{escape(str(label))}:</strong> "
+        f"<span dir='auto' style='unicode-bidi:isolate;'>{escape(str(value))}</span>"
+        f"</div>",
+        unsafe_allow_html=True,
+    )
+
+
 def navigate_to(page_name: str) -> None:
     if page_name == "مهمة جديدة":
         st.session_state["research_input"] = ""
@@ -78,6 +156,15 @@ def _strip_internal_tags(text: str) -> str:
     return cleaned.strip()
 
 
+def _format_pdf_url(url: str) -> str:
+    clean_url = str(url or "").strip()
+    if not clean_url:
+        return ""
+    if len(clean_url) > 85:
+        return clean_url[:82] + "..."
+    return clean_url
+
+
 def _format_clean_sources_for_pdf(raw_sources) -> list[str]:
     """Convert raw source objects into clean human-readable lines without raw JSON dumps."""
     if not isinstance(raw_sources, list) or not raw_sources:
@@ -87,7 +174,7 @@ def _format_clean_sources_for_pdf(raw_sources) -> list[str]:
     for src in raw_sources:
         if isinstance(src, dict):
             title = _strip_internal_tags(src.get("title") or src.get("name") or "")
-            url = str(src.get("url") or src.get("link") or "").strip()
+            url = _format_pdf_url(src.get("url") or src.get("link") or "")
             snippet = _strip_internal_tags(src.get("snippet") or src.get("summary") or "")
 
             parts = []
@@ -149,7 +236,8 @@ def build_report_pdf(run: dict) -> bytes:
     if not isinstance(report, dict):
         raise ValueError("لا يوجد تقرير محفوظ صالح للتصدير.")
 
-    generated_at = datetime.now().astimezone()
+    generated_at = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S")
+    created_at_raw = str(run.get("created_at") or "غير متوفر")
 
     class OrbitxPDF(FPDF):
         def header(self):
@@ -186,6 +274,7 @@ def build_report_pdf(run: dict) -> bytes:
 
         for paragraph in text.splitlines():
             clean_para = _strip_internal_tags(paragraph)
+            is_url_or_code = clean_para.startswith(("http://", "https://"))
             direction = next(
                 (
                     unicodedata.bidirectional(char)
@@ -194,9 +283,9 @@ def build_report_pdf(run: dict) -> bytes:
                 ),
                 "R",
             )
-            align = "L" if direction == "L" else "R"
+            align = "L" if (is_url_or_code or direction == "L") else "R"
 
-            pdf.set_font("Arabic", size=12)
+            pdf.set_font("Arabic", size=11 if is_url_or_code else 12)
             pdf.set_text_color(30, 42, 55)
             pdf.multi_cell(
                 0,
@@ -259,9 +348,8 @@ def build_report_pdf(run: dict) -> bytes:
             f"رقم المهمة: {run.get('id', 'غير متوفر')}",
             f"عنوان المهمة: {run.get('task', 'غير متوفر')}",
             f"الحالة: {status_text}",
-            f"تاريخ تسجيل المهمة: {run.get('created_at', 'غير متوفر')}",
-            "تاريخ إنشاء التقرير: "
-            + generated_at.isoformat(sep=" ", timespec="seconds"),
+            f"تاريخ تسجيل المهمة: {created_at_raw}",
+            f"تاريخ إنشاء التقرير: {generated_at}",
         ],
     )
 
@@ -284,7 +372,11 @@ def build_report_pdf(run: dict) -> bytes:
     if clean_sources:
         section("المصادر الواردة في التقرير", clean_sources)
 
-    section("حالة مراجعة الأدلة", report.get("evidence_review_status"))
+    evidence_status_ar = format_evidence_review_status(
+        report.get("evidence_review_status"), lang="ar"
+    )
+    section("حالة مراجعة الأدلة", evidence_status_ar)
+
     clean_assessments = _format_clean_assessments_for_pdf(
         report.get("evidence_assessments") or []
     )
@@ -296,12 +388,7 @@ def build_report_pdf(run: dict) -> bytes:
 
     section("فجوات الأدلة", report.get("evidence_gaps") or [])
 
-    confidence = report.get("confidence")
-    confidence_text = {
-        "low": "منخفض",
-        "medium": "متوسط",
-        "high": "مرتفع",
-    }.get(str(confidence).lower(), confidence or "غير محدد")
+    confidence_text = format_confidence(report.get("confidence"), lang="ar")
 
     approved = report.get("approved")
     approval_text = (
@@ -326,21 +413,38 @@ def build_report_pdf(run: dict) -> bytes:
     return bytes(pdf.output())
 
 
-def render_evidence_review(report: dict) -> None:
+def render_evidence_review(report: dict, lang: str = "ar") -> None:
+    is_en = lang == "en"
     with st.container(border=True):
-        st.markdown("#### مراجعة الأدلة")
+        st.markdown("#### Evidence Review" if is_en else "#### مراجعة الأدلة")
         evidence_status = report.get("evidence_review_status", "not_available")
         assessments = report.get("evidence_assessments", [])
 
         if evidence_status == "no_detected_gaps":
             if assessments:
-                st.success("لم تُكتشف فجوات في المطابقة النصية للنتائج مع المصادر.")
+                st.success(
+                    "No textual overlap gaps were detected between findings and sources."
+                    if is_en
+                    else "لم تُكتشف فجوات في المطابقة النصية للنتائج مع المصادر."
+                )
             else:
-                st.info("لا توجد فجوات أدلة مسجلة؛ لا توجد مصادر خارجية مرفقة للتحقق النصي.")
+                st.info(
+                    "No evidence gaps recorded; no external sources were attached for textual verification."
+                    if is_en
+                    else "لا توجد فجوات أدلة مسجلة؛ لا توجد مصادر خارجية مرفقة للتحقق النصي."
+                )
         elif evidence_status == "needs_evidence_review":
-            st.warning("بعض النتائج تحتاج إلى أدلة إضافية أو مراجعة.")
+            st.warning(
+                "Some findings require additional evidence or review."
+                if is_en
+                else "بعض النتائج تحتاج إلى أدلة إضافية أو مراجعة."
+            )
         else:
-            st.info("مراجعة الأدلة غير متاحة.")
+            st.info(
+                "Evidence review is not available."
+                if is_en
+                else "مراجعة الأدلة غير متاحة."
+            )
 
         supported = [
             item
@@ -361,52 +465,113 @@ def render_evidence_review(report: dict) -> None:
             if isinstance(item, dict) and item.get("status") == "not_assessed"
         ]
 
-        st.markdown("#### النتائج ذات الدعم النصي المحتمل")
+        st.markdown(
+            "#### Findings with Potential Textual Support"
+            if is_en
+            else "#### النتائج ذات الدعم النصي المحتمل"
+        )
         if supported:
             for item in supported:
-                st.write(f"✓ {item.get('finding', 'نتيجة غير محددة')}")
+                st.write(
+                    f"✓ {item.get('finding', 'Unspecified finding' if is_en else 'نتيجة غير محددة')}"
+                )
         else:
-            st.caption("لا توجد نتائج في هذه الفئة.")
+            st.caption(
+                "No findings in this category."
+                if is_en
+                else "لا توجد نتائج في هذه الفئة."
+            )
 
-        st.markdown("#### نتائج تحتاج إلى أدلة إضافية")
+        st.markdown(
+            "#### Findings Needing Additional Evidence"
+            if is_en
+            else "#### نتائج تحتاج إلى أدلة إضافية"
+        )
         if needs_review:
             for item in needs_review:
-                st.warning(item.get("finding", "نتيجة غير محددة"))
-                st.caption(f"حالة التقييم: {item.get('status')}")
+                st.warning(
+                    item.get("finding", "Unspecified finding" if is_en else "نتيجة غير محددة")
+                )
+                st.caption(
+                    f"Assessment status: {format_assessment_status(item.get('status'), 'en')}"
+                    if is_en
+                    else f"حالة التقييم: {format_assessment_status(item.get('status'), 'ar')}"
+                )
         else:
-            st.caption("لا توجد نتائج في هذه الفئة.")
+            st.caption(
+                "No findings in this category."
+                if is_en
+                else "لا توجد نتائج في هذه الفئة."
+            )
 
-        st.markdown("#### نتائج لم تُقيّم")
+        st.markdown("#### Not Assessed Findings" if is_en else "#### نتائج لم تُقيّم")
         if not_assessed:
             for item in not_assessed:
-                st.write(f"• {item.get('finding', 'نتيجة غير محددة')}")
+                st.write(
+                    f"• {item.get('finding', 'Unspecified finding' if is_en else 'نتيجة غير محددة')}"
+                )
         else:
-            st.caption("لا توجد نتائج غير مُقيّمة.")
+            st.caption(
+                "No unassessed findings."
+                if is_en
+                else "لا توجد نتائج غير مُقيّمة."
+            )
 
         st.caption(
-            "الدعم النصي المحتمل يعتمد على تشابه النص مع المصادر، "
+            "Potential textual support is based on text similarity with sources and "
+            "does not independently verify factual accuracy or source reliability."
+            if is_en
+            else "الدعم النصي المحتمل يعتمد على تشابه النص مع المصادر، "
             "ولا يُعد تحققًا مستقلًا من صحة المعلومة أو موثوقية المصدر."
         )
         if assessments:
-            with st.expander("تفاصيل تقييمات الأدلة والمصادر المطابقة"):
+            with st.expander(
+                "Evidence assessment & matching source details"
+                if is_en
+                else "تفاصيل تقييمات الأدلة والمصادر المطابقة"
+            ):
                 st.json(assessments)
 
 
-def render_report(report: dict, run_status: str) -> None:
+def render_report(report: dict, run_status: str, task_text: str = "") -> None:
+    lang = _resolve_language(task_text, str(report.get("summary") or ""))
+    is_en = lang == "en"
+
     if run_status not in ("completed", "completed_with_fallback"):
-        st.warning("المهمة تحتاج مراجعة؛ المخرجات لا تمثل تقريرًا مكتملًا معتمدًا.")
+        st.warning(
+            "The task needs review; outputs do not represent a completed, approved report."
+            if is_en
+            else "المهمة تحتاج مراجعة؛ المخرجات لا تمثل تقريرًا مكتملًا معتمدًا."
+        )
     elif report.get("fallback_used"):
-        st.info("تم توليد هذه الإجابة عبر مسار بديل (Fallback) مع توضيح حدود الأدلة.")
+        st.info(
+            "This response was generated via a fallback path with stated evidence boundaries."
+            if is_en
+            else "تم توليد هذه الإجابة عبر مسار بديل (Fallback) مع توضيح حدود الأدلة."
+        )
 
     with st.container(border=True):
-        st.markdown("#### 📝 الملخص")
-        st.write(report.get("summary") or "لا يوجد ملخص متوفر.")
+        st.markdown("#### 📝 Summary" if is_en else "#### 📝 الملخص")
+        st.write(
+            report.get("summary")
+            or ("No summary available." if is_en else "لا يوجد ملخص متوفر.")
+        )
 
-    for title, field in [
-        ("📊 النتائج الرئيسية", "key_findings"),
-        ("💡 التوصيات", "recommendations"),
-        ("🔍 فجوات الأدلة", "evidence_gaps"),
-    ]:
+    sections_config = (
+        [
+            ("📊 Key Findings", "key_findings"),
+            ("💡 Recommendations", "recommendations"),
+            ("🔍 Evidence Gaps", "evidence_gaps"),
+        ]
+        if is_en
+        else [
+            ("📊 النتائج الرئيسية", "key_findings"),
+            ("💡 التوصيات", "recommendations"),
+            ("🔍 فجوات الأدلة", "evidence_gaps"),
+        ]
+    )
+
+    for title, field in sections_config:
         with st.container(border=True):
             st.markdown(f"#### {title}")
             entries = report.get(field)
@@ -421,32 +586,65 @@ def render_report(report: dict, run_status: str) -> None:
             elif entries:
                 st.write(entries)
             else:
-                st.caption("لا توجد بيانات لهذا القسم.")
+                st.caption(
+                    "No items available for this section."
+                    if is_en
+                    else "لا توجد بيانات لهذا القسم."
+                )
 
-    render_evidence_review(report)
+    render_evidence_review(report, lang=lang)
 
     with st.container(border=True):
-        st.markdown("#### ✅ تقييم التقرير")
+        st.markdown("#### ✅ Report Evaluation" if is_en else "#### ✅ تقييم التقرير")
         confidence = report.get("confidence")
-        confidence_text = {
-            "low": "منخفض",
-            "medium": "متوسط",
-            "high": "مرتفع",
-        }.get(str(confidence).lower(), confidence or "غير محدد")
+        confidence_text = format_confidence(confidence, lang=lang)
+
         approved = report.get("approved")
-        approval_text = (
-            "معتمد"
-            if approved is True
-            else "غير معتمد"
-            if approved is False
-            else "غير محدد"
-        )
+        if is_en:
+            approval_text = (
+                "Approved"
+                if approved is True
+                else "Not approved"
+                if approved is False
+                else "Not specified"
+            )
+        else:
+            approval_text = (
+                "معتمد"
+                if approved is True
+                else "غير معتمد"
+                if approved is False
+                else "غير محدد"
+            )
+
         score = report.get("review_score")
-        st.write("**مستوى الثقة:**", confidence_text)
-        st.write("**نتيجة المراجعة:**", score if score is not None else "غير متوفر")
-        st.write("**اعتماد المراجع:**", approval_text)
+        score_text = (
+            score
+            if score is not None
+            else ("Not available" if is_en else "غير متوفر")
+        )
+
+        _render_auto_dir_line(
+            "Confidence" if is_en else "مستوى الثقة",
+            confidence_text,
+            lang=lang,
+        )
+        _render_auto_dir_line(
+            "Review Score" if is_en else "نتيجة المراجعة",
+            str(score_text),
+            lang=lang,
+        )
+        _render_auto_dir_line(
+            "Reviewer Approval" if is_en else "اعتماد المراجع",
+            approval_text,
+            lang=lang,
+        )
         if report.get("confidence_basis"):
-            st.caption(f"أساس الثقة: {report['confidence_basis']}")
+            st.caption(
+                f"Confidence basis: {report['confidence_basis']}"
+                if is_en
+                else f"أساس الثقة: {report['confidence_basis']}"
+            )
 
 
 @st.cache_resource
@@ -680,7 +878,7 @@ if page == "مهمة جديدة":
     with st.form("research_task_form"):
         research_task = st.text_area(
             "اكتبي المهمة البحثية",
-            placeholder="مثال: حلّل أحدث اتجاهات الذكاء الاصطناعي...",
+            placeholder="مثال: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر...",
             height=130,
             key="research_input",
         )
@@ -824,7 +1022,11 @@ elif page == "نظرة عامة":
                 st.markdown(f"**المهمة:** {latest_run['task']}")
 
                 if isinstance(report, dict):
-                    render_report(report, latest_run.get("status"))
+                    render_report(
+                        report,
+                        latest_run.get("status"),
+                        task_text=str(latest_run.get("task") or ""),
+                    )
                     st.download_button(
                         "تنزيل التقرير",
                         data=json.dumps(report, ensure_ascii=False, indent=2),
@@ -942,70 +1144,143 @@ elif page == "المهام":
 
     if filtered_runs:
         for display_number, item in enumerate(filtered_runs, start=1):
-            with st.expander(f"المهمة {display_number} — {item['task'][:70]}"):
-                st.write("**اسم المهمة:**", item["task"])
-                st.write("**الحالة:**", STATUS_LABELS.get(item["status"], item["status"]))
-                st.write("**تاريخ الإنشاء:**", item["created_at"])
+            task_str = str(item.get("task") or "")
+            result = item.get("result", {})
+            report = result.get("final_report") if isinstance(result, dict) else None
+            lang = _resolve_language(
+                task_str,
+                str(report.get("summary") or "") if isinstance(report, dict) else "",
+            )
+            is_en = lang == "en"
 
-                result = item.get("result", {})
-                report = result.get("final_report")
+            expander_title = (
+                f"Task {display_number} — {task_str[:70]}"
+                if is_en
+                else f"المهمة {display_number} — {task_str[:70]}"
+            )
+
+            with st.expander(expander_title):
+                _render_auto_dir_line(
+                    "Task" if is_en else "اسم المهمة",
+                    task_str,
+                    lang=lang,
+                )
+                status_val = (
+                    str(item.get("status") or "unknown").replace("_", " ").capitalize()
+                    if is_en
+                    else STATUS_LABELS.get(item.get("status"), item.get("status"))
+                )
+                _render_auto_dir_line(
+                    "Status" if is_en else "الحالة",
+                    str(status_val),
+                    lang=lang,
+                )
+                _render_auto_dir_line(
+                    "Created At" if is_en else "تاريخ الإنشاء",
+                    str(item.get("created_at") or ""),
+                    lang=lang,
+                )
+
                 if isinstance(report, dict):
-                    st.markdown("### التقرير النهائي")
-                    st.write(report.get("summary", "لا يوجد ملخص."))
-                    st.write("**مستوى الثقة:**", report.get("confidence", "غير محدد"))
-                    st.write(
-                        "**حالة مراجعة الأدلة:**",
-                        report.get("evidence_review_status", "غير متاحة"),
+                    st.markdown("### Final Report" if is_en else "### التقرير النهائي")
+                    st.markdown(
+                        f'<div dir="auto" style="text-align:start; margin-bottom:10px; '
+                        f'line-height:1.8; overflow-wrap:anywhere;">'
+                        f'{escape(str(report.get("summary") or ("No summary." if is_en else "لا يوجد ملخص.")))}</div>',
+                        unsafe_allow_html=True,
+                    )
+                    _render_auto_dir_line(
+                        "Confidence" if is_en else "مستوى الثقة",
+                        format_confidence(report.get("confidence"), lang=lang),
+                        lang=lang,
+                    )
+                    _render_auto_dir_line(
+                        "Evidence Review Status" if is_en else "حالة مراجعة الأدلة",
+                        format_evidence_review_status(
+                            report.get("evidence_review_status"), lang=lang
+                        ),
+                        lang=lang,
                     )
 
                     for assessment in report.get("evidence_assessments", []):
                         if not isinstance(assessment, dict):
                             continue
-                        finding = assessment.get("finding", "نتيجة غير محددة")
+                        finding = assessment.get(
+                            "finding",
+                            "Unspecified finding" if is_en else "نتيجة غير محددة",
+                        )
                         assessment_status = assessment.get("status")
 
                         if assessment_status == "potentially_supported":
-                            st.success(f"دعم نصي محتمل: {finding}")
+                            prefix = (
+                                "Potentially supported" if is_en else "دعم نصي محتمل"
+                            )
+                            st.success(f"{prefix}: {finding}")
                         elif assessment_status in [
                             "weak_or_unmatched",
                             "insufficient_evidence",
                         ]:
-                            st.warning(f"تحتاج أدلة إضافية: {finding}")
+                            prefix = (
+                                "Needs additional evidence"
+                                if is_en
+                                else "تحتاج أدلة إضافية"
+                            )
+                            st.warning(f"{prefix}: {finding}")
                         elif assessment_status == "not_assessed":
-                            st.info(f"لم تُقيّم: {finding}")
+                            prefix = "Not assessed" if is_en else "لم تُقيّم"
+                            st.info(f"{prefix}: {finding}")
 
-                    st.caption("التطابق النصي لا يثبت صحة المعلومة بشكل مستقل.")
-                elif result.get("error"):
+                    st.caption(
+                        "Textual overlap alone does not independently verify factual accuracy."
+                        if is_en
+                        else "التطابق النصي لا يثبت صحة المعلومة بشكل مستقل."
+                    )
+                elif isinstance(result, dict) and result.get("error"):
                     st.error(result["error"])
                 else:
-                    st.info("لا يوجد تقرير نهائي لهذه المهمة.")
+                    st.info(
+                        "No final report available for this task."
+                        if is_en
+                        else "لا يوجد تقرير نهائي لهذه المهمة."
+                    )
 
                 st.divider()
                 run_id = item["id"]
                 if st.session_state.confirm_delete_run_id == run_id:
                     st.warning(
-                        f"هل أنت متأكدة من حذف المهمة #{run_id} "
+                        f"Are you sure you want to delete Task #{run_id} and its result? "
+                        "This action cannot be undone."
+                        if is_en
+                        else f"هل أنت متأكدة من حذف المهمة #{run_id} "
                         "ونتيجتها؟ لا يمكن التراجع عن هذا الإجراء."
                     )
                     confirm_col, cancel_col = st.columns(2)
 
                     with confirm_col:
                         if st.button(
-                            "تأكيد الحذف",
+                            "Confirm Delete" if is_en else "تأكيد الحذف",
                             key=f"confirm_delete_{run_id}",
                             use_container_width=True,
                         ):
                             deleted = database.delete_run(run_id)
                             if deleted:
                                 st.session_state.confirm_delete_run_id = None
-                                st.success("تم حذف المهمة ونتيجتها.")
+                                st.success(
+                                    "Task and its result deleted."
+                                    if is_en
+                                    else "تم حذف المهمة ونتيجتها."
+                                )
                                 st.rerun()
                             else:
-                                st.error("لم يتم العثور على المهمة.")
+                                st.error(
+                                    "Task not found."
+                                    if is_en
+                                    else "لم يتم العثور على المهمة."
+                                )
 
                     with cancel_col:
                         if st.button(
-                            "إلغاء",
+                            "Cancel" if is_en else "إلغاء",
                             key=f"cancel_delete_{run_id}",
                             use_container_width=True,
                         ):
@@ -1013,7 +1288,7 @@ elif page == "المهام":
                             st.rerun()
                 else:
                     if st.button(
-                        "🗑️ حذف المهمة",
+                        "🗑️ Delete Task" if is_en else "🗑️ حذف المهمة",
                         key=f"delete_run_{run_id}",
                         use_container_width=True,
                     ):
@@ -1045,12 +1320,26 @@ elif page == "التقارير":
         for display_number, (item, report) in enumerate(reports, start=1):
             run_id = item.get("id", "unknown")
             status = item.get("status", "unknown")
+            task_str = str(item.get("task") or "")
+            lang = _resolve_language(task_str, str(report.get("summary") or ""))
+            is_en = lang == "en"
+
             with st.expander(
-                f"التقرير {display_number} — {item.get('task', 'مهمة بدون اسم')[:65]}"
+                f"التقرير {display_number} — {task_str or 'مهمة بدون اسم'[:65]}"
             ):
-                st.write("**تاريخ الإنشاء:**", item.get("created_at"))
-                st.write("**حالة المهمة:**", STATUS_LABELS.get(status, status))
-                render_report(report, status)
+                _render_auto_dir_line(
+                    "Created At" if is_en else "تاريخ الإنشاء",
+                    str(item.get("created_at") or ""),
+                    lang=lang,
+                )
+                _render_auto_dir_line(
+                    "Task Status" if is_en else "حالة المهمة",
+                    str(status).replace("_", " ").capitalize()
+                    if is_en
+                    else STATUS_LABELS.get(status, status),
+                    lang=lang,
+                )
+                render_report(report, status, task_text=task_str)
 
                 evidence_status = report.get("evidence_review_status", "not_available")
                 assessments = report.get("evidence_assessments", [])
