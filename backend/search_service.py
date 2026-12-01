@@ -51,6 +51,70 @@ class SearchService:
         "grokipedia.com",
     }
 
+    ARABIC_STOPWORDS = {
+        "في",
+        "من",
+        "إلى",
+        "على",
+        "عن",
+        "مع",
+        "أو",
+        "و",
+        "ثم",
+        "ما",
+        "ماذا",
+        "كيف",
+        "لماذا",
+        "متى",
+        "أين",
+        "هل",
+        "هذا",
+        "هذه",
+        "ذلك",
+        "تلك",
+        "الذي",
+        "التي",
+        "الذين",
+        "أهم",
+        "أحدث",
+        "بين",
+        "حول",
+        "ضمن",
+        "بشكل",
+        "بعض",
+        "كل",
+    }
+
+    ENGLISH_STOPWORDS = {
+        "the",
+        "and",
+        "for",
+        "with",
+        "from",
+        "that",
+        "this",
+        "what",
+        "which",
+        "how",
+        "why",
+        "when",
+        "where",
+        "are",
+        "was",
+        "were",
+        "been",
+        "being",
+        "have",
+        "has",
+        "had",
+        "into",
+        "about",
+        "between",
+        "latest",
+        "key",
+        "most",
+    }
+
     def __init__(
         self,
         max_results: int = 5,
@@ -130,6 +194,38 @@ class SearchService:
         """Return True if Arabic characters are present in text."""
         return bool(re.search(r"[\u0600-\u06FF]", text or ""))
 
+    @classmethod
+    def _extract_query_keywords(cls, query: str) -> List[str]:
+        """Extract meaningful keywords from the query for lightweight relevance filtering."""
+        tokens = re.findall(r"[\u0600-\u06FF]{2,}|[A-Za-z0-9_.-]{2,}", str(query or "").lower())
+        keywords: List[str] = []
+        for token in tokens:
+            normalized = re.sub(r"^ال", "", token) if cls._is_arabic_text(token) else token
+            if token in cls.ARABIC_STOPWORDS or normalized in cls.ARABIC_STOPWORDS:
+                continue
+            if token in cls.ENGLISH_STOPWORDS:
+                continue
+            if normalized and normalized not in keywords:
+                keywords.append(normalized)
+        return keywords
+
+    @classmethod
+    def _is_relevant_to_query(cls, query: str, item: Dict[str, Any]) -> bool:
+        """Check whether a candidate source shares meaningful keywords with the query."""
+        keywords = cls._extract_query_keywords(query)
+        if not keywords:
+            return True
+
+        haystack = " ".join(
+            [
+                str(item.get("title") or ""),
+                str(item.get("snippet") or ""),
+                str(item.get("url") or ""),
+            ]
+        ).lower()
+
+        return any(kw in haystack for kw in keywords)
+
     def _get_with_retries(self, url: str, **kwargs: Any) -> Any:
         """Send an HTTP request with limited retries."""
         total_attempts = self.max_retries + 1
@@ -153,14 +249,26 @@ class SearchService:
 
     def _search_google_news(self, query: str) -> List[Dict[str, Any]]:
         """Search Google News RSS and return normalized source items."""
-        response = self._get_with_retries(
-            self.RSS_URL,
-            params={
+        is_ar = self._is_arabic_text(query)
+        params = (
+            {
+                "q": query,
+                "hl": "ar",
+                "gl": "SA",
+                "ceid": "SA:ar",
+            }
+            if is_ar
+            else {
                 "q": query,
                 "hl": "en-US",
                 "gl": "US",
                 "ceid": "US:en",
-            },
+            }
+        )
+
+        response = self._get_with_retries(
+            self.RSS_URL,
+            params=params,
             headers=self.headers,
             timeout=self.timeout,
         )
@@ -324,8 +432,11 @@ class SearchService:
                 logger.warning("Unexpected Wikipedia search error | Query: %s", query)
                 errors.append(f"Wikipedia: {type(exc).__name__}: {exc}")
 
-        combined.sort(key=lambda source: source["source_priority"])
-        sources = combined[: self.max_results]
+        relevant = [src for src in combined if self._is_relevant_to_query(query, src)]
+        candidates = relevant if relevant else combined
+
+        candidates.sort(key=lambda source: source["source_priority"])
+        sources = candidates[: self.max_results]
 
         if sources:
             return {

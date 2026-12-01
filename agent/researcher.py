@@ -215,12 +215,15 @@ class ResearcherAgent:
         )
 
         clean_sources: List[Dict[str, Any]] = []
+        seen_urls = set()
         for src in self._as_list(response.get("sources")):
             if isinstance(src, dict):
                 url = str(src.get("url") or "").strip()
                 title = str(src.get("title") or "").strip()
                 publisher = str(src.get("publisher") or "").strip()
-                if title or url:
+                dedupe_key = (url or title).casefold()
+                if (title or url) and dedupe_key not in seen_urls:
+                    seen_urls.add(dedupe_key)
                     clean_sources.append(
                         {
                             "title": title or url,
@@ -385,8 +388,8 @@ class ResearcherAgent:
                     "publisher": str(source.get("publisher") or ""),
                     "published_at": source.get("published_at"),
                     "source_priority": source.get("source_priority"),
-                    "snippet": snippet[:500],
-                    "content": content[:1800],
+                    "snippet": snippet[:600],
+                    "content": content[:2200],
                     "search_status": source.get("search_status", "unknown"),
                     "fetch_status": fetch_status,
                     "http_status": source.get("http_status"),

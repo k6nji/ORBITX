@@ -386,15 +386,22 @@ class Orchestrator:
         sources = research_result.get("sources")
         has_sources = isinstance(sources, list) and len(sources) > 0
 
-        # Real evidence gaps only apply when sources exist and claims fail matching
-        # or have insufficient source support.
         real_gap_statuses = {"weak_or_unmatched", "insufficient_evidence"}
-        evidence_gaps_found = has_sources and any(
-            isinstance(item, dict) and item.get("status") in real_gap_statuses
-            for item in assessments
+        analyst_gap_status = analysis_result.get("evidence_review_status")
+        analyst_needs_review = bool(analysis_result.get("findings_needing_evidence"))
+
+        evidence_gaps_found = (
+            (
+                has_sources
+                and any(
+                    isinstance(item, dict) and item.get("status") in real_gap_statuses
+                    for item in assessments
+                )
+            )
+            or analyst_gap_status == "needs_evidence_review"
+            or analyst_needs_review
         )
 
-        analyst_gap_status = analysis_result.get("evidence_review_status")
         if evidence_gaps_found:
             evidence_review_status = "needs_evidence_review"
         elif analyst_gap_status == "insufficient_output":

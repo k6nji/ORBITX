@@ -55,6 +55,10 @@ class Database:
             }
 
     def initialize(self) -> None:
+        db_file = Path(self.db_path)
+        if db_file.parent and str(db_file.parent) not in ("", "."):
+            db_file.parent.mkdir(parents=True, exist_ok=True)
+
         with self._connect() as connection:
             connection.execute(
                 """

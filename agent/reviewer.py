@@ -428,7 +428,6 @@ class ReviewerAgent:
             "full_content_available": full_content_available,
         }
 
-        # Balanced structural + substance score (0..100).
         score = 0
         if task_present:
             score += 10
@@ -452,8 +451,6 @@ class ReviewerAgent:
             elif usable_urls:
                 score += 5
         else:
-            # No external sources attached: keep core analytical/explanatory
-            # answers viable instead of penalizing them heavily.
             score += 5
 
         if underspecified_task:
@@ -511,7 +508,8 @@ class ReviewerAgent:
                 if a["status"] in ("unmatched_in_sources", "no_external_source_text")
             ]
             if unmatched_or_no_text:
-                score = max(0, score - min(12, len(unmatched_or_no_text) * 4))
+                penalty = min(10, len(unmatched_or_no_text) * 3)
+                score = max(0, score - penalty)
                 suggestions.append(
                     "Verify claims without direct source overlap against primary references."
                 )
@@ -525,7 +523,7 @@ class ReviewerAgent:
                     "Fetch full source pages if detailed verification is needed."
                 )
             elif rss_only_count > 0:
-                score = max(0, score - min(10, rss_only_count * 4))
+                score = max(0, score - min(8, rss_only_count * 3))
                 suggestions.append(
                     "Prefer full-page sources when verifying key claims."
                 )

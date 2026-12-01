@@ -53,10 +53,10 @@ The current workflow follows these stages:
 ORBITX/
 │
 ├── agent/
+│   ├── analyst.py
 │   ├── manager.py
 │   ├── researcher.py
-│   ├── reviewer.py
-│   └── analyst.py
+│   └── reviewer.py
 │
 ├── backend/
 │   ├── orchestrator.py
@@ -64,8 +64,19 @@ ORBITX/
 │   ├── llm_client.py
 │   └── search_service.py
 │
+├── data/
+│   └── train_test_tasks.json
+│
 ├── frontend/
+│   ├── fonts/
+│   │   └── Arabic.ttf
 │   └── app.py
+│
+├── scripts/
+│   ├── database_demo.py
+│   ├── llm_client_demo.py
+│   ├── manager_demo.py
+│   └── orchestrator_demo.py
 │
 ├── tests/
 │   ├── test_agents.py

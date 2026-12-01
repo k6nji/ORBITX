@@ -124,6 +124,23 @@ class AnalystAgent:
         return any(marker in lower for marker in markers)
 
     @staticmethod
+    def _is_assumption_or_unverified_finding(finding: str) -> bool:
+        """Detect findings explicitly marked as assumptions or lacking verification sources."""
+        lower = (finding or "").casefold()
+        markers = (
+            "assumption:",
+            "assumption",
+            "افتراض:",
+            "افتراض",
+            "يحتاج إلى بيانات",
+            "يحتاج الى بيانات",
+            "لا توجد مصادر",
+            "needs verification",
+            "unverified",
+        )
+        return any(marker in lower for marker in markers)
+
+    @staticmethod
     def _unique(values: List[str]) -> List[str]:
         result: List[str] = []
         seen = set()
@@ -340,23 +357,42 @@ class AnalystAgent:
 
             assessment = assessment_by_index.get(index)
             if not assessment:
-                not_assessed.append(
-                    {
-                        "finding_index": index,
-                        "finding": finding,
-                        "status": "not_assessed",
-                        "matched_sources": [],
-                        "message": (
-                            "No separate claim-level evidence assessment was recorded."
-                        ),
-                    }
-                )
+                if self._is_assumption_or_unverified_finding(finding):
+                    needs_review.append(
+                        {
+                            "finding_index": index,
+                            "finding": finding,
+                            "status": "weak_or_unmatched",
+                            "matched_sources": [],
+                            "message": (
+                                "Finding contains an assumption or lacks direct "
+                                "verification sources."
+                            ),
+                        }
+                    )
+                else:
+                    not_assessed.append(
+                        {
+                            "finding_index": index,
+                            "finding": finding,
+                            "status": "not_assessed",
+                            "matched_sources": [],
+                            "message": (
+                                "No separate claim-level evidence assessment was recorded."
+                            ),
+                        }
+                    )
                 continue
 
             status = assessment.get("status", "not_assessed")
             matched_sources = assessment.get("matched_sources", [])
             if not isinstance(matched_sources, list):
                 matched_sources = []
+
+            if status == "potentially_supported" and self._is_assumption_or_unverified_finding(
+                finding
+            ):
+                status = "weak_or_unmatched"
 
             item = {
                 "finding_index": index,
@@ -377,7 +413,7 @@ class AnalystAgent:
             "supported_findings": supported,
             "findings_needing_evidence": needs_review,
             "findings_not_assessed": not_assessed,
-            "evidence_review_available": bool(assessment_by_index),
+            "evidence_review_available": bool(assessment_by_index) or bool(needs_review),
             "warning": (
                 "Potential textual support does not establish factual accuracy, "
                 "source credibility, or independent verification."
@@ -495,7 +531,7 @@ class AnalystAgent:
         first_step = ""
         for candidate in findings:
             if candidate and not cls._is_missing_context_finding(candidate):
-                first_step = candidate
+                first_step = re.sub(r"^(?:Confirmed|Assumption):\s*", "", candidate, flags=re.IGNORECASE).strip()
                 break
 
         if len(first_step) > 120:
@@ -509,7 +545,7 @@ class AnalystAgent:
                 )
             if first_step:
                 recs.append(
-                    f"حوّل النقطة الأولى ({first_step}) إلى قائمة مهام قابلة للقياس مع جدول زمني يناسب مستواك وإمكاناتك الحالية."
+                    f"حوّل النقطة الأولى «{first_step}» إلى قائمة مهام قابلة للقياس مع جدول زمني يناسب مستواك وإمكاناتك الحالية."
                 )
             if not has_sources:
                 recs.append(
@@ -522,7 +558,7 @@ class AnalystAgent:
                 )
             if first_step:
                 recs.append(
-                    f"Turn the primary finding ({first_step}) into a measurable action checklist with a timeline suited to your current resources."
+                    f"Turn the primary finding '{first_step}' into a measurable action checklist with a timeline suited to your current resources."
                 )
             if not has_sources:
                 recs.append(
@@ -620,7 +656,6 @@ class AnalystAgent:
                     "the stated context and budget constraints before expanding scope."
                 )
 
-        # Keep reviewer suggestions that match the active language cleanly
         for sug in review_suggestions:
             if self._is_arabic(sug) == arabic:
                 candidate_recommendations.append(sug)
