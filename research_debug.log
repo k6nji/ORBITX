@@ -1,0 +1,812 @@
+2026-11-27 16:45:49,834 | INFO | ORBITX.Researcher | Research task started | Task: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-27 16:45:49,835 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-27 16:45:49,836 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-27 16:45:49,836 | INFO | ORBITX.SearchService | Starting web search | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-27 16:45:58,237 | WARNING | ORBITX.SearchService | Skipping result with invalid URL: /go/v1/AVA2agGrz9sQawmIqAG9x1jjoWT0i5RLCHXPPdEthCeWWEj98dS1rVPdgmAFpHSjK-x8xqzLazqJMRQfJjVteeYrH7A2ENkME1IIudiVUR5og6Fyf3NE-lJb0NrZEvFgFPTryjmMCnyYT1D7BB4zCHOTEWlkdNTRzCN4dgCZhYTfYyqpjjH2f4ID7juw8tLdC7EMluqooa_kO_YX1eXvkNl6ghnJR2-PZ7S9pnNU_k2DL_fYVeabyD6MvS3v9DbcJDCANwEB
+2026-11-27 16:45:58,238 | WARNING | ORBITX.SearchService | Skipping result with invalid URL: /go/v1/AVA2agGrz9sQawmIqAG9x1jjoWT0i5RLCHXPPdEthhfsNeLR6qlXxS_rt4x4Fkrp5jewMiwCLvQnFTTmztS4rPREUZ7vKu8Io4aWeyiX8itTiuk_tWo0AeRyUfK9lC9WuBxYc5BijbH-S3ix7st1cTet6Sl4dh1xNNqcPJSErd4EbfYxdMpwgcyGRpObuVAB
+2026-11-27 16:45:58,238 | WARNING | ORBITX.SearchService | Skipping result with invalid URL: /go/v1/AVA2agGrz9sQawmIqAG9x1jjoWT0i5RLCHXPPdEthwwgL7hZcUnjOzBxDWtcBP_1xoSQXSjAfvAcJJ3-eOx-cMmWoQTMfaQ8iYHG85qLOMA7y0Lyed7OcY0eWtxuxmNwJmTdwNqvNXIo9D2QpPko68TGSz8TWJFFZxE6Ddne3kBEODPzTfMiQRHGrc2Pts4iJH8ZoE5ZlRF-lTxZeB6SKE6C0GKRC9D8EWICBl2oBNoP7Ago-iZAwhK7y337eXL7dh3k-vCGzBNjp-u99WY42tjc9AWkij1UwIs9IoMPWFg8ImI6G5n0Bow7FwknqKaExRB1gVqaZZwPdX9d2un7QtfvskR_HRsxaTSnMb6BYsR6kdWyXvqwJylrxh89WlxrUQI
+2026-11-27 16:45:58,238 | WARNING | ORBITX.SearchService | Skipping result with invalid URL: /go/v1/AVA2agGrz9sQawmIqAG9x1jjoWT0i5RLCHXPPdEtibvCkLY940GOabQ6yUb81OPCCMt1Xj9y0a6NH29z6Q_1l85xh64s7o0VYFc-l1mwZopSF36hDrFLe-gVAezpjBV0nB_BP6fkU1yB6O3bhrt4uPCNcrBesH7o7o2_hdqNwoBDJD-yUlB_XntN9ZZ-Bifa_-Trm2LTTKcRw_jaNolO1EyTr4x0thzVYJXag33lRh4Qn12K3PPTFQVFDxUDb0NNGFMqZIdQU6msVMhsKSEJdLHryl7LHEXSWloplK9uDDr7k40BQFj7bIM9bUBr8rBIAsZN19705J_mG6WL9LDATN7WwNktg5TLsVtHCMWICvy1YPHhGZoVk3zwW3LuYS7rB2pLs1qRj3AvM0daopuv0PhfKfMTbP7_yGab6TGGQxqJEyeC6m-Mv7LqJBSWq0dHLViyMVLQV9VuMW3fdH0M
+2026-11-27 16:45:58,238 | WARNING | ORBITX.SearchService | Skipping result with invalid URL: /go/v1/AVA2agGrz9sQawmIqAG9x1jjoWT0i5RLCHXPPdEtip4IE0arv_b5ePUr3C8GGENBP0dgBIM5oEUn03hONeMS83BhnfvxGYmGVEIVqFeAoS7zx0KzDsXYsighjzTY8OP2OjmR9haH9JPP0rwVof_-bFSiMgT7KUDYza5YSrLeM47M8tMWSJ6m2VKJCN7Ch54dy2iWNIgNaQk9QpM9RzxO8Fp-TB5hxn-qo7vyTPQQuywoxJYT0athkKPgRSXFWqsL
+2026-11-27 16:45:58,238 | INFO | ORBITX.SearchService | Web search completed | Results: 5 | Usable sources: 0
+2026-11-27 16:45:58,238 | WARNING | ORBITX.SearchService | Web search returned no usable sources | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-27 16:45:58,238 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 0 | Fetched: 0
+2026-11-27 16:45:58,239 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-27 16:45:58,239 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0
+2026-11-27 16:45:58,239 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-27 16:45:59,805 | INFO | ORBITX.Researcher | LLM response received
+2026-11-27 16:45:59,805 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 0
+2026-11-27 16:52:31,523 | INFO | ORBITX.Researcher | Research task started | Task: حلل أحدث اتجاهات الذكاء الاصطناعي مع ذكر المصادر والتحديات
+2026-11-27 16:52:31,523 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: حلل أحدث اتجاهات الذكاء الاصطناعي مع ذكر المصادر والتحديات
+2026-11-27 16:52:31,524 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: حلل أحدث اتجاهات الذكاء الاصطناعي مع ذكر المصادر والتحديات
+2026-11-27 16:52:31,524 | INFO | ORBITX.SearchService | Starting web search | Query: حلل أحدث اتجاهات الذكاء الاصطناعي مع ذكر المصادر والتحديات
+2026-11-27 16:52:38,167 | INFO | ORBITX.SearchService | Web search completed | Results: 5 | Usable sources: 5
+2026-11-27 16:52:38,168 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.globaltechcouncil.org/ar/industry-reports/ai/state-of-ai/
+2026-11-27 16:52:38,244 | WARNING | ORBITX.SearchService | Page fetch failed | URL: https://www.globaltechcouncil.org/ar/industry-reports/ai/state-of-ai/ | HTTP status: None | Error: HTTPSConnectionPool(host='www.globaltechcouncil.org', port=443): Max retries exceeded with url: /ar/industry-reports/ai/state-of-ai/ (Caused by NameResolutionError("HTTPSConnection(host='www.globaltechcouncil.org', port=443): Failed to resolve 'www.globaltechcouncil.org' ([Errno 11001] getaddrinfo failed)"))
+2026-11-27 16:52:38,245 | INFO | ORBITX.SearchService | Fetching source | URL: https://aisuperior.com/ar/ai-latest-developments/
+2026-11-27 16:52:38,296 | WARNING | ORBITX.SearchService | Page fetch failed | URL: https://aisuperior.com/ar/ai-latest-developments/ | HTTP status: None | Error: HTTPSConnectionPool(host='aisuperior.com', port=443): Max retries exceeded with url: /ar/ai-latest-developments/ (Caused by NameResolutionError("HTTPSConnection(host='aisuperior.com', port=443): Failed to resolve 'aisuperior.com' ([Errno 11001] getaddrinfo failed)"))
+2026-11-27 16:52:38,297 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.ibm.com/sa-ar/think/topics/ai-guide
+2026-11-27 16:52:41,925 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://www.ibm.com/sa-ar/think/topics/ai-guide | Characters: 8198
+2026-11-27 16:52:41,926 | INFO | ORBITX.SearchService | Fetching source | URL: https://arte.itlibra.com/ar/guide/ai-general/ai-latest-trends
+2026-11-27 16:52:44,521 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://arte.itlibra.com/ar/guide/ai-general/ai-latest-trends | Characters: 20143
+2026-11-27 16:52:44,521 | INFO | ORBITX.SearchService | Fetching source | URL: https://nofataqni.com/اتجاهات-الذكاء-الاصطناعي-في-2026/
+2026-11-27 16:52:47,834 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://nofataqni.com/اتجاهات-الذكاء-الاصطناعي-في-2026/ | Characters: 19288
+2026-11-27 16:52:47,834 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 3
+2026-11-27 16:52:47,835 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 3
+2026-11-27 16:52:47,835 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-27 16:52:50,531 | INFO | ORBITX.Researcher | LLM response received
+2026-11-27 16:52:50,531 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 5
+2026-11-27 17:01:19,595 | INFO | ORBITX.Researcher | Research task started | Task: Research how artificial intelligence can improve cybersecurity for small organizations. Provide key findings, practical applications, limitations, and recommendations.
+2026-11-27 17:01:19,595 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Provide key findings, practical applications, limitations, and recommendations.
+2026-11-27 17:01:19,595 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Provide key findings, practical applications, limitations, and recommendations.
+2026-11-27 17:01:19,596 | INFO | ORBITX.SearchService | Starting web search | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Provide key findings, practical applications, limitations, and recommendations.
+2026-11-27 17:01:23,788 | INFO | ORBITX.SearchService | Web search completed | Results: 5 | Usable sources: 5
+2026-11-27 17:01:23,788 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.gao.gov/products/gao-27-108458
+2026-11-27 17:01:41,165 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://www.gao.gov/products/gao-27-108458 | Characters: 9624
+2026-11-27 17:01:41,166 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.sciencedirect.com/science/article/pii/S1566253523001136
+2026-11-27 17:01:42,095 | WARNING | ORBITX.SearchService | Page fetch failed | URL: https://www.sciencedirect.com/science/article/pii/S1566253523001136 | HTTP status: 403 | Error: 403 Client Error: Forbidden for url: https://www.sciencedirect.com/science/article/pii/S1566253523001136
+2026-11-27 17:01:42,096 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.sciencedirect.com/science/article/pii/S2543925123000372
+2026-11-27 17:01:42,878 | WARNING | ORBITX.SearchService | Page fetch failed | URL: https://www.sciencedirect.com/science/article/pii/S2543925123000372 | HTTP status: 403 | Error: 403 Client Error: Forbidden for url: https://www.sciencedirect.com/science/article/pii/S2543925123000372
+2026-11-27 17:01:42,879 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.researchgate.net/publication/385872905_Enhancing_Cybersecurity_through_Artificial_Intelligence_Techniques_Applications_and_Future_Perspectives
+2026-11-27 17:01:43,285 | WARNING | ORBITX.SearchService | Page fetch failed | URL: https://www.researchgate.net/publication/385872905_Enhancing_Cybersecurity_through_Artificial_Intelligence_Techniques_Applications_and_Future_Perspectives | HTTP status: 403 | Error: 403 Client Error: Forbidden for url: https://www.researchgate.net/publication/385872905_Enhancing_Cybersecurity_through_Artificial_Intelligence_Techniques_Applications_and_Future_Perspectives
+2026-11-27 17:01:43,290 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.sans.org/research/artificial-intelligence-report
+2026-11-27 17:01:45,207 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://www.sans.org/research/artificial-intelligence-report | Characters: 5193
+2026-11-27 17:01:45,208 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 2
+2026-11-27 17:01:45,208 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 2
+2026-11-27 17:01:45,208 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-27 17:01:48,465 | INFO | ORBITX.Researcher | LLM response received
+2026-11-27 17:01:48,466 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 5
+2026-11-27 17:03:46,864 | INFO | ORBITX.Researcher | Research task started | Task: Research how artificial intelligence can improve cybersecurity for small organizations.
+
+Use multiple authoritative and independent sources, prioritizing:
+1. U.S. Government Accountability Office (GAO)
+2. Australian Cyber Security Centre (ACSC)
+3. World Economic Forum (WEF)
+
+Investigate:
+- AI-powered threat detection and phishing defense.
+- How AI changes cyberattack capabilities.
+- Challenges for small organizations, including cost, data, expertise, testing, and privacy.
+- Practical recommendations for safe AI adoption.
+
+For every finding:
+- Provide a clear factual claim.
+- Attach a source title, publisher, publication date, and valid URL.
+- Include a relevant supporting excerpt from the source.
+- Do not present general industry findings as facts specific to small businesses.
+- Mark unsupported claims clearly.
+- Never invent evidence or citations.
+2026-11-27 17:03:46,864 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: Research how artificial intelligence can improve cybersecurity for small organizations.
+
+Use multiple authoritative and independent sources, prioritizing:
+1. U.S. Government Accountability Office (GAO)
+2. Australian Cyber Security Centre (ACSC)
+3. World Economic Forum (WEF)
+
+Investigate:
+- AI-powered threat detection and phishing defense.
+- How AI changes cyberattack capabilities.
+- Challenges for small organizations, including cost, data, expertise, testing, and privacy.
+- Practical recommendations for safe AI adoption.
+
+For every finding:
+- Provide a clear factual claim.
+- Attach a source title, publisher, publication date, and valid URL.
+- Include a relevant supporting excerpt from the source.
+- Do not present general industry findings as facts specific to small businesses.
+- Mark unsupported claims clearly.
+- Never invent evidence or citations.
+2026-11-27 17:03:46,864 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: Research how artificial intelligence can improve cybersecurity for small organizations.
+
+Use multiple authoritative and independent sources, prioritizing:
+1. U.S. Government Accountability Office (GAO)
+2. Australian Cyber Security Centre (ACSC)
+3. World Economic Forum (WEF)
+
+Investigate:
+- AI-powered threat detection and phishing defense.
+- How AI changes cyberattack capabilities.
+- Challenges for small organizations, including cost, data, expertise, testing, and privacy.
+- Practical recommendations for safe AI adoption.
+
+For every finding:
+- Provide a clear factual claim.
+- Attach a source title, publisher, publication date, and valid URL.
+- Include a relevant supporting excerpt from the source.
+- Do not present general industry findings as facts specific to small businesses.
+- Mark unsupported claims clearly.
+- Never invent evidence or citations.
+2026-11-27 17:03:46,865 | INFO | ORBITX.SearchService | Starting web search | Query: Research how artificial intelligence can improve cybersecurity for small organizations.
+
+Use multiple authoritative and independent sources, prioritizing:
+1. U.S. Government Accountability Office (GAO)
+2. Australian Cyber Security Centre (ACSC)
+3. World Economic Forum (WEF)
+
+Investigate:
+- AI-powered threat detection and phishing defense.
+- How AI changes cyberattack capabilities.
+- Challenges for small organizations, including cost, data, expertise, testing, and privacy.
+- Practical recommendations for safe AI adoption.
+
+For every finding:
+- Provide a clear factual claim.
+- Attach a source title, publisher, publication date, and valid URL.
+- Include a relevant supporting excerpt from the source.
+- Do not present general industry findings as facts specific to small businesses.
+- Mark unsupported claims clearly.
+- Never invent evidence or citations.
+2026-11-27 17:03:52,239 | ERROR | ORBITX.SearchService | Web search failed for query: Research how artificial intelligence can improve cybersecurity for small organizations.
+
+Use multiple authoritative and independent sources, prioritizing:
+1. U.S. Government Accountability Office (GAO)
+2. Australian Cyber Security Centre (ACSC)
+3. World Economic Forum (WEF)
+
+Investigate:
+- AI-powered threat detection and phishing defense.
+- How AI changes cyberattack capabilities.
+- Challenges for small organizations, including cost, data, expertise, testing, and privacy.
+- Practical recommendations for safe AI adoption.
+
+For every finding:
+- Provide a clear factual claim.
+- Attach a source title, publisher, publication date, and valid URL.
+- Include a relevant supporting excerpt from the source.
+- Do not present general industry findings as facts specific to small businesses.
+- Mark unsupported claims clearly.
+- Never invent evidence or citations.
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Documents\ORBITX\backend\search_service.py", line 223, in search
+    ddgs.text(query, max_results=self.max_results)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\Documents\ORBITX\.venv\Lib\site-packages\ddgs\ddgs.py", line 228, in text
+    return self._search_sync("text", query, **kwargs)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\Documents\ORBITX\.venv\Lib\site-packages\ddgs\ddgs.py", line 224, in _search_sync
+    raise DDGSException(err or "No results found.")
+ddgs.exceptions.DDGSException: DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > DNS error: no records found for Query { name: Name("html.duckduckgo.com."), query_type: A, query_class: IN }')
+2026-11-27 17:03:52,311 | ERROR | ORBITX.SearchService | Search failed; fetching skipped | Error: DDGSException: DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > DNS error: no records found for Query { name: Name("html.duckduckgo.com."), query_type: A, query_class: IN }')
+2026-11-27 17:03:52,311 | ERROR | ORBITX.Researcher | Web search returned an error | Error: DDGSException: DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > DNS error: no records found for Query { name: Name("html.duckduckgo.com."), query_type: A, query_class: IN }')
+2026-11-27 17:03:52,311 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: error | Results: 0 | Fetched: 0
+2026-11-27 17:03:52,312 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-27 17:03:53,873 | INFO | ORBITX.Researcher | LLM response received
+2026-11-27 17:03:53,874 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 0
+2026-11-27 22:25:07,140 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن مخاطر الامن السيبراني للمؤسسات الصغيرة
+2026-11-27 22:25:07,141 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ابحث عن مخاطر الامن السيبراني للمؤسسات الصغيرة
+2026-11-27 22:25:07,142 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ابحث عن مخاطر الامن السيبراني للمؤسسات الصغيرة
+2026-11-27 22:25:07,142 | INFO | ORBITX.SearchService | Starting web search | Query: ابحث عن مخاطر الامن السيبراني للمؤسسات الصغيرة
+2026-11-27 22:25:17,789 | INFO | ORBITX.SearchService | Web search completed | Results: 5 | Usable sources: 5
+2026-11-27 22:25:17,789 | INFO | ORBITX.SearchService | Fetching source | URL: https://me.kaspersky.com/resource-center/preemptive-safety/guide-to-small-business-cybersecurity
+2026-11-27 22:25:21,926 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://me.kaspersky.com/resource-center/preemptive-safety/guide-to-small-business-cybersecurity | Characters: 12424
+2026-11-27 22:25:21,927 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.seqrite.com/ar/blog/5-critical-corporate-cybersecurity-risks-for-smbs/
+2026-11-27 22:25:27,328 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://www.seqrite.com/ar/blog/5-critical-corporate-cybersecurity-risks-for-smbs/ | Characters: 5949
+2026-11-27 22:25:27,329 | INFO | ORBITX.SearchService | Fetching source | URL: https://bakkah.com/ar/knowledge-center/how-to-perform-a-cyber-risk-assessment
+2026-11-27 22:25:30,559 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://bakkah.com/ar/knowledge-center/how-to-perform-a-cyber-risk-assessment | Characters: 17073
+2026-11-27 22:25:30,559 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.elnooronline.net/articles/الأمن-السيبراني-للشركات-الصغيرة-2026
+2026-11-27 22:25:33,864 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://www.elnooronline.net/articles/الأمن-السيبراني-للشركات-الصغيرة-2026 | Characters: 8892
+2026-11-27 22:25:33,864 | INFO | ORBITX.SearchService | Fetching source | URL: https://www.seqrite.com/ar/blog/key-vulnerabilities-in-smbs-devices-and-people/
+2026-11-27 22:25:35,246 | INFO | ORBITX.SearchService | Page fetched successfully | URL: https://www.seqrite.com/ar/blog/key-vulnerabilities-in-smbs-devices-and-people/ | Characters: 5537
+2026-11-27 22:25:35,246 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 5
+2026-11-27 22:25:35,246 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 5
+2026-11-27 22:25:35,247 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-27 22:25:38,426 | INFO | ORBITX.Researcher | LLM response received
+2026-11-27 22:25:38,426 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 6
+2026-11-28 00:07:48,206 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن مخاطر الأمن السيبراني للمؤسسات الصغيرة.
+2026-11-28 00:07:48,207 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ابحث عن مخاطر الأمن السيبراني للمؤسسات الصغيرة.
+2026-11-28 00:07:48,207 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ابحث عن مخاطر الأمن السيبراني للمؤسسات الصغيرة.
+2026-11-28 00:07:48,207 | INFO | ORBITX.SearchService | Starting web search | Query: ابحث عن مخاطر الأمن السيبراني للمؤسسات الصغيرة.
+2026-11-28 00:07:55,050 | WARNING | ORBITX.SearchService | Redirect resolution failed | URL: https://duckduckgo.com/go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESgHmk24Z7V4cE6tRNzRoZEcPO_s_E9K3yzudZH-2gikI2jMxx3ZS7vS7C92y7eNTEiAGvmf5BQ038dgymNgs72co7QduYoVZwi80shEkwc_V3-vRW42LAYVLtZAJlhCPX4ggQ2bqnv8mBbukqqOwxzX3shXOKIwtyeKMTamh21huufonK9mNrD_07QE7bzQc7gzvv5pSCk1vV19eBYwCsJ6ceLRafaOLbILCQRHMnE15qoNMdDw | Error: HTTPSConnectionPool(host='duckduckgo.com', port=443): Max retries exceeded with url: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESgHmk24Z7V4cE6tRNzRoZEcPO_s_E9K3yzudZH-2gikI2jMxx3ZS7vS7C92y7eNTEiAGvmf5BQ038dgymNgs72co7QduYoVZwi80shEkwc_V3-vRW42LAYVLtZAJlhCPX4ggQ2bqnv8mBbukqqOwxzX3shXOKIwtyeKMTamh21huufonK9mNrD_07QE7bzQc7gzvv5pSCk1vV19eBYwCsJ6ceLRafaOLbILCQRHMnE15qoNMdDw (Caused by NameResolutionError("HTTPSConnection(host='duckduckgo.com', port=443): Failed to resolve 'duckduckgo.com' ([Errno 11001] getaddrinfo failed)"))
+2026-11-28 00:07:55,050 | WARNING | ORBITX.SearchService | Skipping result with unresolved URL: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESgHmk24Z7V4cE6tRNzRoZEcPO_s_E9K3yzudZH-2gikI2jMxx3ZS7vS7C92y7eNTEiAGvmf5BQ038dgymNgs72co7QduYoVZwi80shEkwc_V3-vRW42LAYVLtZAJlhCPX4ggQ2bqnv8mBbukqqOwxzX3shXOKIwtyeKMTamh21huufonK9mNrD_07QE7bzQc7gzvv5pSCk1vV19eBYwCsJ6ceLRafaOLbILCQRHMnE15qoNMdDw
+2026-11-28 00:07:55,053 | WARNING | ORBITX.SearchService | Redirect resolution failed | URL: https://duckduckgo.com/go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESgnTQVN7G-ifpanNQds926HxAGTO-1K8xgDtdf6y5kKLS7joubOFlfKOLutotsyzbHuOpZ9VlfFXFsPPHZKrfRomjJIzdUNPNFH5W6CSxKtKhXOb3ZEdcNH2DiCu2uJadSrUQtgtlV_5HWc6fvlgraHE2MPjZwC9ddYR8c4JgOHdpmQFBjMJ_f3oBTHX40OK3r1MYY90JcrxdQSW0STSjpXfvq7TefD6e_BmgU8KnOXZbmMidJpe3_8LKQih3uyewL4Burs-78WV_u4c1xFlVeaDCMuiL7QchRwy8V4S8eGsJoNQnJ6CfKaK8Q4jV9i5cujebTgLwVQiGt43NdXKwYT6bqpktFwhXna06xi8PbbhwRqqY5zbqZ6X1c29ajK6MsAg | Error: HTTPSConnectionPool(host='duckduckgo.com', port=443): Max retries exceeded with url: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESgnTQVN7G-ifpanNQds926HxAGTO-1K8xgDtdf6y5kKLS7joubOFlfKOLutotsyzbHuOpZ9VlfFXFsPPHZKrfRomjJIzdUNPNFH5W6CSxKtKhXOb3ZEdcNH2DiCu2uJadSrUQtgtlV_5HWc6fvlgraHE2MPjZwC9ddYR8c4JgOHdpmQFBjMJ_f3oBTHX40OK3r1MYY90JcrxdQSW0STSjpXfvq7TefD6e_BmgU8KnOXZbmMidJpe3_8LKQih3uyewL4Burs-78WV_u4c1xFlVeaDCMuiL7QchRwy8V4S8eGsJoNQnJ6CfKaK8Q4jV9i5cujebTgLwVQiGt43NdXKwYT6bqpktFwhXna06xi8PbbhwRqqY5zbqZ6X1c29ajK6MsAg (Caused by NameResolutionError("HTTPSConnection(host='duckduckgo.com', port=443): Failed to resolve 'duckduckgo.com' ([Errno 11001] getaddrinfo failed)"))
+2026-11-28 00:07:55,053 | WARNING | ORBITX.SearchService | Skipping result with unresolved URL: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESgnTQVN7G-ifpanNQds926HxAGTO-1K8xgDtdf6y5kKLS7joubOFlfKOLutotsyzbHuOpZ9VlfFXFsPPHZKrfRomjJIzdUNPNFH5W6CSxKtKhXOb3ZEdcNH2DiCu2uJadSrUQtgtlV_5HWc6fvlgraHE2MPjZwC9ddYR8c4JgOHdpmQFBjMJ_f3oBTHX40OK3r1MYY90JcrxdQSW0STSjpXfvq7TefD6e_BmgU8KnOXZbmMidJpe3_8LKQih3uyewL4Burs-78WV_u4c1xFlVeaDCMuiL7QchRwy8V4S8eGsJoNQnJ6CfKaK8Q4jV9i5cujebTgLwVQiGt43NdXKwYT6bqpktFwhXna06xi8PbbhwRqqY5zbqZ6X1c29ajK6MsAg
+2026-11-28 00:07:55,056 | WARNING | ORBITX.SearchService | Redirect resolution failed | URL: https://duckduckgo.com/go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESg49w_jICLctJc2zDAlV6MCRGtMaEgElybD0VqQBixkn3dGUaixgeSGMjUDOAZVuQyheaaSBoUuzOsLwaO4iHRWSKHf9rgbOv7xHcrtqzrbd67MQegqF8YN7kAM1Zy-0zXcQ2j17aZCivdJIZgw4lYBpCf3Utg04u32JywIVmkkgsDFfSsdP89kJ26y-0bRlmCE4rF3l_lyisOem0fCn_FwK-ZGUG | Error: HTTPSConnectionPool(host='duckduckgo.com', port=443): Max retries exceeded with url: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESg49w_jICLctJc2zDAlV6MCRGtMaEgElybD0VqQBixkn3dGUaixgeSGMjUDOAZVuQyheaaSBoUuzOsLwaO4iHRWSKHf9rgbOv7xHcrtqzrbd67MQegqF8YN7kAM1Zy-0zXcQ2j17aZCivdJIZgw4lYBpCf3Utg04u32JywIVmkkgsDFfSsdP89kJ26y-0bRlmCE4rF3l_lyisOem0fCn_FwK-ZGUG (Caused by NameResolutionError("HTTPSConnection(host='duckduckgo.com', port=443): Failed to resolve 'duckduckgo.com' ([Errno 11001] getaddrinfo failed)"))
+2026-11-28 00:07:55,056 | WARNING | ORBITX.SearchService | Skipping result with unresolved URL: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBESg49w_jICLctJc2zDAlV6MCRGtMaEgElybD0VqQBixkn3dGUaixgeSGMjUDOAZVuQyheaaSBoUuzOsLwaO4iHRWSKHf9rgbOv7xHcrtqzrbd67MQegqF8YN7kAM1Zy-0zXcQ2j17aZCivdJIZgw4lYBpCf3Utg04u32JywIVmkkgsDFfSsdP89kJ26y-0bRlmCE4rF3l_lyisOem0fCn_FwK-ZGUG
+2026-11-28 00:07:55,058 | WARNING | ORBITX.SearchService | Redirect resolution failed | URL: https://duckduckgo.com/go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBEShUEjuxEUhysPQjZrS2_tFCF3YbrxMTaWwFu4-ia3rU2VisBWdTMzaaySO3-j7CYPcYT_7IGHkEt3-cYzH_SscdUuXQlr90YwaKKVNW06cNp0f4jjAxZRJfVWaIahwn23l9oueMK1_oFoCpCTW8ZZS6ujQ28G | Error: HTTPSConnectionPool(host='duckduckgo.com', port=443): Max retries exceeded with url: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBEShUEjuxEUhysPQjZrS2_tFCF3YbrxMTaWwFu4-ia3rU2VisBWdTMzaaySO3-j7CYPcYT_7IGHkEt3-cYzH_SscdUuXQlr90YwaKKVNW06cNp0f4jjAxZRJfVWaIahwn23l9oueMK1_oFoCpCTW8ZZS6ujQ28G (Caused by NameResolutionError("HTTPSConnection(host='duckduckgo.com', port=443): Failed to resolve 'duckduckgo.com' ([Errno 11001] getaddrinfo failed)"))
+2026-11-28 00:07:55,058 | WARNING | ORBITX.SearchService | Skipping result with unresolved URL: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBEShUEjuxEUhysPQjZrS2_tFCF3YbrxMTaWwFu4-ia3rU2VisBWdTMzaaySO3-j7CYPcYT_7IGHkEt3-cYzH_SscdUuXQlr90YwaKKVNW06cNp0f4jjAxZRJfVWaIahwn23l9oueMK1_oFoCpCTW8ZZS6ujQ28G
+2026-11-28 00:07:55,060 | WARNING | ORBITX.SearchService | Redirect resolution failed | URL: https://duckduckgo.com/go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBEShxs_eUvQ4-4qNja4fOj38pGeuwp25ODPnVMLPfLsTtz1txROVtwN91J1otQxOIK3MRc2DFBZWwu8ghp7U9C6EV3tB0hjVqDwobLkrOHqL-ONuPZLuJdOyb74OZt_wR-R1hCOPkSJxyYs5gD6HMA6tEdkF-8zjpzQQdOOJy3btgw | Error: HTTPSConnectionPool(host='duckduckgo.com', port=443): Max retries exceeded with url: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBEShxs_eUvQ4-4qNja4fOj38pGeuwp25ODPnVMLPfLsTtz1txROVtwN91J1otQxOIK3MRc2DFBZWwu8ghp7U9C6EV3tB0hjVqDwobLkrOHqL-ONuPZLuJdOyb74OZt_wR-R1hCOPkSJxyYs5gD6HMA6tEdkF-8zjpzQQdOOJy3btgw (Caused by NameResolutionError("HTTPSConnection(host='duckduckgo.com', port=443): Failed to resolve 'duckduckgo.com' ([Errno 11001] getaddrinfo failed)"))
+2026-11-28 00:07:55,060 | WARNING | ORBITX.SearchService | Skipping result with unresolved URL: /go/v1/AdqbfWrXs5CVawnwQAFtYh2rsU9MGxywoq-0tBEShxs_eUvQ4-4qNja4fOj38pGeuwp25ODPnVMLPfLsTtz1txROVtwN91J1otQxOIK3MRc2DFBZWwu8ghp7U9C6EV3tB0hjVqDwobLkrOHqL-ONuPZLuJdOyb74OZt_wR-R1hCOPkSJxyYs5gD6HMA6tEdkF-8zjpzQQdOOJy3btgw
+2026-11-28 00:07:55,061 | INFO | ORBITX.SearchService | Web search completed | Results: 5 | Usable sources: 0
+2026-11-28 00:07:55,061 | WARNING | ORBITX.SearchService | Web search returned no usable sources | Query: ابحث عن مخاطر الأمن السيبراني للمؤسسات الصغيرة.
+2026-11-28 00:07:55,061 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 0 | Fetched: 0
+2026-11-28 00:07:55,061 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: ابحث عن مخاطر الأمن السيبراني للمؤسسات الصغيرة.
+2026-11-28 00:07:55,061 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0
+2026-11-28 00:07:55,061 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-28 00:07:56,474 | INFO | ORBITX.Researcher | LLM response received
+2026-11-28 00:07:56,474 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-11-28 01:10:34,316 | INFO | ORBITX.Researcher | Research task started | Task: Research how artificial intelligence can improve cybersecurity for small organizations. Provide key findings, practical applications, limitations, and recommendations.
+2026-11-28 01:10:34,317 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Provide key findings, practical applications, limitations, and recommendations.
+2026-11-28 01:10:34,317 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Provide key findings, practical applications, limitations, and recommendations.
+2026-11-28 01:10:34,317 | INFO | ORBITX.SearchService | Starting Google News RSS search | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Provide key findings, practical applications, limitations, and recommendations.
+2026-11-28 01:10:35,581 | INFO | ORBITX.SearchService | Google News RSS completed | Results: 5
+2026-11-28 01:10:35,582 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE55SHgyU3Zkek4wWEh5XzgyMTBabXhqX1Z2V1o4c1Z6bXBxM2dNX19wLUUzRThZMzMtT0E0VzM5Mmh3RDBHWlJ5ajhTS1h0d3FXN242QS1vX0Q3QnNXRTIw?oc=5
+2026-11-28 01:10:36,311 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE5LOGlfSjJwejA1b2gtbjJPdlFjNmwybGRnbFpQZkhrUHBSVjgxX0J0cFdsZzR5Y2loNWhrN3I1c2J6X0Y3UW11c1ItdXNqWk1HbElPbUROQWZjWlNzVHFr?oc=5
+2026-11-28 01:10:36,845 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UdmRuc2dqMWJqX21HMThKckdnSWY5R0VlWXhoT2RCbUp3NkM4a29CUjYyX0dmaUNpUzhsS19YX2ZTc3RJYTcyQllXbjNfMkw1dHR5M1hwa2hpU0FZQURF?oc=5
+2026-11-28 01:10:37,278 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjNDlaM010RDhiMThzcG1SdGVNRExZV2wwbmREWVRQcHhsc3FZLUh6TjZMZWxnWkIzV3BOUmxldjFLZUVJbno2OUJTVVlESEFhTGk5bzV3V1Q1U01BWGdz?oc=5
+2026-11-28 01:10:37,721 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE9IZW5XTjhyRk1waE11bXZVa3NrUTBPV1llY2lRU2F6elBCV0RiLVc0MjJXTFdmaXB3dGZQcnFXeE1FRXRRQVVsNTZ0LW9xdGJWVld5QkJSckxXZENLLURn?oc=5
+2026-11-28 01:10:38,163 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 5
+2026-11-28 01:10:38,163 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 5
+2026-11-28 01:10:38,163 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-28 01:10:41,264 | INFO | ORBITX.Researcher | LLM response received
+2026-11-28 01:10:41,264 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 3
+2026-11-28 01:26:03,654 | INFO | ORBITX.Researcher | Research task started | Task: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 01:26:03,654 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 01:26:03,654 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 01:26:03,654 | INFO | ORBITX.SearchService | Starting Google News RSS search | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 01:26:04,443 | INFO | ORBITX.SearchService | Google News RSS completed | Results: 0
+2026-11-28 01:26:04,443 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-11-28 01:26:04,444 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 01:26:04,444 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-11-28 01:26:04,444 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-28 01:26:05,723 | INFO | ORBITX.Researcher | LLM response received
+2026-11-28 01:26:05,723 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 0
+2026-11-28 01:27:40,794 | INFO | ORBITX.Researcher | Research task started | Task: Research how artificial intelligence can improve cybersecurity for small organizations. Identify practical applications, benefits, limitations, and recommendations.
+2026-11-28 01:27:40,794 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Identify practical applications, benefits, limitations, and recommendations.
+2026-11-28 01:27:40,794 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Identify practical applications, benefits, limitations, and recommendations.
+2026-11-28 01:27:40,794 | INFO | ORBITX.SearchService | Starting Google News RSS search | Query: Research how artificial intelligence can improve cybersecurity for small organizations. Identify practical applications, benefits, limitations, and recommendations.
+2026-11-28 01:27:41,502 | INFO | ORBITX.SearchService | Google News RSS completed | Results: 5
+2026-11-28 01:27:41,502 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE55SHgyU3Zkek4wWEh5XzgyMTBabXhqX1Z2V1o4c1Z6bXBxM2dNX19wLUUzRThZMzMtT0E0VzM5Mmh3RDBHWlJ5ajhTS1h0d3FXN242QS1vX0Q3QnNXRTIw?oc=5
+2026-11-28 01:27:42,433 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiV0FVX3lxTE9KdHAtMngzSk4yNDlrQVNRamI0TUxxSlpkcGNiYjZGcnRpUU9mQ1JTUE1RRDlOMXZMbWlCdkZCLXBTSFh4MVY2eUh5bHVEVzBETV9iT0FPZw?oc=5
+2026-11-28 01:27:42,913 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE5LOGlfSjJwejA1b2gtbjJPdlFjNmwybGRnbFpQZkhrUHBSVjgxX0J0cFdsZzR5Y2loNWhrN3I1c2J6X0Y3UW11c1ItdXNqWk1HbElPbUROQWZjWlNzVHFr?oc=5
+2026-11-28 01:27:43,392 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UdmRuc2dqMWJqX21HMThKckdnSWY5R0VlWXhoT2RCbUp3NkM4a29CUjYyX0dmaUNpUzhsS19YX2ZTc3RJYTcyQllXbjNfMkw1dHR5M1hwa2hpU0FZQURF?oc=5
+2026-11-28 01:27:44,007 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjNDlaM010RDhiMThzcG1SdGVNRExZV2wwbmREWVRQcHhsc3FZLUh6TjZMZWxnWkIzV3BOUmxldjFLZUVJbno2OUJTVVlESEFhTGk5bzV3V1Q1U01BWGdz?oc=5
+2026-11-28 01:27:44,481 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 5
+2026-11-28 01:27:44,482 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 5
+2026-11-28 01:27:44,482 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-28 01:27:47,034 | INFO | ORBITX.Researcher | LLM response received
+2026-11-28 01:27:47,035 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 3
+2026-11-28 12:01:31,300 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:31,308 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:34,436 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:34,436 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:36,341 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:36,341 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:36,510 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:36,510 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:42,824 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:42,824 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:42,988 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:42,988 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:43,151 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:43,152 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:43,308 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:43,308 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة باسرع وقت وقم بتنظيمها
+2026-11-28 12:01:50,674 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:50,675 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:57,913 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:57,914 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,083 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,083 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,248 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,248 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,400 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,400 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,572 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,572 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,655 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,656 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,812 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,813 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,966 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:58,967 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:59,121 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:59,121 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:59,265 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:01:59,265 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:03,909 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:03,909 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:04,071 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:04,071 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:04,433 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:04,433 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:04,826 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:04,826 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:04,971 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:04,971 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,139 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,140 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,312 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,312 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,466 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,466 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,690 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,690 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,856 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:05,856 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:06,241 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:06,241 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:06,436 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:06,436 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:06,815 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:06,815 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:06,985 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:02:06,985 | ERROR | ORBITX.Researcher | Research model is not configured | Task: ابحث عن افضل الطرق للدراسة بأسرع وقت وقم بتنظيمها
+2026-11-28 12:26:45,675 | INFO | ORBITX.Researcher | Research task started | Task: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 12:26:45,675 | ERROR | ORBITX.Researcher | Research model is not configured | Task: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 12:26:50,124 | INFO | ORBITX.Researcher | Research task started | Task: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 12:26:50,124 | ERROR | ORBITX.Researcher | Research model is not configured | Task: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-11-28 16:15:57,985 | INFO | ORBITX.Researcher | Research task started | Task: مقارنة مختصرة بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL
+2026-11-28 16:15:57,985 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: مقارنة مختصرة بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL
+2026-11-28 16:15:57,986 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: مقارنة مختصرة بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL
+2026-11-28 16:15:57,986 | INFO | ORBITX.SearchService | Starting multi-source search | Query: مقارنة مختصرة بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL
+2026-11-28 16:15:59,956 | INFO | ORBITX.SearchService | Fetching source | URL: https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%B9%D8%AF%D8%A9_%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA_%D8%B9%D9%84%D8%A7%D8%A6%D9%82%D9%8A%D8%A9
+2026-11-28 16:16:01,014 | INFO | ORBITX.SearchService | Page fetched | URL: https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%B9%D8%AF%D8%A9_%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA_%D8%B9%D9%84%D8%A7%D8%A6%D9%82%D9%8A%D8%A9 | Characters: 26533
+2026-11-28 16:16:01,015 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 1 | Fetched: 1 | RSS only: 0 | Failed: 0
+2026-11-28 16:16:01,015 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 1 | Fetched: 1 | RSS only: 0 | Failed: 0
+2026-11-28 16:16:01,015 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-28 16:16:03,134 | INFO | ORBITX.Researcher | LLM response received
+2026-11-28 16:16:03,134 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-11-30 22:31:20,182 | INFO | ORBITX.Researcher | Research task started | Task: لخّص الفروق الرئيسية بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL من حيث الاستخدام والحجم والأداء مع 3 توصيات عملية.
+2026-11-30 22:31:20,185 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لخّص الفروق الرئيسية بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL من حيث الاستخدام والحجم والأداء مع 3 توصيات عملية.
+2026-11-30 22:31:20,185 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لخّص الفروق الرئيسية بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL من حيث الاستخدام والحجم والأداء مع 3 توصيات عملية.
+2026-11-30 22:31:20,185 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لخّص الفروق الرئيسية بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL من حيث الاستخدام والحجم والأداء مع 3 توصيات عملية.
+2026-11-30 22:31:23,650 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-11-30 22:31:23,650 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: لخّص الفروق الرئيسية بين قاعدة بيانات SQLite وقاعدة بيانات PostgreSQL من حيث الاستخدام والحجم والأداء مع 3 توصيات عملية.
+2026-11-30 22:31:23,650 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-11-30 22:31:23,651 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-30 22:31:26,704 | INFO | ORBITX.Researcher | LLM response received
+2026-11-30 22:31:26,704 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 9
+2026-11-30 22:37:10,383 | INFO | ORBITX.Researcher | Research task started | Task: Compare SQLite and PostgreSQL briefly in terms of use cases, scalability, and practical recommendations.
+2026-11-30 22:37:10,383 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: Compare SQLite and PostgreSQL briefly in terms of use cases, scalability, and practical recommendations.
+2026-11-30 22:37:10,383 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: Compare SQLite and PostgreSQL briefly in terms of use cases, scalability, and practical recommendations.
+2026-11-30 22:37:10,383 | INFO | ORBITX.SearchService | Starting multi-source search | Query: Compare SQLite and PostgreSQL briefly in terms of use cases, scalability, and practical recommendations.
+2026-11-30 22:37:13,303 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-11-30 22:37:13,303 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: Compare SQLite and PostgreSQL briefly in terms of use cases, scalability, and practical recommendations.
+2026-11-30 22:37:13,303 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-11-30 22:37:13,303 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-30 22:37:16,415 | INFO | ORBITX.Researcher | LLM response received
+2026-11-30 22:37:16,415 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 5
+2026-11-30 22:43:39,303 | INFO | ORBITX.Researcher | Research task started | Task: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:43:39,304 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:43:39,304 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:43:39,304 | INFO | ORBITX.SearchService | Starting multi-source search | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:43:42,331 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-11-30 22:43:42,331 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:43:42,331 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-11-30 22:43:42,331 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-30 22:43:45,018 | INFO | ORBITX.Researcher | LLM response received
+2026-11-30 22:43:45,019 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 7
+2026-11-30 22:54:06,013 | INFO | ORBITX.Researcher | Research task started | Task: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:06,013 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:06,013 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:06,014 | INFO | ORBITX.SearchService | Starting multi-source search | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:08,356 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-11-30 22:54:08,356 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:08,356 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-11-30 22:54:08,356 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-30 22:54:10,731 | INFO | ORBITX.Researcher | LLM response received
+2026-11-30 22:54:10,731 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 6
+2026-11-30 22:54:16,899 | INFO | ORBITX.Researcher | Research task started | Task: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:16,899 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:16,899 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:16,899 | INFO | ORBITX.SearchService | Starting multi-source search | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:17,642 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-11-30 22:54:17,642 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: اكتب ملخصًا مختصرًا عن أهمية النسخ الاحتياطي والتحقق من سلامة البيانات مع ذكر أبرز الفجوات التي يجب مراعاتها قبل الاعتماد.
+2026-11-30 22:54:17,642 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-11-30 22:54:17,642 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-11-30 22:54:20,549 | INFO | ORBITX.Researcher | LLM response received
+2026-11-30 22:54:20,549 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 9
+2026-12-01 00:41:11,478 | INFO | ORBITX.Researcher | Research task started | Task: لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية منخفضة التكلفة ووضّح حدود الأدلة.
+2026-12-01 00:41:11,478 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية منخفضة التكلفة ووضّح حدود الأدلة.
+2026-12-01 00:41:11,478 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية منخفضة التكلفة ووضّح حدود الأدلة.
+2026-12-01 00:41:11,478 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية منخفضة التكلفة ووضّح حدود الأدلة.
+2026-12-01 00:41:13,470 | INFO | ORBITX.SearchService | Fetching source | URL: https://ar.wikipedia.org/wiki/%D9%88%D8%B9%D8%AF_%D8%A8%D9%84%D9%81%D9%88%D8%B1
+2026-12-01 00:41:15,261 | INFO | ORBITX.SearchService | Page fetched | URL: https://ar.wikipedia.org/wiki/%D9%88%D8%B9%D8%AF_%D8%A8%D9%84%D9%81%D9%88%D8%B1 | Characters: 169360
+2026-12-01 00:41:15,262 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 1 | Fetched: 1 | RSS only: 0 | Failed: 0
+2026-12-01 00:41:15,262 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 1 | Fetched: 1 | RSS only: 0 | Failed: 0
+2026-12-01 00:41:15,262 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-01 00:41:17,851 | INFO | ORBITX.Researcher | LLM response received
+2026-12-01 00:41:17,851 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 12
+2026-12-01 00:41:47,192 | INFO | ORBITX.Researcher | Research task started | Task: لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية منخفضة التكلفة ووضّح حدود الأدلة.
+2026-12-01 00:41:47,192 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية منخفضة التكلفة ووضّح حدود الأدلة.
+2026-12-01 00:41:47,192 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية منخفضة التكلفة ووضّح حدود الأدلة.
+2026-12-01 00:41:47,192 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لخّص أهم المخاطر الأمنية في العمل عن بُعد للشركات الصغيرة مع حلول عملية منخفضة التكلفة ووضّح حدود الأدلة.
+2026-12-01 00:41:47,976 | INFO | ORBITX.SearchService | Fetching source | URL: https://ar.wikipedia.org/wiki/%D9%88%D8%B9%D8%AF_%D8%A8%D9%84%D9%81%D9%88%D8%B1
+2026-12-01 00:41:49,302 | INFO | ORBITX.SearchService | Page fetched | URL: https://ar.wikipedia.org/wiki/%D9%88%D8%B9%D8%AF_%D8%A8%D9%84%D9%81%D9%88%D8%B1 | Characters: 169360
+2026-12-01 00:41:49,302 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 1 | Fetched: 1 | RSS only: 0 | Failed: 0
+2026-12-01 00:41:49,302 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 1 | Fetched: 1 | RSS only: 0 | Failed: 0
+2026-12-01 00:41:49,302 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-01 00:41:52,484 | INFO | ORBITX.Researcher | LLM response received
+2026-12-01 00:41:52,484 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 12
+2026-12-01 14:03:27,581 | INFO | ORBITX.Researcher | Research task started | Task: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-12-01 14:03:27,582 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-12-01 14:03:27,582 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-12-01 14:03:27,583 | INFO | ORBITX.SearchService | Starting multi-source search | Query: حلل احدث اتجاهات الذكاء الاصطناعي
+2026-12-01 14:03:30,010 | INFO | ORBITX.SearchService | Fetching source | URL: https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1_%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A
+2026-12-01 14:03:32,529 | INFO | ORBITX.SearchService | Page fetched | URL: https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1_%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A | Characters: 124785
+2026-12-01 14:03:32,530 | INFO | ORBITX.SearchService | Fetching source | URL: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AE%D8%B7_%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A_%D9%84%D9%84%D8%AD%D9%88%D8%B3%D8%A8%D8%A9_2020%E2%80%93%D8%A7%D9%84%D9%88%D9%82%D8%AA_%D8%A7%D9%84%D8%AD%D8%A7%D8%B6%D8%B1
+2026-12-01 14:03:47,861 | INFO | ORBITX.SearchService | Page fetched | URL: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AE%D8%B7_%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A_%D9%84%D9%84%D8%AD%D9%88%D8%B3%D8%A8%D8%A9_2020%E2%80%93%D8%A7%D9%84%D9%88%D9%82%D8%AA_%D8%A7%D9%84%D8%AD%D8%A7%D8%B6%D8%B1 | Characters: 177195
+2026-12-01 14:03:47,862 | INFO | ORBITX.SearchService | Fetching source | URL: https://ar.wikipedia.org/wiki/%D8%B4%D8%A8%D9%83%D8%A9_%D8%B9%D8%B5%D8%A8%D9%88%D9%86%D9%8A%D8%A9_%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%D8%A9
+2026-12-01 14:03:49,272 | INFO | ORBITX.SearchService | Page fetched | URL: https://ar.wikipedia.org/wiki/%D8%B4%D8%A8%D9%83%D8%A9_%D8%B9%D8%B5%D8%A8%D9%88%D9%86%D9%8A%D8%A9_%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%D8%A9 | Characters: 63645
+2026-12-01 14:03:49,273 | INFO | ORBITX.SearchService | Fetching source | URL: https://ar.wikipedia.org/wiki/2020_%D9%81%D9%8A_%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85
+2026-12-01 14:03:53,605 | INFO | ORBITX.SearchService | Page fetched | URL: https://ar.wikipedia.org/wiki/2020_%D9%81%D9%8A_%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85 | Characters: 337386
+2026-12-01 14:03:53,606 | INFO | ORBITX.SearchService | Fetching source | URL: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%8A%D8%A7%D8%AD_%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A_%D9%84%D9%82%D8%B7%D8%A7%D8%B9_%D8%BA%D8%B2%D8%A9_(2023_%E2%80%93_%D8%A7%D9%84%D8%A2%D9%86)
+2026-12-01 14:04:02,038 | INFO | ORBITX.SearchService | Page fetched | URL: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%8A%D8%A7%D8%AD_%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A_%D9%84%D9%82%D8%B7%D8%A7%D8%B9_%D8%BA%D8%B2%D8%A9_(2023_%E2%80%93_%D8%A7%D9%84%D8%A2%D9%86) | Characters: 131473
+2026-12-01 14:04:02,038 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 5 | RSS only: 0 | Failed: 0
+2026-12-01 14:04:02,038 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 5 | RSS only: 0 | Failed: 0
+2026-12-01 14:04:02,039 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-01 14:04:06,589 | INFO | ORBITX.Researcher | LLM response received
+2026-12-01 14:04:06,590 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 9
+2026-12-01 14:40:53,022 | INFO | ORBITX.Researcher | Research task started | Task: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:40:53,023 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:40:53,023 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:40:53,023 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:40:55,445 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-01 14:40:55,445 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:40:55,445 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-01 14:40:55,446 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-01 14:40:58,111 | INFO | ORBITX.Researcher | LLM response received
+2026-12-01 14:40:58,111 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 7
+2026-12-01 14:52:51,742 | INFO | ORBITX.Researcher | Research task started | Task: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:52:51,742 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:52:51,743 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:52:51,743 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:52:54,292 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-01 14:52:54,292 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:52:54,292 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-01 14:52:54,293 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-01 14:52:57,161 | INFO | ORBITX.Researcher | LLM response received
+2026-12-01 14:52:57,161 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 8
+2026-12-01 14:54:59,901 | INFO | ORBITX.Researcher | Research task started | Task: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:54:59,901 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:54:59,902 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:54:59,902 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:55:02,017 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-01 14:55:02,017 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: لخّص أبرز مخاطر سلاسل الإمداد البرمجية مع ذكر المصادر
+2026-12-01 14:55:02,018 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-01 14:55:02,018 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-01 14:55:04,645 | INFO | ORBITX.Researcher | LLM response received
+2026-12-01 14:55:04,646 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 8
+2026-12-03 11:56:14,125 | INFO | ORBITX.Researcher | Research task started | Task: ا
+2026-12-03 11:56:14,133 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ا
+2026-12-03 11:56:14,134 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ا
+2026-12-03 11:56:14,134 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ا
+2026-12-03 11:56:15,928 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMisANBVV95cUxPdXJTY0JsNzZWcjJFb0Rtdi1naU4yaWk5elo3SVF4UktlZFkybUhocDFoU0w0ejlQRGR5QldxVVFlQldRYlVuRGwtTHlxbmFVQ0FkNUNldGtBeUFLamFWZUdmekQwSjQ2V01EVnZkeW12WG9MTTM4YnplRFFYSENTTEJSSElNc1AyNnJWRkU0TDU3cGpMRFVJdVh4MjExZnlOc28yOUg3d3ZMZEtuZ1FyVFUxamt4MmhPUzV2akdIU3hBUHptNU9yNWxxOEhDTDdXcUlMbGZxajVLRXRlYjhnMDZ1cmdwaUtNVjhJZ1c0eDVOajVSVlZHdzg0aUVCTlZRSTNZSTZ2bnRUeGJyNzZzMGpTamhOd0VEdXY4d09nOHZZTFJqeFBRWGM0ODBMLUsya0pySDhNYlVyQ3k1cERRVVRQSFVPdDFwWVpsM0oxbVJ6M0x5cU5ia0FLcEtMR0s2MzFYaGNHMEdVQXNBOF9lU1lsa3dvaFFtSWNhc0hVZ0tGeDNYTUZBU1dCVW9oRE50WFhjWWtOWjVBak0wWkZGajdZWVhPWVA4d0ZIMHlES0k?oc=5
+2026-12-03 11:56:16,988 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi6gNBVV95cUxNS1c1aXNxd3lJb2J4Zi1qV0lpM3pZbko3VWVlbWJLMkV0cFJVOWxoa0ZVUm8yTG5mZFI0TG5Db2pOSWZ5VVVLcW1VenJHcTR5eWpzZTNVdHFYSks3aHZjUG1WRTBUTzRsZzZod2ZpZjB1cTN3SmdvTHZUTkxJdnhkSjByUDRqYUgyUnZsNVk4SG1fSmx3eUJhMGdHTzdDSWhBZU9SYlFrNG52bFhuZ29LamttMkdVUU1Uc3B1eTB1MERZX2thX2lsakFiX0FEY1ZmX0FQa2N5RXZsYTZOTFRfc0sxZVFoNlE1dTU5bjNKT1NvRTVwSzFrS0JjZ1FnR2N1RFhFSEI1Q25MWDdYQ2pRQnNycG9XSnB1dVBvZG1EOEdZNURBdzRpcmh1Slg5QWxadDBXS0hZdktSUnVnN1prVXgwbE5MV2IzRHZHZlhraS15MTE3T04wcUszWDUwdmMyLTRZWmVHQmJuUk1SMGpGelpWQ1NoczNsWVl5c2llTzVROGtJYjAwRUtUa2YtYVNuUXdYcGk3UkFhREJQSF83R1lwNmFzU0ZJSDVlMEg2RzBIMHFEckhjbFp3X2tXaXMxNENPNTVPVHlvMDFMVGFwMlJ4NXU3bkpZWFZEWDN2djUtYUloa05wNTJ3?oc=5
+2026-12-03 11:56:17,631 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiU0FVX3lxTE83U2o4VFZKektFNTNkUjJBSG9oeHA1ZGtRRG1IbmU5LWhabF9Jai12dlpfMEZLc3JVc1BmQUJ6TTJwSUZCS0N1RndnRW1jNDdhZWVV?oc=5
+2026-12-03 11:56:18,369 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiwgJBVV95cUxOQ2ljM0ZxaEY2ZmMyTk9mUkFtM1RGSEp3elBZbmE5eTU1RzQ2QzlwdEFjbEtpdk1WUnVDTE1GWS14Yll0QlZnVXR6eFBpcGRQVmRELXRxQkctNGY3Wm5vLWRBcGVVTk1sYXoxNFZjUzZOT29BWEt3VmNkMTVob0tGUFhUNHBINnZDSW1HQ2FWWGQ1allLUjhNTm85dWxFaGdlenZHX1RKSkFiZ0dxLWdjRXU2MllPN2tqeDFKNm9ZVHhEd3RLbm51Z1NwN0tlOGVaQ21CVTI3N2w1WjQyWHBzZ2RqbGxpNmJEcGppUkVqRldaVExjb1ZOQ05zV0JiLTd5OFZ0R29zR2d5dWw4ei1OaEtmN0dlWXI2aTA5MEZpTDN3VE13WHlJRE1SQVE3TXpxeG5zbDJHVTFIdGlqWnZDcEtR?oc=5
+2026-12-03 11:56:18,853 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi2ANBVV95cUxOaEpIZmhWR3VDNjRCbXl1c1hwTU5jbEtkSFRHcWxSS1lGMXJ2dU1sb2h2a1d3VDVYM21pcGRaemZOR01Xd3dBRnZUelZTWThiSjlPZzdnNlpfSmR3M3M1UzRJSEIwUXl4WTJfTkxKWGh0Z1gxUU90LXozQnZKTG1qUVZpRmNxMGNNdFBFMzI4NkxqMk1tTzE5QnFTWm92X2NHczM2N3RDOHdNNW04ZFFvLU9OV1JpM3VuWW02WVEzLVZTelVSdUtxTjdUdjBNaFdaMkt0eVpMWTRaQkVvNTJRS0ZRUFZFQlJzci1uaG5sV1hqWWhmRHl4cEF1NHkwYU1IcDdiRXFwMHROZEdLRXZnWWFjbHdZd0h5M3FobkR5UUU5YTZrSTczTGVhQnVnTERCc1FONjJKcDlnMGlIc09UaTQ2MG9idVRNaGtxTF9VcE1TT3RfaldVejhhdWQ5ek9MT0RnUld3YmpHYjdYOEpjTGJscUxGRWVqbHY0Y2VWVHNNSVdiNkFSa0dqeU9Da3k0a1doQlcwSlVvQ2ZsN0RvUkgyRjRtQVhsWGJRMy1pbFJRMXl6Z0tQa29wb2tWSUxRMlJMSndOZnc2Z3p1V3VKZXBEbGZ1UWJo?oc=5
+2026-12-03 11:56:19,421 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 11:56:19,422 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 11:56:19,422 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 11:56:24,425 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 11:56:24,426 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 6
+2026-12-03 11:58:15,411 | INFO | ORBITX.Researcher | Research task started | Task: لخص ابرز مخاطر سلاسل الامداد البرمجية
+2026-12-03 11:58:15,411 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لخص ابرز مخاطر سلاسل الامداد البرمجية
+2026-12-03 11:58:15,411 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لخص ابرز مخاطر سلاسل الامداد البرمجية
+2026-12-03 11:58:15,411 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لخص ابرز مخاطر سلاسل الامداد البرمجية
+2026-12-03 11:58:17,907 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 11:58:17,908 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: لخص ابرز مخاطر سلاسل الامداد البرمجية
+2026-12-03 11:58:17,908 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 11:58:17,909 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 11:58:20,941 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 11:58:20,942 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 8
+2026-12-03 11:59:09,339 | INFO | ORBITX.Researcher | Research task started | Task: كككووال
+2026-12-03 11:59:09,339 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: كككووال
+2026-12-03 11:59:09,340 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: كككووال
+2026-12-03 11:59:09,340 | INFO | ORBITX.SearchService | Starting multi-source search | Query: كككووال
+2026-12-03 11:59:09,847 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiygNBVV95cUxObXV6RWMtUkFMdk56aTU3UXFTa0hWUXZTejZGX2V2VE0zUlZVMTBKd2g0UzZ5cV9ZZkl2UUYyTGo4TmFIZmEtcnlYZ1NuYU5UVEd3QjFieVBmZHNuVy04R0hFMHFNYlNxbzhWSF9abjUwNWFMWE5DNEhueVY5cW5veUl4NGU1Q1hrUzFYUHhsck96MTJhQ1BiVVhjTWZiMkFITTduVmxyR0Ewbm5QUVYxTnNGOVVOaFhpUGd6YTBvTVFIMzYwOFN0X0dXLXhhbUZRaHQ3cDRYMmlCNmNRTEhIZEtTLXdNQ0JITGV1M1dJZUdKdmZtWDA3N2V4U0RaelQycTZQTXBUSmZEQ0t5MzhFOEtzZUJQWmI5ZTFuQXoxZUdyZXRVS2hXVjB3VDY3WHdxNHFvYjV2eDh2VmRDSjhZZ2FLQk9aV05LZ3VTSEkzWVduX0tVaUNGU005eTNIejg1MmRBZjB3YnNsc0VRSFVGczB5b25ORHlKR0l6bUNSNTNEQlJXemtuR09uZWhsVjM1bW41LWpNcFhRSUtBYjBxVnc0ZHZfNHI2c25LZUVNM0VReWxUaEZqa3lrd2ZQcUhqN0pTbzVVeFdkdw?oc=5
+2026-12-03 11:59:10,507 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi7AFBVV95cUxPamVQckp6X0hXWElwMkxLMkRfRlVnaTBFcXBOZkJJcmtPMjlmanFYMHRJNVNPQTJ5VTJLcDFzZGRUMmdYd3pqMm5lQTY2VzZRdnpDNl9makhsVTkzU3hWcDQ1V2E0bWV3cnp1ZDEya3RKSVVjZFFKa3hUR3l4UTdlV25rSmdUclBMRVBERG1kZUZSYlBrc3NqUXRrNVFXZkZJYl80WGhpeEZuZDk2dWh4S2t5MXZPU3ZTVWxINmU4U0I4SXFTVW1VQjc1Tm5BSkF2RWZTeW1sWnZJMk5nNkk4NFptUmE4cWlGYVpDNA?oc=5
+2026-12-03 11:59:11,094 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMitANBVV95cUxPSGV2RFhlcWlrTG5ZLVZidEJ4Z3VYLVZKTU4zbHlBRTZOUlJuVlYyUHA0U1VJcktaUmNIdXVPQk5RY1puZ1VBLVVIQnl1MXYzRWVXMEJJTFhybExfWUFYQ3RpaGlkOEIyZW1xd0JKcjN4T2R1VWplLURFZWxwbVF3SHBSaEhaLWpqaUVMYUZtQW80eW85bWo3WU54R3NtWko1RHI3cDB6THBLSjJIOGhRbUFrOHFhTS1QTkRMUDN0TzFkOTg1c3pqWEtya3NJSDRJWlhKYmVaMFgzUjVYZlhrM3dkdTIyMUlraWhLeFFMcXNkaFp4S2VOLVZFQ2xTQTZpNnlwUEY2T0VsdGRDOHVwZFlkcGdyM2RPLW90cnRGSUhuN1pSeU5tWmhVaTRMY1pHWW5qeTNYSGRlbVNKTjJYMC1xcUUydGRpT0ZVa2ZQaTRadnJEQUVHVkpCQ3ljNnVPcGJjN0dZaFVJc1gzSzlLM0xWb2ZXR1ExVEhrRDZXWHZBMXdYSGNlYlV2eXFtWnk0LUxVeWpVXzFjVHl3amQyY0c2VDlMaGRXVWhRcWlsYjFGZDd4?oc=5
+2026-12-03 11:59:11,748 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiUkFVX3lxTE01YUEteVludkp3VzdrVXpNWG93Z1ZiR1o2eG1JLUhvOVBRUUhZMWdIQ25zUlZKUnZGanRyQU45TkRpeEg0VEI4MEtBS19WX1VtWVE?oc=5
+2026-12-03 11:59:12,406 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi0AJBVV95cUxQRXZ2dFRWaTJaRnlMZ0xJZU42bXNuQmxvWW9LQkJkRE9ONWRsM19GSWRUazA0TUN6bV9md21xNWh2RVk4WnBTY2hWQnlYS0VZMTU4di1EZUJCa0xVeGtNeG5ieHpnS2lFM0dmRTQ1U0ItdVB5Y2NxOVU1TTluN0VOYlJkZDI5Mkt5dXBJWEZnb2pwZzdZcWdUZnNaT2ZadGRjVVFrSHZCR2VfQl9RYmpSYkZVdDJnbmg0bl9vUGNqZWlmd0lpNjhrT3FHdGtNbDZaVFpsaTE2VWdHWXc5TlhWYWVHcUpkUGZtYWpYQTZQd2ZRR0NnaEJjUG13QnNwMklDbXZYNTVWdmpXOTJuaFBneXpHVUduWThRdmdpT0J5VGlGVFo2TnJhZXdnWTJaV1JiT2t6a3pnMXZwUmpPcUtBcTUwTmdrR045Y3RjX0lEWFE?oc=5
+2026-12-03 11:59:12,913 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 11:59:12,914 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 11:59:12,914 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 11:59:15,210 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 11:59:15,211 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:01:44,291 | INFO | ORBITX.Researcher | Research task started | Task: كككووال
+2026-12-03 12:01:44,292 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: كككووال
+2026-12-03 12:01:44,292 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: كككووال
+2026-12-03 12:01:44,292 | INFO | ORBITX.SearchService | Starting multi-source search | Query: كككووال
+2026-12-03 12:01:44,779 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiygNBVV95cUxObXV6RWMtUkFMdk56aTU3UXFTa0hWUXZTejZGX2V2VE0zUlZVMTBKd2g0UzZ5cV9ZZkl2UUYyTGo4TmFIZmEtcnlYZ1NuYU5UVEd3QjFieVBmZHNuVy04R0hFMHFNYlNxbzhWSF9abjUwNWFMWE5DNEhueVY5cW5veUl4NGU1Q1hrUzFYUHhsck96MTJhQ1BiVVhjTWZiMkFITTduVmxyR0Ewbm5QUVYxTnNGOVVOaFhpUGd6YTBvTVFIMzYwOFN0X0dXLXhhbUZRaHQ3cDRYMmlCNmNRTEhIZEtTLXdNQ0JITGV1M1dJZUdKdmZtWDA3N2V4U0RaelQycTZQTXBUSmZEQ0t5MzhFOEtzZUJQWmI5ZTFuQXoxZUdyZXRVS2hXVjB3VDY3WHdxNHFvYjV2eDh2VmRDSjhZZ2FLQk9aV05LZ3VTSEkzWVduX0tVaUNGU005eTNIejg1MmRBZjB3YnNsc0VRSFVGczB5b25ORHlKR0l6bUNSNTNEQlJXemtuR09uZWhsVjM1bW41LWpNcFhRSUtBYjBxVnc0ZHZfNHI2c25LZUVNM0VReWxUaEZqa3lrd2ZQcUhqN0pTbzVVeFdkdw?oc=5
+2026-12-03 12:01:45,347 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi7AFBVV95cUxPamVQckp6X0hXWElwMkxLMkRfRlVnaTBFcXBOZkJJcmtPMjlmanFYMHRJNVNPQTJ5VTJLcDFzZGRUMmdYd3pqMm5lQTY2VzZRdnpDNl9makhsVTkzU3hWcDQ1V2E0bWV3cnp1ZDEya3RKSVVjZFFKa3hUR3l4UTdlV25rSmdUclBMRVBERG1kZUZSYlBrc3NqUXRrNVFXZkZJYl80WGhpeEZuZDk2dWh4S2t5MXZPU3ZTVWxINmU4U0I4SXFTVW1VQjc1Tm5BSkF2RWZTeW1sWnZJMk5nNkk4NFptUmE4cWlGYVpDNA?oc=5
+2026-12-03 12:01:45,947 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMitANBVV95cUxPSGV2RFhlcWlrTG5ZLVZidEJ4Z3VYLVZKTU4zbHlBRTZOUlJuVlYyUHA0U1VJcktaUmNIdXVPQk5RY1puZ1VBLVVIQnl1MXYzRWVXMEJJTFhybExfWUFYQ3RpaGlkOEIyZW1xd0JKcjN4T2R1VWplLURFZWxwbVF3SHBSaEhaLWpqaUVMYUZtQW80eW85bWo3WU54R3NtWko1RHI3cDB6THBLSjJIOGhRbUFrOHFhTS1QTkRMUDN0TzFkOTg1c3pqWEtya3NJSDRJWlhKYmVaMFgzUjVYZlhrM3dkdTIyMUlraWhLeFFMcXNkaFp4S2VOLVZFQ2xTQTZpNnlwUEY2T0VsdGRDOHVwZFlkcGdyM2RPLW90cnRGSUhuN1pSeU5tWmhVaTRMY1pHWW5qeTNYSGRlbVNKTjJYMC1xcUUydGRpT0ZVa2ZQaTRadnJEQUVHVkpCQ3ljNnVPcGJjN0dZaFVJc1gzSzlLM0xWb2ZXR1ExVEhrRDZXWHZBMXdYSGNlYlV2eXFtWnk0LUxVeWpVXzFjVHl3amQyY0c2VDlMaGRXVWhRcWlsYjFGZDd4?oc=5
+2026-12-03 12:01:46,984 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiUkFVX3lxTE01YUEteVludkp3VzdrVXpNWG93Z1ZiR1o2eG1JLUhvOVBRUUhZMWdIQ25zUlZKUnZGanRyQU45TkRpeEg0VEI4MEtBS19WX1VtWVE?oc=5
+2026-12-03 12:01:47,490 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi0AJBVV95cUxQRXZ2dFRWaTJaRnlMZ0xJZU42bXNuQmxvWW9LQkJkRE9ONWRsM19GSWRUazA0TUN6bV9md21xNWh2RVk4WnBTY2hWQnlYS0VZMTU4di1EZUJCa0xVeGtNeG5ieHpnS2lFM0dmRTQ1U0ItdVB5Y2NxOVU1TTluN0VOYlJkZDI5Mkt5dXBJWEZnb2pwZzdZcWdUZnNaT2ZadGRjVVFrSHZCR2VfQl9RYmpSYkZVdDJnbmg0bl9vUGNqZWlmd0lpNjhrT3FHdGtNbDZaVFpsaTE2VWdHWXc5TlhWYWVHcUpkUGZtYWpYQTZQd2ZRR0NnaEJjUG13QnNwMklDbXZYNTVWdmpXOTJuaFBneXpHVUduWThRdmdpT0J5VGlGVFo2TnJhZXdnWTJaV1JiT2t6a3pnMXZwUmpPcUtBcTUwTmdrR045Y3RjX0lEWFE?oc=5
+2026-12-03 12:01:48,050 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:01:48,050 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:01:48,051 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:01:49,773 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:01:49,773 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:07:12,804 | INFO | ORBITX.Researcher | Research task started | Task: ككوال
+2026-12-03 12:07:12,804 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ككوال
+2026-12-03 12:07:12,804 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ككوال
+2026-12-03 12:07:12,804 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ككوال
+2026-12-03 12:07:14,178 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiygNBVV95cUxObXV6RWMtUkFMdk56aTU3UXFTa0hWUXZTejZGX2V2VE0zUlZVMTBKd2g0UzZ5cV9ZZkl2UUYyTGo4TmFIZmEtcnlYZ1NuYU5UVEd3QjFieVBmZHNuVy04R0hFMHFNYlNxbzhWSF9abjUwNWFMWE5DNEhueVY5cW5veUl4NGU1Q1hrUzFYUHhsck96MTJhQ1BiVVhjTWZiMkFITTduVmxyR0Ewbm5QUVYxTnNGOVVOaFhpUGd6YTBvTVFIMzYwOFN0X0dXLXhhbUZRaHQ3cDRYMmlCNmNRTEhIZEtTLXdNQ0JITGV1M1dJZUdKdmZtWDA3N2V4U0RaelQycTZQTXBUSmZEQ0t5MzhFOEtzZUJQWmI5ZTFuQXoxZUdyZXRVS2hXVjB3VDY3WHdxNHFvYjV2eDh2VmRDSjhZZ2FLQk9aV05LZ3VTSEkzWVduX0tVaUNGU005eTNIejg1MmRBZjB3YnNsc0VRSFVGczB5b25ORHlKR0l6bUNSNTNEQlJXemtuR09uZWhsVjM1bW41LWpNcFhRSUtBYjBxVnc0ZHZfNHI2c25LZUVNM0VReWxUaEZqa3lrd2ZQcUhqN0pTbzVVeFdkdw?oc=5
+2026-12-03 12:07:14,962 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMisgFBVV95cUxNajlnU240aW1saHZqQnBVeHhITkhTNzNJYTduSTh0NGFUUkJQMTR1S1NEZjZ4RWRDMHpGZFA2a1ZjdUdoaU5RcDlZNUx4SGdCWXppd1g4aGhpbEx4RXgxOHlGYUVCWi1FQmNINFdJTURTVmxmTnlBNENzTkFBa3p6c1pOQ3FPU0Jnbk12V3FBTDlEcEdJMHk0M1VFTEJMS2puYlBoWm9PVkwxQ25qSU5XUmVB?oc=5
+2026-12-03 12:07:15,600 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi1AJBVV95cUxQSVFFemFOTGxiT3BPZW9jYnVINWJNY1lIRDFlR3puMW5rSmtTTjQzYUx1Y09XNGNPQkUzak9JejZaOUdfdXBBS2lTRFVkbHpVRVUyVVNfZ3gzT3Npb1dkaUhHNTdCdHRUMkVLRjREY3RuSWJQVm81ZVZ0dkVFQWstQk1wV1QtMmIzVjNwUHZ6NHMzQ2FWVlp5c01HbkpVUjFSUXF3djQ5ekVJbEdTRGRLVHNOQWJuckNwVktldnpJNVkzT3B0WG95R1pkdndPUHpRUkhvZ0hKSnk2VjY0YlhmQlEwN2hybEJjWEoyTld1cE8xcU5zQlJGZk5BREtGWTlLVE1ta2JycGhxby02VUFfMkcxeFlzRk1kancwbkd0el9Ralh4NENDeWZqWS1Rd2lGdlhPQ2FGakI2YTJkUVV4b205RUlzNnBRRHFFNUZVSGJ1ZWhn?oc=5
+2026-12-03 12:07:16,210 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiyANBVV95cUxNTWVad0ZicXNqWHZ0Sk54UFIweU9DMHVvZmluLU9LMnhicFRtSDNKOXdtZnQtM09wTHlYdUdBSjNtU2VMcnVUSDAzRkRGR0NWbXBWc0ZRM2hvWG9TeDBjV3J5Rk1ycU1DVVZDaHQ3VHpEcDV4OVNQWk92dmh3V1l3bUlUbkJRcGlRVWc4YmpJaHN0Q0JGLXQ4dXNtLUthUzU4S1dFRS1yWkY0enRNeVJOTDVXNFZPY2NkMUpQS01IR0NfWmFGR3g2ck53WTkzY1c1UUZmZjRZTnJObGVlcFZRNURWc29iUUpmQUNfeGpZRlAwTlpoZ2p5NWNLWEp6cjFwTE5majF5V0JkTm9uVDVraVphYzBwZXhCY0VoWk9SVkZ0VDRhdkZfamtmQWNzSS1aeTR3TzhtUHpDRjVzOFFZNXJibWxKTzZ5aURLTHMtOU9TeTBmeGJnTGg0TkVhYl9zWTQ3UkEzWWtoMnZqc1NIS09Bd3RMaUdFTHJ6UXZtQVExRmZOSW15b3BxT1NaR0d4VW8yZ0kzdFFWVS0wSklONVVCREJ0Vm45THBUUy1yWDJFVUU2R0NDRU5DTDR5eTdvV1A0TTZhNzg?oc=5
+2026-12-03 12:07:16,747 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi7AFBVV95cUxPamVQckp6X0hXWElwMkxLMkRfRlVnaTBFcXBOZkJJcmtPMjlmanFYMHRJNVNPQTJ5VTJLcDFzZGRUMmdYd3pqMm5lQTY2VzZRdnpDNl9makhsVTkzU3hWcDQ1V2E0bWV3cnp1ZDEya3RKSVVjZFFKa3hUR3l4UTdlV25rSmdUclBMRVBERG1kZUZSYlBrc3NqUXRrNVFXZkZJYl80WGhpeEZuZDk2dWh4S2t5MXZPU3ZTVWxINmU4U0I4SXFTVW1VQjc1Tm5BSkF2RWZTeW1sWnZJMk5nNkk4NFptUmE4cWlGYVpDNA?oc=5
+2026-12-03 12:07:17,262 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:07:17,262 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:07:17,263 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:07:21,507 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:07:21,508 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 4
+2026-12-03 12:08:05,507 | INFO | ORBITX.Researcher | Research task started | Task: الكوال
+2026-12-03 12:08:05,507 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: الكوال
+2026-12-03 12:08:05,507 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: الكوال
+2026-12-03 12:08:05,508 | INFO | ORBITX.SearchService | Starting multi-source search | Query: الكوال
+2026-12-03 12:08:05,961 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMisgFBVV95cUxNajlnU240aW1saHZqQnBVeHhITkhTNzNJYTduSTh0NGFUUkJQMTR1S1NEZjZ4RWRDMHpGZFA2a1ZjdUdoaU5RcDlZNUx4SGdCWXppd1g4aGhpbEx4RXgxOHlGYUVCWi1FQmNINFdJTURTVmxmTnlBNENzTkFBa3p6c1pOQ3FPU0Jnbk12V3FBTDlEcEdJMHk0M1VFTEJMS2puYlBoWm9PVkwxQ25qSU5XUmVB?oc=5
+2026-12-03 12:08:06,531 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMizgFBVV95cUxPWnFIaUUwTUZsUW9QeVBaVWpfaDRTQXZvM2laMXV5bHZZdjgtRjRHYlktc1I0VmJpQWhrRWI5WmU1ZHc5YW50Tm5jTnVjLW9IWDlTRjJyNGx3YWF2YkUxbHY2d1VwQUlIM0NZU2dwNGpMMHZ5b3I1Y2E0SnV5TFZMQlJBdDRIc1VROUY0WmZZY01JYi1peEE2RE5HMmpmbkctVVd0c1laMkF2MUpkcnRNV3lEdDhrOHB2VjkzdXpmT0ZpeDVMQkg3MEl1ZkJhQQ?oc=5
+2026-12-03 12:08:07,025 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMitAFBVV95cUxNWERMb1dlTmw0LS1UbEFuRGVKbGFFb0FxbUtJLWNfTEx6bmVSMDZRSTdyVlNLOXJwUWY5T1RPWW44RmdwUG5NcEdIUXQ4RFFWanZTQW9YaW5vTU5melVwZlVodE9NMm9nTlRKYklnX1FSd2RWc3pIaHl5MUd4SEJiNThiakEzQUwwQ1dad3NKS2YxNmoyZGZyQmxJX2prOExLcmVGa2xOLUtTZm5jOVk1bUdLUF8?oc=5
+2026-12-03 12:08:07,633 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMitwRBVV95cUxQdGpKQjVyczFnRERRUG9TVUREX003ZDFvOEdDaWhzNUFEWHk5OTFraDFxaTRiTll5emE3WTBlekdDQmU4OTFseHYwMW1xbk9rcHpyLVl1djc0aU4xOVNpV0UyU1gxVXlMMjVrTkxvZTU2Mm9feWY2SG91UGNtQTctbERuRlRPZWNxLW8yWFF3VjBlRV9SN1VwOHhEMEZOVXNocW1PRjRScW1pbEc4YmtBNVBlaDVNaklmZzJtdlV3S0QzVnNhQUxidlJHZnpieXY2U2RMci16YzlsTEs5RGZWbkcwNkNEek9HWm9XYVJSQXI4VFNFOW45amlYUm5yd1lwcmNKcDAwQUl2SEJLbUFMQnBZNzA0MUtDb2t2QlQ0OU5VUExGSF9sS2pRX2Q0M2xFb20waXc4X0s0dlpGcXJkSW9fQUJIYXFiQ1Eyb1IzaVZMV2tnSDd0djZWb3Z3NW5PTjUwa1g0N1JlbTRWYlNRRnMzaDJVaDAtTmdQdU1SSmFtR1NpMkNCcFF4RThWNF8wSHBYNHRIRms1a2puajhfVmx2VlAxeFJ6OW94NEpjRGVhVC1BQUNTa3JRWl9hTEJudGh1X0duUk5uNnFyVkltTlpWYUx3VHVsZ2haRll5Yi1lYTZLVW1LeFc1cnhVRUVObUx2WXg5aDRlUFc3aU0zYWU2LXNsVm5OcjdOZ2Z4NEhlMUpwa0Q4cGdhdDB2aEZKUWtodHVYdjJOUTU1QnNEY0FTd29id1E?oc=5
+2026-12-03 12:08:08,140 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMitAFBVV95cUxNbm1HdkxYRVktYUpmNU55QUlJZEt1Unh4R2s2MjlEUkllZG4xVWtzS0Z6QXl1cWJyZ0plLXduZm1HMHRibzFNWFNvREs3dUFUaEdnTm1fS0ZyUDdHRkdmamtXaFdHMm5LUmxrQm14Ml9UUXc5OW1wd1hVUlVOdk5oc1RUYjNuOHBQY1N5TW00bjR0dW5MZlo1WHRNZlYyRlVCRUo1MXpGMDBfR0p6S3lUakh3Yy0?oc=5
+2026-12-03 12:08:08,928 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:08:08,928 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:08:08,929 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:08:13,119 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:08:13,119 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 4
+2026-12-03 12:08:34,222 | INFO | ORBITX.Researcher | Research task started | Task: تاتتلعننعللغ
+2026-12-03 12:08:34,222 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: تاتتلعننعللغ
+2026-12-03 12:08:34,222 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: تاتتلعننعللغ
+2026-12-03 12:08:34,222 | INFO | ORBITX.SearchService | Starting multi-source search | Query: تاتتلعننعللغ
+2026-12-03 12:08:35,537 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:08:35,537 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: تاتتلعننعللغ
+2026-12-03 12:08:35,538 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:08:35,538 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:08:37,487 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:08:37,488 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:15:28,152 | INFO | ORBITX.Researcher | Research task started | Task: تاتاتىااهعاللهعغ
+2026-12-03 12:15:28,152 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: تاتاتىااهعاللهعغ
+2026-12-03 12:15:28,152 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: تاتاتىااهعاللهعغ
+2026-12-03 12:15:28,152 | INFO | ORBITX.SearchService | Starting multi-source search | Query: تاتاتىااهعاللهعغ
+2026-12-03 12:15:30,415 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:15:30,415 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: تاتاتىااهعاللهعغ
+2026-12-03 12:15:30,415 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:15:30,416 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:15:32,004 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:15:32,005 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:18:39,032 | INFO | ORBITX.Researcher | Research task started | Task: hhhkjknjjkukuguy
+2026-12-03 12:18:39,032 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: hhhkjknjjkukuguy
+2026-12-03 12:18:39,032 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: hhhkjknjjkukuguy
+2026-12-03 12:18:39,033 | INFO | ORBITX.SearchService | Starting multi-source search | Query: hhhkjknjjkukuguy
+2026-12-03 12:18:40,426 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:18:40,426 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: hhhkjknjjkukuguy
+2026-12-03 12:18:40,426 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:18:40,426 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:18:42,363 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:18:42,363 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:20:18,120 | INFO | ORBITX.Researcher | Research task started | Task: hghghghbkhdd
+2026-12-03 12:20:18,120 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: hghghghbkhdd
+2026-12-03 12:20:18,121 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: hghghghbkhdd
+2026-12-03 12:20:18,121 | INFO | ORBITX.SearchService | Starting multi-source search | Query: hghghghbkhdd
+2026-12-03 12:20:18,763 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:20:18,763 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: hghghghbkhdd
+2026-12-03 12:20:18,763 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:20:18,764 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:20:20,665 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:20:20,665 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:20:41,617 | INFO | ORBITX.Researcher | Research task started | Task: ليعشليهصعغ
+2026-12-03 12:20:41,617 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ليعشليهصعغ
+2026-12-03 12:20:41,617 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ليعشليهصعغ
+2026-12-03 12:20:41,617 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ليعشليهصعغ
+2026-12-03 12:20:42,727 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:20:42,728 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: ليعشليهصعغ
+2026-12-03 12:20:42,728 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:20:42,728 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:20:44,422 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:20:44,422 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:31:17,696 | INFO | ORBITX.Researcher | Research task started | Task: لتههةخهعةخ
+2026-12-03 12:31:17,696 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لتههةخهعةخ
+2026-12-03 12:31:17,696 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لتههةخهعةخ
+2026-12-03 12:31:17,696 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لتههةخهعةخ
+2026-12-03 12:31:19,887 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:31:19,887 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: لتههةخهعةخ
+2026-12-03 12:31:19,888 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:31:19,888 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:31:21,451 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:31:21,452 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:32:26,370 | INFO | ORBITX.Researcher | Research task started | Task: الاتللا
+2026-12-03 12:32:26,370 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: الاتللا
+2026-12-03 12:32:26,370 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: الاتللا
+2026-12-03 12:32:26,370 | INFO | ORBITX.SearchService | Starting multi-source search | Query: الاتللا
+2026-12-03 12:32:28,019 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:32:28,019 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: الاتللا
+2026-12-03 12:32:28,020 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:32:28,020 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:32:32,323 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:32:32,324 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:32:55,374 | INFO | ORBITX.Researcher | Research task started | Task: اتةىتهع
+2026-12-03 12:32:55,374 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: اتةىتهع
+2026-12-03 12:32:55,374 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: اتةىتهع
+2026-12-03 12:32:55,374 | INFO | ORBITX.SearchService | Starting multi-source search | Query: اتةىتهع
+2026-12-03 12:32:56,034 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:32:56,034 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: اتةىتهع
+2026-12-03 12:32:56,035 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:32:56,035 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:32:57,425 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:32:57,425 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:35:03,305 | INFO | ORBITX.Researcher | Research task started | Task: التىةههعتغات
+2026-12-03 12:35:03,306 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: التىةههعتغات
+2026-12-03 12:35:03,306 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: التىةههعتغات
+2026-12-03 12:35:03,306 | INFO | ORBITX.SearchService | Starting multi-source search | Query: التىةههعتغات
+2026-12-03 12:35:04,675 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:35:04,676 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: التىةههعتغات
+2026-12-03 12:35:04,676 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:35:04,676 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:35:06,321 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:35:06,321 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:35:26,357 | INFO | ORBITX.Researcher | Research task started | Task: لالتةنهمخ
+2026-12-03 12:35:26,357 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: لالتةنهمخ
+2026-12-03 12:35:26,357 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: لالتةنهمخ
+2026-12-03 12:35:26,358 | INFO | ORBITX.SearchService | Starting multi-source search | Query: لالتةنهمخ
+2026-12-03 12:35:27,039 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:35:27,040 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: لالتةنهمخ
+2026-12-03 12:35:27,040 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:35:27,040 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:35:29,053 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:35:29,054 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:35:44,411 | INFO | ORBITX.Researcher | Research task started | Task: اتةنهتا
+2026-12-03 12:35:44,411 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: اتةنهتا
+2026-12-03 12:35:44,411 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: اتةنهتا
+2026-12-03 12:35:44,412 | INFO | ORBITX.SearchService | Starting multi-source search | Query: اتةنهتا
+2026-12-03 12:35:45,227 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:35:45,227 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: اتةنهتا
+2026-12-03 12:35:45,227 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:35:45,228 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:35:48,200 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:35:48,201 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:36:23,701 | INFO | ORBITX.Researcher | Research task started | Task: تاةتعهن
+2026-12-03 12:36:23,701 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: تاةتعهن
+2026-12-03 12:36:23,701 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: تاةتعهن
+2026-12-03 12:36:23,701 | INFO | ORBITX.SearchService | Starting multi-source search | Query: تاةتعهن
+2026-12-03 12:36:24,458 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:36:24,459 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: تاةتعهن
+2026-12-03 12:36:24,459 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:36:24,459 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:36:26,499 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:36:26,500 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:37:17,648 | INFO | ORBITX.Researcher | Research task started | Task: jshgf
+2026-12-03 12:37:17,648 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: jshgf
+2026-12-03 12:37:17,648 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: jshgf
+2026-12-03 12:37:17,648 | INFO | ORBITX.SearchService | Starting multi-source search | Query: jshgf
+2026-12-03 12:37:18,819 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:37:18,819 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: jshgf
+2026-12-03 12:37:18,819 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:37:18,820 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:37:20,566 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:37:20,566 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:43:18,366 | INFO | ORBITX.Researcher | Research task started | Task: غفبوةىمت
+2026-12-03 12:43:18,366 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: غفبوةىمت
+2026-12-03 12:43:18,366 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: غفبوةىمت
+2026-12-03 12:43:18,366 | INFO | ORBITX.SearchService | Starting multi-source search | Query: غفبوةىمت
+2026-12-03 12:43:20,289 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:43:20,290 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: غفبوةىمت
+2026-12-03 12:43:20,290 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:43:20,291 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:43:21,933 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:43:21,933 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:44:15,575 | INFO | ORBITX.Researcher | Research task started | Task: ةبةفي
+2026-12-03 12:44:15,575 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ةبةفي
+2026-12-03 12:44:15,575 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ةبةفي
+2026-12-03 12:44:15,576 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ةبةفي
+2026-12-03 12:44:16,289 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:44:16,289 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: ةبةفي
+2026-12-03 12:44:16,289 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:44:16,290 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:44:18,867 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:44:18,867 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:45:09,117 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن مخاطر الامن السيبراني في الشركات الصغيرة
+2026-12-03 12:45:09,117 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ابحث عن مخاطر الامن السيبراني في الشركات الصغيرة
+2026-12-03 12:45:09,117 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ابحث عن مخاطر الامن السيبراني في الشركات الصغيرة
+2026-12-03 12:45:09,117 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ابحث عن مخاطر الامن السيبراني في الشركات الصغيرة
+2026-12-03 12:45:09,697 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiyAVBVV95cUxNWlctUmQ5Y2t2Yms4cTFMdnk4SnRRY3RNdVFXdmgzYVowQjZzdWJGQ2t0U2NVV2ljX2ZMRWhCZi1Qa1lMM1BWWlNCc2x4a2ZJYjZwSy1HQUpfTzBVYXRZU3RyalJFaEhyRmxhcVE4bXprNy1HWDhwTVRhMXh4alZ5M0FHcXBGcmFybENYV3ZfN1BJZDZuWlpTRTBGMWRGcDJvZU5ZQURZRzFqN0I3Qnh1VzNmRHVoOW5XRFdxdkhYZVZRNEM2VVpQcHBuWVY1X05SaW5zWmVVRWdacnFKZmpBem53eHNJNm45U1FqWFY2WlZqdk1pWmxwYkRZTWktVzZMVE91ZUVIZUVuS3dzMmoyQWZxcEtaVk9ZZzJQdm5xcXc4djd3TjI3TERZYU1SRFY2UWtfSGk4aVo3bHh5MTkydmhDTFlnVkZsVUFkOHpmd01PR3NSU2QwME4yenlUNzVmbUpEajVBSVFZLURoTjQzUjJRczB2TkdrQjV3WGdIODhtOGt6cHFidE9ZUDdQR0FtZnhRVHpHdnFSR2REX0V2aWdQSXB5MGd3WTY3UlROR2tlUEVoMmVkYkdPa3pmN2NCNWVoR01aR3Z5dF9lRGpPQlM3Y0hUM3dobVE4ZTcyelpLM0k2bDhEc0hVUDBLZTlXSTNSc05PeXd2MzdFQnctN1NqazM5QS1oY0MwTndqY1B2RF9KVk0wZzA2SmVUclNKYllpRzRFbnF6Y3QyS3hMRjlOX2xNdmk4LUFyNUZVUHp2TTVVN1UzUC1Ddm1UejUtZGhSQXkxZkdxdjFWdVJKb0FYa2pvWjNGemdzMnNCVndEYllZSUhTbVQyRW51QzJyYTNpZkNsRU1XOHU0TWotS1B1Zkd3NnloSGJLaExaZGhXRlN5cmtCMEFwMkwzcWVMVzZKNXROdWpWSlgwdnNnX2QwX01UUkcz?oc=5
+2026-12-03 12:45:10,388 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE5tMG9aMTMyZUw1YXBzWHZXSlRvUGM4TTdWdHdFZHB5TzVnX1M4SHBuRHd4bHlscW40UGZFTzQ1NWFKOWRqcjFMelBiYzMtRFBNeTJaeDJUSTU0TGZBdldV?oc=5
+2026-12-03 12:45:10,993 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMWFJdTNWMWtPcTBZb1dyaW5kakl6MF8wdXlYcElxaU02MVAyTnZub1JkWGh6bzNqR3dYUTJxd2tZWGhEZjFraTdxZTh6dG1tOGxhck5mS3Z0N1lobnpicEx0Y0JyMXFOZmNSSzdOb2FrczVoWVo3d1BwMWxRaTc4VGFSaUtYUXhTSl83S2pvWnluT2RPclNLajd5dVNyNUxaNUh5R0JGX04?oc=5
+2026-12-03 12:45:11,474 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMib0FVX3lxTE1YWnhkRGliQUVpWlFlNXZOeTVoLVAwaGhKd1ZkZE9YZmw2b3ZnODVYbm9YaTBVbV8zYmJZd2pkRFlLNm1rNTRuTHhpTGhPU0hVSDVqeHo0R2VhbjFqTnZjeTZxcDNsLUZUbFRwMmhLaw?oc=5
+2026-12-03 12:45:12,007 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi2gJBVV95cUxNbGdvZVpyZUVGQnk1Tm1PSHlGOWxMdjdZUUVDd0M3eUYxSXZWZGtMbWVYRG4wUTVmbVI5TFB6M3lYOHJDMDZNTXpsOXFlb2VGNFVvRUFzNjB3MVhNc1NFNXNsSHZGeVNaTXJjOWhsR1ZDVlV5OEJ2aFFIc1hBYnFUUmM5NHlqcGN3MnVKUF9tZm5LbW52d0VRcmc0dnF4R2xwUGhBOVhJNkk3VnoxcDZrTThhY2dmQjNhQVBpeDJwMHBIb3pIYVduOXNROVhocm9SdzVvTTJaM3ZVVXQtUTI2UzBjRXpIWUNFVWI3X3RHQXBCdmxZcWRnUUFEUmc0V2JYUkJmUDJCWWFFbjc1aEtELVhIMklVMVhfTURCM1dOMVYxVlUzUVNEX3gteFA3NVVGMEtlQ1QwYzRqVGJvekNMTjNLTVdDZlNsWHdYT1UxV3lhUUVCMlNXeUp3?oc=5
+2026-12-03 12:45:12,543 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:45:12,544 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:45:12,544 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:45:17,032 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:45:17,034 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 3
+2026-12-03 12:48:34,606 | INFO | ORBITX.Researcher | Research task started | Task: منتنتاختكخ
+2026-12-03 12:48:34,606 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: منتنتاختكخ
+2026-12-03 12:48:34,606 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: منتنتاختكخ
+2026-12-03 12:48:34,606 | INFO | ORBITX.SearchService | Starting multi-source search | Query: منتنتاختكخ
+2026-12-03 12:48:36,191 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:48:36,191 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: منتنتاختكخ
+2026-12-03 12:48:36,192 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:48:36,192 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:48:37,734 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:48:37,735 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:48:55,055 | INFO | ORBITX.Researcher | Research task started | Task: خات
+2026-12-03 12:48:55,055 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: خات
+2026-12-03 12:48:55,055 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: خات
+2026-12-03 12:48:55,055 | INFO | ORBITX.SearchService | Starting multi-source search | Query: خات
+2026-12-03 12:48:55,449 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcGdmTHVRVHBlRmhzMlYtVTNOUUdRQzBSZEZNNkg4V1FYYWFlUFpMV3p6RkdaeE1Jbi1VWlk1OE9SUGttcFN2MkdEd0hKVjlWaUgweVVGU09hRnhXbWNQeTNFSXJKWHpubVBUb3lzVHotQVZ5ODUzSlZNcVExZ0VSUmxnbC1IVElvWVMyR1ZRZmxnZ2ZzYXFhWjVvc0xHRnE0dlNJaUJJMkJFT0hxSzF5RDlKNkpudDFUQXhSWDFFS1hsQmM?oc=5
+2026-12-03 12:48:56,230 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi3wJBVV95cUxNaFNLZHV3bUJrYVNEOVZqUWZ1QXZKdW15THRLbmxqM3Q0MG5ncXNUZnM1UHRKZ0FqeDNONjlqd2k3QXcyOV8wc1pHYkQ4Wi1pRER4X2ZqZ1o4VFlfSENVaHJ4Znh0NjNQR3QzVlFJbWQzMWNKb2ViRkxoNDdGNDhzMzh5bTk0TUs1c3VYMVdfQ3NXZFozWVRrMzliNlR1VURuU1pFVS1KazE1RGFSUHA2YWRKLW5XZFhaaUpvQ096endTSXlKNklMU1FPMUdZOWVGWGhqTEQtcUM3blcxNnA3b1VvOHZZdUZZUl9uQzdCYmVXVFYtQnE1RXYzdXo1WWhfeTZZcDFUUjdhdGRyYmN0TjNhU2I3MWFCaE1ZQk55RTMzaG9JTFVlQWY2S3N5Z2daV0V0X3ZFcVdvb1ByV1dBQ1poQm5VRVRUSm1qeWtCeDlQRU1DdE42YXJOTV83NEU?oc=5
+2026-12-03 12:48:56,671 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi_gNBVV95cUxNaktxLXE3UnlWRmtCeVlXVmN2M2pkUzQzQ1NsemlYazZEd0pjbFFlRC1UVmdyM2E0RnlOMXFibUR3VmZyVVVBdld5QkhYc2NoS3k5OXV1WFloenlnOWZkODRESzczM3B0a0kxUVlkakNoVDFjWmFVMHpsQ0VKWC1fN0JBN0JIZnJvLUNpbmlTUFBvZjBTYUxLMGM0WngyZFUyVGkyLU5MUVYtUThJQVlIS3A5UXByQ1ZGS0pzRTc5ZzBrT2dwOE1BM3pkRzBvR2lvMzFvY2lmN1B6U2tseE5WRnl2MEVYT2RkTWtKQk1OemlDZVF1V3pnendCVzJTNjdrVUVxMFE3a3pkNEx2eWszWk9lSGY5VXdZM2pwUXBjcVk4Q0phczBLNk5OanpIUVFnTzhocjZMbmRHRVA0M181a3VVNGdERGw3ZGhWWllIVjBQVDdSdVpGZEh5X3NlODEwY2xCYXNza0EyaHVmc3FBZEV2Y3htRkZhNEYxNGVlZEtMcEw2Sk9VUkZKSjc4el9yZS1qZk9MN3A3M1BaOU5DSmd0bWRDUThURzdFRG4tVHRuOURuekVvelRWMjllb21jSmFUS3cwOXBQUzV4aFNyaTkyLVRacnRGTmVvVWtGMHVkTzFlTjZaY2JnVV9tVmJMY011Y0hxTFJJb3V6dEHSAYMEQVVfeXFMTVF6dDI4V3pmZEJYUE8xSVZ5ZFhUcW03dkdCekZ5aHM5TldaLXFOT3JJVm1EbXdtUGdtV1JVTUk2QlV6U2xzbHAyU1VRVlJKZTh2Nm1KLWc1My1waWRpVGJlMlJ4LTM3NmxUVTZFZ1NtMGU5SUkxMkp1UFVtZXpvMm15cGtIY2hmVl9sQ0VOTnBvWWdIUU1Uc29PYUpyNkdXWHVKUV9WWTVySThvRUJxbm5QbHo2MUdxSkdsdDNudTczRG9VYUtaQWw1a1dObXR6WWl4NUxKYWhjVjJhS0txYnVrNVlCa1dZMEZfSkNEdTlGOW1ScW9ZTEIwMm1ueEpqcjR1ZWZKWTQ4SlN5SGN6cU9DMUx1bWUtWENISkNLWlZxSkVCdFZsVlpCbG93NGctVkxldHg4UTZsUWhqNkxhcGhiaTZaS083UnozRXoyQ1RfRjhlM1EydFlUSExLZHQ2TFF0NjYzVFFibU9VU0c5TUQxU0VUWWtkNWNySFlsMFpIX2hoSFFKYzdGalN6NFh5dV81X0pTX2VhdC04Y19LQUhXVDItRVdNUEFSVVRFOEZ2VHFlemw1MXdBUnk5bG1XWjBZZlktdXl1RHFEdmhKRWx3Q0lYR0ZwX3pGVTlaaU1XaklxenlxOVJyUkNoYWYtUWNiNkJ5VnU0MG9uUTZfMFJ5ZkE?oc=5
+2026-12-03 12:48:57,390 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi_gNBVV95cUxNbmhWNnBtUTRtYk9qR3dpQTVnUFJXdUZWb2dmU0NMdXFWZU5sMFhCVU9GTFZqbUU3UFVDbURpTEtWamZIc1VrelpoU19zcTI0N19PaFBNcGlPdFhGMW9ZNzA5elgtX3hXb0JmM0RIZEU5MzkxSGkzRzZpUm5xbHI1RC1MUUtDblRhdUVqQVA2c3M2ejE2Um9Qelp2NHluTmUxMWd5Ukw0V0FGa1R4OWxBbjAyYmliRy1fZUxTX2ZzSjNhVUhObkNEa2J6aU5TNVBfbVBxcWRIbm5tbWxTMVZkendfVnpZSmF2Q214aGlDZVZJOHdXS0FmM05qMUhNbFBZNUVNU0dTSU9KamRPcmdZRUJCRTJLbS0xMWtlWnFJWE5MXzZvSUdIdkhIVm5XdjEyRzZHUURBVUxWMVlpbHR5d0k0NUx6QmYwaEQ0RUlsY3pBNkFXeHhfdURRbUkyd2ZzTlJ2UF9xellfTkxOT3dhXzRMenczMERJa1VKeTE4OElMTjhtQk9SQkFhMkMzMTBPaF9OSjhJV2FPM2pQUWF2cWpMTk9nX2ZnOFVNbms2NGs2TTdnYW91TEQyWl80UHVGTDNwYnJVWlVSX21SaXFzTGI2R25YeDNtQ0xFSVZmMzdpYi1PWWRWczlKOXdPcFJ0dExuRUNVTGRGcXMwRnfSAfgDQVVfeXFMTXU5NjE2WWk5ZldSS25xV1VOX2FtemY5eDk0TFJ6WDFPY1VOdGlPcG9VdV9zN2JCUHlaRlg3cTZsRU1UVGN2Zl9VS0lOeFhJZGFyQzBRaC1BLWZYTUNydUJGUkdCY1o4TEFGY05XVzVxU1E0ZWdFc2Z3a0NaalhWQmVMSTBWeVBVSU9OaE1PUlFxU19rbFZlRHJHWjlhUEdLNmdBVzVKa0QzbzJuemc4V0N6OVRhQUxPZWo3b2JvWFp6LTJmcHJrYUxNQnRTWEtSd2NRd1RkdXVxQ0d3anlNUEQxREt2Q2pQdUxYcjVFVFhsbVYzejg1b0RYSGN1bGtFZTRUYUNFNnczQktDRkRmdUNKaWNEQlpVQkVMS2tGblYwNEVyX1VHUzhvQUQtZW5zVWFuTHZEclV2cHdiYW5jX1dDb2ktdmk5ZFBNMWhQU0FIaGxCZ3RjMkoxdG1WbEpfd3dveFVRNEwwLTViTDhScktRaF9IV2RsMWlXRzY3Q0llYmxhZXN3clZJN252Q3FzNG85WHF2eWdLZGpXazRfMmhnZ3Z0bVJlUXIzV05wZDdkUXVXd255cTZfV3JOTUFSTVpDUklXXzN1MVdjX2xrNWF6cUpOZThTOWJJZTBmdU5pcTd2TEdWVnpCYzZBNnFQZllqNXloanNP?oc=5
+2026-12-03 12:48:57,860 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMixgJBVV95cUxObmNlck94bVRXdnV0TWZkTkdKbmdycXVyd3BUTnZSTFEyeUkzazBpbURTTmV0WVdwUjBzNkUxUV9IMHBPVTFjNDRlaHQ5dFl4Vy1zTFBFanp1YXBVYTVNa0FKcUZFZkIySU9vaUxIMGpWZk1aMDRQV2djQjNqTVE4VnBnTnZJUkNPQUFXd1FQbkRwSF9uME1lVXRXcFBqSTNHaWpvR3U0a1Q4cmpjMmwyR2pCM1pFdld2M0pBTFZrX05TT19WaXRuRklMTlQ4THFvcEsxc191R3ktQnU5Q2JvNUhtT19DTVUweDFtLVVPUDB5VkJQYzFKZEFRVXgxNEVjcmx3NVByQUVxaUNCV09SdVNyT0JGNUstNW02MVpkc0R6blZEcTVQSjdEbm9xRjBxTkZWUThnaG41blp6aGJUcWZyQldNQQ?oc=5
+2026-12-03 12:48:58,339 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:48:58,340 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:48:58,341 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:49:04,767 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:49:04,768 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 5
+2026-12-03 12:49:25,722 | INFO | ORBITX.Researcher | Research task started | Task: ككوووال
+2026-12-03 12:49:25,722 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ككوووال
+2026-12-03 12:49:25,723 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ككوووال
+2026-12-03 12:49:25,723 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ككوووال
+2026-12-03 12:49:26,175 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiygNBVV95cUxObXV6RWMtUkFMdk56aTU3UXFTa0hWUXZTejZGX2V2VE0zUlZVMTBKd2g0UzZ5cV9ZZkl2UUYyTGo4TmFIZmEtcnlYZ1NuYU5UVEd3QjFieVBmZHNuVy04R0hFMHFNYlNxbzhWSF9abjUwNWFMWE5DNEhueVY5cW5veUl4NGU1Q1hrUzFYUHhsck96MTJhQ1BiVVhjTWZiMkFITTduVmxyR0Ewbm5QUVYxTnNGOVVOaFhpUGd6YTBvTVFIMzYwOFN0X0dXLXhhbUZRaHQ3cDRYMmlCNmNRTEhIZEtTLXdNQ0JITGV1M1dJZUdKdmZtWDA3N2V4U0RaelQycTZQTXBUSmZEQ0t5MzhFOEtzZUJQWmI5ZTFuQXoxZUdyZXRVS2hXVjB3VDY3WHdxNHFvYjV2eDh2VmRDSjhZZ2FLQk9aV05LZ3VTSEkzWVduX0tVaUNGU005eTNIejg1MmRBZjB3YnNsc0VRSFVGczB5b25ORHlKR0l6bUNSNTNEQlJXemtuR09uZWhsVjM1bW41LWpNcFhRSUtBYjBxVnc0ZHZfNHI2c25LZUVNM0VReWxUaEZqa3lrd2ZQcUhqN0pTbzVVeFdkdw?oc=5
+2026-12-03 12:49:26,644 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi7AFBVV95cUxPamVQckp6X0hXWElwMkxLMkRfRlVnaTBFcXBOZkJJcmtPMjlmanFYMHRJNVNPQTJ5VTJLcDFzZGRUMmdYd3pqMm5lQTY2VzZRdnpDNl9makhsVTkzU3hWcDQ1V2E0bWV3cnp1ZDEya3RKSVVjZFFKa3hUR3l4UTdlV25rSmdUclBMRVBERG1kZUZSYlBrc3NqUXRrNVFXZkZJYl80WGhpeEZuZDk2dWh4S2t5MXZPU3ZTVWxINmU4U0I4SXFTVW1VQjc1Tm5BSkF2RWZTeW1sWnZJMk5nNkk4NFptUmE4cWlGYVpDNA?oc=5
+2026-12-03 12:49:27,187 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMitANBVV95cUxPSGV2RFhlcWlrTG5ZLVZidEJ4Z3VYLVZKTU4zbHlBRTZOUlJuVlYyUHA0U1VJcktaUmNIdXVPQk5RY1puZ1VBLVVIQnl1MXYzRWVXMEJJTFhybExfWUFYQ3RpaGlkOEIyZW1xd0JKcjN4T2R1VWplLURFZWxwbVF3SHBSaEhaLWpqaUVMYUZtQW80eW85bWo3WU54R3NtWko1RHI3cDB6THBLSjJIOGhRbUFrOHFhTS1QTkRMUDN0TzFkOTg1c3pqWEtya3NJSDRJWlhKYmVaMFgzUjVYZlhrM3dkdTIyMUlraWhLeFFMcXNkaFp4S2VOLVZFQ2xTQTZpNnlwUEY2T0VsdGRDOHVwZFlkcGdyM2RPLW90cnRGSUhuN1pSeU5tWmhVaTRMY1pHWW5qeTNYSGRlbVNKTjJYMC1xcUUydGRpT0ZVa2ZQaTRadnJEQUVHVkpCQ3ljNnVPcGJjN0dZaFVJc1gzSzlLM0xWb2ZXR1ExVEhrRDZXWHZBMXdYSGNlYlV2eXFtWnk0LUxVeWpVXzFjVHl3amQyY0c2VDlMaGRXVWhRcWlsYjFGZDd4?oc=5
+2026-12-03 12:49:27,688 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiUkFVX3lxTE01YUEteVludkp3VzdrVXpNWG93Z1ZiR1o2eG1JLUhvOVBRUUhZMWdIQ25zUlZKUnZGanRyQU45TkRpeEg0VEI4MEtBS19WX1VtWVE?oc=5
+2026-12-03 12:49:28,562 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi0AJBVV95cUxQRXZ2dFRWaTJaRnlMZ0xJZU42bXNuQmxvWW9LQkJkRE9ONWRsM19GSWRUazA0TUN6bV9md21xNWh2RVk4WnBTY2hWQnlYS0VZMTU4di1EZUJCa0xVeGtNeG5ieHpnS2lFM0dmRTQ1U0ItdVB5Y2NxOVU1TTluN0VOYlJkZDI5Mkt5dXBJWEZnb2pwZzdZcWdUZnNaT2ZadGRjVVFrSHZCR2VfQl9RYmpSYkZVdDJnbmg0bl9vUGNqZWlmd0lpNjhrT3FHdGtNbDZaVFpsaTE2VWdHWXc5TlhWYWVHcUpkUGZtYWpYQTZQd2ZRR0NnaEJjUG13QnNwMklDbXZYNTVWdmpXOTJuaFBneXpHVUduWThRdmdpT0J5VGlGVFo2TnJhZXdnWTJaV1JiT2t6a3pnMXZwUmpPcUtBcTUwTmdrR045Y3RjX0lEWFE?oc=5
+2026-12-03 12:49:29,095 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:49:29,095 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:49:29,096 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:49:34,122 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:49:34,123 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 2
+2026-12-03 12:50:59,168 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن أبرز مخاطر الأمن السيبراني في الشركات الصغيرة والمتوسطة وكيفية تقليلها عمليًا.
+2026-12-03 12:50:59,168 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ابحث عن أبرز مخاطر الأمن السيبراني في الشركات الصغيرة والمتوسطة وكيفية تقليلها عمليًا.
+2026-12-03 12:50:59,168 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ابحث عن أبرز مخاطر الأمن السيبراني في الشركات الصغيرة والمتوسطة وكيفية تقليلها عمليًا.
+2026-12-03 12:50:59,168 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ابحث عن أبرز مخاطر الأمن السيبراني في الشركات الصغيرة والمتوسطة وكيفية تقليلها عمليًا.
+2026-12-03 12:50:59,612 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMimAFBVV95cUxPYW5YWmlxMF9iUk8yWTNzeWZFZ2x1cWVldUtSVVRPX1Y1aGhXZDFfbElVTVZYNEVrQVU1NEtHS2tqakltclRCWWZrSEVpSTVQaG5FOEpfQVl2b3hrZ1FDN2ctYWdPc3dmUUpqZFR2UldXWGtwQjVuVTlTWWc0N3dDdWZjSFdkQUx2RjB6SUVGaXcxcWFQVEwtRw?oc=5
+2026-12-03 12:51:00,472 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SNnlwU3RyX2ZUS0MtRC1Dd21QTjFSYmhDODdXbjlFV0xsV0diblFjT0VicEpEREdaSkZqUk05WmpqQmNCR0ZteFp3cGxpSU9GMDZjM05JTk1FREE?oc=5
+2026-12-03 12:51:01,073 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMibkFVX3lxTFBjeUZYMFYzSFlFekNGcDM5M0FraE5HeWNHY01UTnNJNHIwYlFTM21lTldRb200cnRtaDBRaFVkU29LN3E5OEp5UVd4cm5ueWNoT2kyd1h6a0xBQkx3YmJuMXBjQmV5SFdlZ3pnQ09n?oc=5
+2026-12-03 12:51:01,752 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMilgJBVV95cUxNSHo0ZzhKbTRreXNfYkhVLXFxNURVN3RweDZaMHlTT1pQVjBpUEJwOG5raTBybU8yazJPNDFUU3BaR0dqZlFQMGVvMXA4anV2OEk5TWdOb3N2cUlsQm02NHMwRW45d3hLQzI3QVJTZGtTcmFyWmFpSU05Z0h6YkEtdGRsV21LWkFvV3VHdTN5TDNmZlNFQU91UXItTl9FRDdfWTN5OFVpWUhzZkp4ZFNtXzVuRUpHc0tHRUJraXNEd2FhS0tKd1JVS19iMU9aV2htd1lNaE45clVOT2RHNG1mb05qeUNwZTNJUnAwTUhqblBnSXU2QlNTNTVhbVRuS0M5dW1PbmZlWE0wX3dTR3NuTXd6dV9PQQ?oc=5
+2026-12-03 12:51:02,563 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiZkFVX3lxTE1PbXFtbzFYZnhQR0Q0ak5BejM2OW41ZmZBYklMT1c5X3dMazFmWERPeXhfQ1BJVEh5cGl1dTJzR3BTTm5PSGZmNEt6ejA4NHdISFNfUDB5NVFWcXFlSTRyTHJhNU4xQdIBbEFVX3lxTE1FbmkwamkzaEV2VlBDdWI5Q1RKOEV4OHdoOEM5VjlKVUhnOFIzNVlIUmpmS3Q3b05nVzBoUXg1QS1yR3lyYUNLNEFXaWg5US0zMmRaNGdTdHdCNVJqX0ZadWp0cXg3Nkgyem03Wg?oc=5
+2026-12-03 12:51:03,276 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:51:03,277 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:51:03,277 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:51:08,310 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:51:08,311 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 4
+2026-12-03 12:54:52,279 | INFO | ORBITX.Researcher | Research task started | Task: تناىعا
+2026-12-03 12:54:52,279 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: تناىعا
+2026-12-03 12:54:52,279 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: تناىعا
+2026-12-03 12:54:52,279 | INFO | ORBITX.SearchService | Starting multi-source search | Query: تناىعا
+2026-12-03 12:54:53,739 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:54:53,740 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: تناىعا
+2026-12-03 12:54:53,740 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:54:53,740 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:54:56,307 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:54:56,307 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 4
+2026-12-03 12:57:26,407 | INFO | ORBITX.Researcher | Research task started | Task: تاناةهعخهع
+2026-12-03 12:57:26,407 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: تاناةهعخهع
+2026-12-03 12:57:26,407 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: تاناةهعخهع
+2026-12-03 12:57:26,408 | INFO | ORBITX.SearchService | Starting multi-source search | Query: تاناةهعخهع
+2026-12-03 12:57:27,646 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 12:57:27,646 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: تاناةهعخهع
+2026-12-03 12:57:27,646 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 12:57:27,647 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:57:28,982 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:57:28,982 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 1
+2026-12-03 12:58:28,052 | INFO | ORBITX.Researcher | Research task started | Task: ما هي مخاطر الامن السيبراني في المستقبل
+2026-12-03 12:58:28,052 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ما هي مخاطر الامن السيبراني في المستقبل
+2026-12-03 12:58:28,052 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ما هي مخاطر الامن السيبراني في المستقبل
+2026-12-03 12:58:28,053 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ما هي مخاطر الامن السيبراني في المستقبل
+2026-12-03 12:58:28,823 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiR0FVX3lxTE1qOEpUQzhFdklUR1pZVlUtajFHa2ZjQVoyU2xrU0RQQUhUc3J0SE5ONlpPOHJrU3ZsSHBfUFN1ak8yUVRSc1Vv?oc=5
+2026-12-03 12:58:29,317 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMingRBVV95cUxNVmJRM1JwMGppSVBtS2E3a0R0QWUxSlNBb0M0U3RpbEVha2h5WGdfdGw0SGotNUlQSWdJWGFSMVRXVW02bXFNdU5UQmd2NWRoazduR0ZVYkE5QXVxbmp5NDU3Z3RJM3VzMVgyMjlkd290VmExOXpEUXA1U2w4bnF6d0otMVMwNm9NVE5KUFY2eUtZSmhPelc3a1hTZEVPWVBRZDRUMjE4U25fY2doUzlPb1ZHNXp2aUlXMHZ0ckItVmJxUW5VTUFHaXJKNXkzTHpVclJnUnNWNTJDaDFEUHpILW5Pc2xsbzhnaDNVVkdPUzFON0FzbTdLdTJMVkp4bDEwQ3J2cWNZWmVWYk1nUE9HSkRZNV9NZUpLS25lOXI5VHlMbC1HZTlmZm9zbTN5U05xMWlaenRUbkRRbHA3NU1td3pwZng0c2hWXzEwUTZCZlpmRm1iMXp1ZmVjbmFTSjR4dWJucWN5b3ZUejdKQWUyM3NqT3phWFBPLV8zTHJtVFBJY2hpekJsRVlWdzdxQWc3QmwxQ1d3aGRRQl93UnFTbi1oU1FnbnF2U21POTJ0bUVkVnNzV1dDdjkyQ3JWY1dzdzB5MUR2TXUyN2QtNlA2cExaOEVscmpIVnZub0hqdVRLTjBzQzdLZE5PX1R3WlM0dktZOGtkLWtPRHg5Qmg2ZjhPM1RBVlB3MlJMUjZFZ3hlVmVRTnBDTFBSTmc4UdIBmARBVV95cUxQN2lpbjJ4SVpqZTJOM2lLTUpkYjRRTVN5bW8tREd1OVQyMEtfbGVJdlBTQjV0ZHJ6eks5cndib1ZZYVB5enROYmhMZDVPdS1KUDI0eHJ1YWJPLWRLZTEtQkIyQ0FuM3p2cW1xX2F6Tjk0LUlvR2ppck5oRDJPSUVxT3dsdVhyVHFSVmtLdlo0UGVva2V1YW96MFRMUXI4QzZjOEZzbkVGVGZtalRRdVFFdHZEejVjM1JRTGw3Yi1GR3FkQ0hoVVY4RVVTeEplOUcyMlViVGFFVzY2ZDZKM3RseVZrWUY1d0g1MENTbUtaUVZoSF8ySUthTHB2TUw0RGw3N01zTW9GTlVOeGhSR25NMXVybzdkV1pDU0VlTUxGczcyXzhhSUJuREJBMlozNTZlY1IteDlJZ1lVSG1rS3AwcG1MamVTVENXTW14OVRfVUVFcVNnQng4RXdrT09QMUJpNDF1cWZrNHdiWXBKSVUtYTRQejh3cWtnb2pmblh4R3lnX3VSaUdNRDJSd3RTX1pzcE10Ym9yTy1tRlZTOHB0WWZiVXJ6M0wtaWdYRnZ0UlRZN3h3cTBKSW1oWWl5QmFKY2RFZlBXcHZMY3c4V2pzR2d5dG1OVWVYdGNiRWZaUi1yeGlaVHJOLWJORnVmeWJldVVvSnN0SnZxMUJkRG1zN3Z6SE5RN09SZWVDa1FxeFZmb0J2TUVrMA?oc=5
+2026-12-03 12:58:29,941 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMinwJBVV95cUxQLXJNb2lFbkY2VjcxUU5yS2MzWkEzb3pxTXZKQkdhWVJMdFBxYWJhVl9jZTVRcHE3cWpIVTJRay1wX0JURVphLXNYVFhUZXhmSm5HcUkwV1VwcEgxZzBMYmJmeGc0X1VRbFBZdTdzdmltR1ktbFBydHJJc2ZJdjh2M0RBY1hReFZvRkZjZnQzT2ZEckFiM1lnQXdfekNQQjJfbkZzUlotR2Q2c004T0RuamtqbGlWNjVXRm9GTTZPZDVkdHlzYy02QlZ0RnduRnFKUk9abzd5UDFSNlFzWHB6ZmdMR2w4ejBHbUk1eVV5QndUNVo1UUdsUi1sS3VtUFlVRk12MmVZS1ZkZktRMTBXX3h1dFhnQWltZmxDdURNVQ?oc=5
+2026-12-03 12:58:30,387 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE1hZUJzb2dKMHI5MG5HRndDS3VPNTBsejBxM1VTRWtMZW9MTTA0cGRoZDVUbGEzQWtWd0dDQjlBTDVoR080ZFByeXNXdzc2elRZZVcwZGRfSUNJcnM?oc=5
+2026-12-03 12:58:30,962 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMirARBVV95cUxOaFBLZVU4MUxKRlRVUVNFX0tYQW5sRTltWFFDbl94VmxJM3gzUEdLaEp3RjZNLTZENmlpZGZMVmw5TVhObGxEandsU2gzc0Rnb2JrM0dMaF92T0Rzbk56bUdhV2hld01fVjlBdFFkaHlOU3F0YkZ4VFZ0ODNiZjJXMlpHNTlzY2kwUXh5aFFoNENkTGNlV1RKNHN5R2ZpNlJDSUU4UXZQWkFzTFhsNWxxY1RvZGNiWkdwV01TZ1Nobkwxb01LM2laVmRrenF2NGpKSUJJOWpZNE5oMEV3WGp3bDQ1b3pfWlpNZDJoeDhCRzJaSDhOd2lfRVVtVkdaQU5RUk9JbUk0V19ja0VnNE1QaDVRUktQbm5nTFBnd1ljTzQwQ3puX0R1SEo4YnM4Q1RoSHREc2hVam1KSWZ4ZUtnNEdJLXdtR0k1alFQdTdjbHUzTE9NR1ZtT29ZdUkxVXM4Y3FQQm9CdjBmdGtJV2g4enFkUWlMMmRqaUpsaXBzMXBNUzF4VWsxWXZmNjI5VmQ3UVhOdUxVZU5kVmF1RVVnamszTkdTN25oRi1mcmFqdm1mMDNCZTVfSEpESVJUcVVKX09DMTNPZW14eFBkTnFlWHAtdFpFMkFQR2ItY0dGUm5CSmE1bExsRGFDTi0tUlEtVkNWYVA4eVZRMlp0QzUyTnRtRHA5QXpnNENuRno1VDIxTGxDMDlHNlpaX09GLXZhWE5pck0tNnQzbGJo0gGnBEFVX3lxTE85UFhtZldfN0lYU0NGSWVoc0xJRzFxWEtrdDBRNnFvQkh2Um95Yi1uWXFSc3pma3otSm43NzBvMTdreHVfbExuT0hRcDRRdlcxZThuRzQwc0FKaUxVRTE1djRnRVZJQU4wbUVIQlBZem11UEd2aGJYSnBEbUZ0VmJvMFNFbE00aHJKeXF4TUt4NjFLRVlIbklMcnFrbHNlaTExMEdvUmpqTFc3TVhDTHV1dS1lMVRhSG5KTzFodktGTFRtTDZOblA0Vi1LZ0lTQ19OaWpJNHZlS0ZnMEdHMk5GVXQ5NWM4QmM3WmszUnZ2aTlZYjFiRWpqQVNwaVZOLWRWRVgtYXNZNVBUMFZNR1ltckxDdU5hLVg2OFBONDBDMk95YmJmbDF2VktrcjUzTFVCWURQcXhZWjRFbnV0TVpKYTRUVTJ4UzhiNEtxSExfUnY2SXdULVF2dWFQNVc1YktBZzNHYVN0NkZGZTF3d0pYMVVYdWY4d05yTkRyZHJNdjZlOWU5cmlpVkNFYnlRSmJxYmFWOThOdmNPam9IT2RrQTd5MVFOc2xTcDBCTmpEWU1NSnp2Q1BkQW95cm9yV0JpazdBUkl2YzJZbGFRUi1Obk0zWGVMNG5iQV9lbnpvX2ZNYTFSUks4YUZicF9EQnNGME5mNFpvQTVfRktxMC1aLUJ4OHk5NW55eFc5b2RqaFJqLWlaWWJQRWgxbkVyQkJHazZjWXhR?oc=5
+2026-12-03 12:58:31,828 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:58:31,829 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 12:58:31,829 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 12:58:38,003 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 12:58:38,003 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 7
+2026-12-03 13:03:07,019 | INFO | ORBITX.Researcher | Research task started | Task: ابحث عن مخاطر هجمات التصيد الاحتيالي (Phishing) وهجمات الفدية (Ransomware) على الشركات الصغيرة والمتوسطة، واذكر إجراءات الحماية الأساسية المدعومة بأطر ومعايير الأمن السيبراني المعروفة مثل المصادقة متعددة العوامل (MFA)، والنسخ الاحتياطي المعزول (Offline Backups)، وتحديث الأنظمة وإدارة الصلاحيات، مع توضيح الفجوات والقيود بوضوح.
+2026-12-03 13:03:07,019 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ابحث عن مخاطر هجمات التصيد الاحتيالي (Phishing) وهجمات الفدية (Ransomware) على الشركات الصغيرة والمتوسطة، واذكر إجراءات الحماية الأساسية المدعومة بأطر ومعايير الأمن السيبراني المعروفة مثل المصادقة متعددة العوامل (MFA)، والنسخ الاحتياطي المعزول (Offline Backups)، وتحديث الأنظمة وإدارة الصلاحيات، مع توضيح الفجوات والقيود بوضوح.
+2026-12-03 13:03:07,020 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ابحث عن مخاطر هجمات التصيد الاحتيالي (Phishing) وهجمات الفدية (Ransomware) على الشركات الصغيرة والمتوسطة، واذكر إجراءات الحماية الأساسية المدعومة بأطر ومعايير الأمن السيبراني المعروفة مثل المصادقة متعددة العوامل (MFA)، والنسخ الاحتياطي المعزول (Offline Backups)، وتحديث الأنظمة وإدارة الصلاحيات، مع توضيح الفجوات والقيود بوضوح.
+2026-12-03 13:03:07,020 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ابحث عن مخاطر هجمات التصيد الاحتيالي (Phishing) وهجمات الفدية (Ransomware) على الشركات الصغيرة والمتوسطة، واذكر إجراءات الحماية الأساسية المدعومة بأطر ومعايير الأمن السيبراني المعروفة مثل المصادقة متعددة العوامل (MFA)، والنسخ الاحتياطي المعزول (Offline Backups)، وتحديث الأنظمة وإدارة الصلاحيات، مع توضيح الفجوات والقيود بوضوح.
+2026-12-03 13:03:09,386 | ERROR | ORBITX.SearchService | Search did not complete | Error: None
+2026-12-03 13:03:09,386 | WARNING | ORBITX.Researcher | No usable web sources returned | Query: ابحث عن مخاطر هجمات التصيد الاحتيالي (Phishing) وهجمات الفدية (Ransomware) على الشركات الصغيرة والمتوسطة، واذكر إجراءات الحماية الأساسية المدعومة بأطر ومعايير الأمن السيبراني المعروفة مثل المصادقة متعددة العوامل (MFA)، والنسخ الاحتياطي المعزول (Offline Backups)، وتحديث الأنظمة وإدارة الصلاحيات، مع توضيح الفجوات والقيود بوضوح.
+2026-12-03 13:03:09,387 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: no_results | Results: 0 | Fetched: 0 | RSS only: 0 | Failed: 0
+2026-12-03 13:03:09,387 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 13:03:12,477 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 13:03:12,478 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 9
+2026-12-03 13:04:20,531 | INFO | ORBITX.Researcher | Research task started | Task: ابحث
+2026-12-03 13:04:20,531 | INFO | ORBITX.Researcher | Starting web evidence collection | Query: ابحث
+2026-12-03 13:04:20,531 | INFO | ORBITX.SearchService | Starting search_and_fetch | Query: ابحث
+2026-12-03 13:04:20,531 | INFO | ORBITX.SearchService | Starting multi-source search | Query: ابحث
+2026-12-03 13:04:21,355 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi7ARBVV95cUxQNFp2RC01d19lU3Exanp3YVYwLUtjeUE1SWUtMmhFdjZzWkVmVmJYNF82Qmdka3RvRkNfS24zSXhGcE5OaG8zOTlzSndDSjJyY1BzOHE2WjBoNTM5ZlJBTkR4N3F1VzZhSXdSSktYcFNzcF9RWWpPdHJiVjBiYWZBWlczT2VRRjkzSTRySjJDUUpBaWNqY1NMbmlDUGZHeTEwN0UteERCR3phOFVpOXo5Ry1KVE1WSHdON1J5bDBKXzZtNEVCZlpkbUZJUTBWSXd4NDExZjhpTkJkLWtDQTEwR3ZCZVJRSmVEX1o1MHBVdHc4WHpiZG9oX1d2Wl9EU3J5ZG52OGxidXItVHhJRkJud3FZTlZiYTN5RHViZE9RenpsN1g1WTZxU3cwcWhYMVhyZjYxVzNURi1IUE9NVVZZLWVwdEZzUzFQcTRiSV9OU2V0dXhkMVRNNWt1RFZXZ0hHcWxPbE5wZHZFcll0SXZMandIR0gxZHFVQUNFSmNsZFhSSmxLcmNGUFdueG9iRWZoWXBfbnZVUWJSU0NocGN1RGhrY1U5X1ZPbnMzZG8tckcxQVFqamlzWDNCeGk5VldLdk9Zc1NRZHVZbDI5R0hQRWVQZHBqRXdXZXN0Tmhob2ctREtRWFRGS2xIc1FsVVk4QmduSmJ4WnU1NVZ3ejA2UkllRmk1X1pWTTlSSXZnMkNJdU5zSXg0MTdTX19QYWNfdTBsRVpDbUxwdXRFTTdRU0tUSWNBSzNYa1d3aXBGVmNQWlBJb2RrYWtFcDZfS0V6T01WTWRRem1jWHNMeDkxOTk1M0dUcUN1MUdtTw?oc=5
+2026-12-03 13:04:22,103 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiakFVX3lxTE5NWG96M0lPY3Q4a0Z5WXI0eVhDakQ4SVVqYWpLTmttWTNMdG0yVjU2MWI4OC1DcDlkZ0hNRElwb0hkSjg3VnJyeXE4WkNKYjhORHpWYVBTZmlSSjBpU2kyYkFMSGpHZGJqMEE?oc=5
+2026-12-03 13:04:22,954 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMi5wNBVV95cUxONE5iMUVhU2Q4dFp0QTJRRTQ0UUxrUzMtd0kzWWpkYmRseC1Na3g4dlg1SGR3TW1Id0JtQUJQQk9pQXZxTFRSYnByaVlkd1I0VmszUU1KcmZnRjFKRHpBZjlkSG56Ylp6WHhvcnY0TE5YWGtMWFVCWk4wOHB4RmZFU2hMMG9aUnBiZl8zV1lLTnNSanFEWURnMGxDV21ickE2aVdjYW94RHYwcjFvRkhIWTZQelZBWmJteFJoRFZKS2MxMmQtZ0xMek45bGlXZmZBNVFCbVdZUF9CRThjeS1aZWJHZV9iNy1EeG9Qd2pZTDNiTUhBeUFWa2hENFhnLTM1RF9HdGNmd0llbVR1QWZ2SGl2UjctdE0xck02UlFlTXFpLWpGYkVLUS1YSDJKYzRQOTVCaVNVQU1tMS1SR0lacG1ockpEUzI3NXhHa3NtaVdRUS1ZZk1mVVJpSF9ER3czVkRpaWp0b0lac2hHeEdnS21BQTVjVExTMXI1T0hpMUdNc0RQYlRtazNtQ1ZTd01CWGpfcFhjcmo3YXJfbjBXdkRyTzJpOTZBdmpjdGhLejNWWHg2TGwwcFBfX0p6Q0NhRjBLTEN4aENaRHRJUEZnN0xDLUpDbzRmTHR4Z1R6VFlja3FlRFBR?oc=5
+2026-12-03 13:04:23,415 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiiANBVV95cUxPNnk1djFza3lGWGhwRGpKcE9tWHpqbEVUS2FvNDVFdnZPNjNjM1hNMDEyZ1VNMWh6aF9qVFVLS0lBVDgxaDdrYUJsOFBZaFEwUUkwR1J2Qi1xQm81ZTRRNUhkRmdaWTc4bklxdy1uUHVCcDdFUURfZzI5MVdMQ2V0UHFsc1JXMlF2cXNUazNBSzg5bHl3WlEyb05qLUdhaE5MbjhoWjVKdWJabTBKWm53Zll3QlR4ZURkRDh4cDNkR2dWMUtrdUF2blJac3hRNm4zUlc1TW9GYXo5SExHRkowQVh5NERETzRqM1I5M3VOLVRacW1SOU1lQVlpTldOYUE4OVpXRTBsY2RQcm82N3MxcjNaTGZpckgtNVNzUFMwWDRERVYtTGNKLVlmN25LS2lTeDJCbFVaTFJGdEFMNllIZjMzVkxrRGZiV0JTQUNWeWJYeHo2MXhnVTFycWMzUDRiSlFpaGNRaG5CUWx2RFk2VXdGZ2labEpZOXNpVE5VSTdnZDFzdHUxUdIBgwNBVV95cUxNYUhrbVNUN2ZLZEdvaFdoWHIxdTBrLW9uNzV0dmtuQ2lJSUVPekdLS3BmQ0NSbThDcTlJX3R3WVFNa09oNHFicldGeTVHTHF0S1FUWi0wSlZ0Rjlrc0N3NGk3QVptclpIZzgwbGt4NVlObnJXcHozSGVtTWtaeTJtRVJDSWs4M2hFa210bGpsc0V5NGM0am9NS1FvbWYxZmdUczdZTUVybFktWWxBMFhKTnlOZ3VIRmhoZUNVaFNYNXZDalJWM1JwamFwR3Q5NFkxekkwVFh1YlRvelZFVktqM3czOUJyMnc4U2pZQ1dSRHlJTEJmN1dHVGh2dk1uWjVzZEF5ZW52QmI2NzVxVUQtbWxvUkRJNTJqdEF6a05Ca0tNQ0owQmNiUmhXY0wzV0VOTjNNVGxrRGNuODFzbzBYc0tMSFM2Qkh2cEUwaDZMT2JxYVotYmtfUUdrX1pyeU9fUHdBRk9JTHBSNmRSUVhXOG95TktKcWlIa1hEN2ZiOWJRQVU?oc=5
+2026-12-03 13:04:23,866 | INFO | ORBITX.SearchService | Fetching source | URL: https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ZQUwza0YzMHpQcVl0ek5iXzNubi02SlRHRW5NX1NYSGR6N3hGTS11bFMtSk1IVG4tUFhRQ1liNDg4V1ZRVE8xSmNVcTNGUGVxcU1ScmlUQU9ueXlHcWZZ?oc=5
+2026-12-03 13:04:24,485 | INFO | ORBITX.SearchService | Search and fetch completed | Found: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 13:04:24,485 | INFO | ORBITX.Researcher | Web evidence collection finished | Status: completed | Results: 5 | Fetched: 0 | RSS only: 5 | Failed: 0
+2026-12-03 13:04:24,486 | INFO | ORBITX.Researcher | Sending research prompt to LLM
+2026-12-03 13:04:32,796 | INFO | ORBITX.Researcher | LLM response received
+2026-12-03 13:04:32,797 | INFO | ORBITX.Researcher | Research task finished | Status: completed | Findings: 3

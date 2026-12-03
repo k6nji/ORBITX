@@ -164,6 +164,46 @@ class TestAnalystAgent(unittest.TestCase):
         self.assertEqual(result["confidence"], "low")
         self.assertTrue(result["recommendations"])
 
+    def test_underspecified_query_sets_low_confidence(self):
+        result = AnalystAgent().run(
+            {
+                "task": "ا",
+                "summary": 'لا يمكن تحديد طلب المستخدم بناءً على النص "ا" وحده.',
+                "findings": ["نتيجة أولية من خلاصة RSS."],
+                "sources": [
+                    {
+                        "title": "RSS Item",
+                        "url": "https://example.com/rss",
+                        "fetch_status": "rss_only",
+                    }
+                ],
+            },
+            {
+                "approved": False,
+                "score": 68,
+            },
+        )
+
+        self.assertEqual(result["confidence"], "low")
+        self.assertIn("غير مكتمل المعالم", result["confidence_basis"])
+
+    def test_gibberish_arabic_input_sets_low_confidence_and_arabic_recommendations(self):
+        result = AnalystAgent().run(
+            {
+                "task": "تاتتلعننعللغ",
+                "summary": 'The provided text "تاتتلعننعللغ" does not correspond to recognizable Arabic words.',
+                "findings": ["Nonsensical or misspelled Arabic input."],
+            },
+            {
+                "approved": True,
+                "score": 80,
+            },
+        )
+
+        self.assertEqual(result["confidence"], "low")
+        self.assertFalse(result["review_approved"])
+        self.assertTrue(any("حدّد الموضوع" in rec for rec in result["recommendations"]))
+
     def test_invalid_input_returns_error(self):
         result = AnalystAgent().run(None)
         self.assertEqual(result["status"], "error")

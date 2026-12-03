@@ -151,14 +151,47 @@ class ReviewerAgent:
         }
 
     @staticmethod
-    def _is_underspecified_task(task: str) -> bool:
-        """Detect vague, incomplete, or referent-missing tasks."""
+    def _is_underspecified_task(
+        task: str,
+        summary: str = "",
+        findings_text: str = "",
+    ) -> bool:
+        """Detect vague, incomplete, gibberish, flawed, or unresearched inputs in AR or EN."""
         cleaned = re.sub(r"\s+", " ", (task or "")).strip()
         if not cleaned:
             return True
 
         normalized = ReviewerAgent._normalize_arabic(cleaned)
         words = re.findall(r"[a-z0-9_]+|[\u0621-\u064A]+", normalized)
+        if not words:
+            return True
+
+        if len(words) == 1 and len(words[0]) <= 2:
+            return True
+
+        if len(words) == 1:
+            token = words[0]
+            if (
+                re.search(r"(.)\1\1", token)
+                or re.search(r"(.{2})\1\1", token)
+                or (
+                    re.fullmatch(r"[\u0621-\u064A]{6,}", token)
+                    and not (token.startswith("ال") and len(token) >= 7)
+                )
+                or (
+                    re.fullmatch(r"[a-z]{4,}", token)
+                    and (
+                        bool(re.findall(r"[^aeiouy]{3,}", token))
+                        or len(re.findall(r"[aeiouy]", token)) == 0
+                        or (len(token) <= 6 and len(re.findall(r"[aeiouy]", token)) <= 1)
+                        or any(
+                            bg in token
+                            for bg in ("jsh", "hgf", "qwr", "zxc", "vbn", "mnb", "fgh", "jkl")
+                        )
+                    )
+                )
+            ):
+                return True
 
         vague_short_terms = {
             "الفرق",
@@ -172,6 +205,7 @@ class ReviewerAgent:
             "difference",
             "compare",
             "explain",
+            "analysis",
         }
         if len(words) <= 2 and normalized in vague_short_terms:
             return True
@@ -191,8 +225,46 @@ class ReviewerAgent:
             "without details",
             "compare them",
             "how does this work",
+            "tell me about it",
         )
         if any(marker in normalized for marker in ambiguous_markers) and len(words) <= 10:
+            return True
+
+        summary_norm = ReviewerAgent._normalize_arabic(summary or "")
+        findings_norm = ReviewerAgent._normalize_arabic(findings_text or "")
+        combined_norm = f"{normalized} {summary_norm} {findings_norm}"
+
+        flawed_markers = (
+            "غير معروف",
+            "غير مفهوم",
+            "غير مفهومة",
+            "غير واضح",
+            "خطا املائي",
+            "اخطاء املائية",
+            "لا توجد معلومات",
+            "لا توجد نتائج",
+            "لم يتم العثور",
+            "بدون توضيح",
+            "لا يمكن تحديد",
+            "لا يمكن اجراء مقارنة",
+            "عدم توفر معلومات كافية",
+            "does not correspond to recognizable",
+            "cannot be determined",
+            "meaning cannot be determined",
+            "unable to determine",
+            "nonsensical",
+            "typographical error",
+            "unknown term",
+            "not found",
+            "no reliable information",
+            "no web evidence",
+            "no search results",
+            "no information available",
+            "unrecognized",
+            "gibberish",
+            "meaningless",
+        )
+        if any(marker in combined_norm for marker in flawed_markers):
             return True
 
         return False
@@ -387,13 +459,17 @@ class ReviewerAgent:
             }
 
         task_text = self._text(research_result.get("task"))
+        summary_text = self._text(research_result.get("summary"))
         task_present = bool(task_text)
-        underspecified_task = self._is_underspecified_task(task_text)
-        summary_present = bool(self._text(research_result.get("summary")))
+        summary_present = bool(summary_text)
 
         findings = self._items(research_result.get("findings"))
-        findings_present = any(
-            bool(self._finding_text(item)) for item in findings
+        finding_texts = [self._finding_text(item) for item in findings if self._finding_text(item)]
+        findings_present = bool(finding_texts)
+        underspecified_task = self._is_underspecified_task(
+            task_text,
+            summary_text,
+            " ".join(finding_texts),
         )
 
         sources = self._items(research_result.get("sources"))
@@ -454,7 +530,7 @@ class ReviewerAgent:
             score += 5
 
         if underspecified_task:
-            score -= 18
+            score -= 55
 
         structural_score = max(0, min(100, score))
         score = structural_score
@@ -467,10 +543,10 @@ class ReviewerAgent:
             suggestions.append("Include the exact research question or task.")
         elif underspecified_task:
             issues.append(
-                "The research task is underspecified, ambiguous, or missing explicit subject context."
+                "The research task is underspecified, ambiguous, misspelled, or lacks reliable research evidence."
             )
             suggestions.append(
-                "Specify the exact subject, entities, or constraints before relying on general assumptions."
+                "Specify the exact subject, entities, or constraints and verify spelling before relying on general assumptions."
             )
 
         if not summary_present:
@@ -532,13 +608,16 @@ class ReviewerAgent:
                 "Add external sources if factual or up-to-date verification is required."
             )
 
+        if underspecified_task:
+            score = min(score, 35)
+
         score = max(0, min(100, score))
         confidence_level = self._confidence_band(score)
 
         if underspecified_task:
             confidence_reason = (
-                "Task lacks specific context or clear targets; findings rely on "
-                "general principles or assumptions and require clarification."
+                "Task is unclear, misspelled, lacks specific context, or lacks "
+                "reliable search evidence; findings cannot be verified reliably."
             )
         elif sources_present and full_page_count > 0:
             confidence_reason = (
@@ -563,6 +642,7 @@ class ReviewerAgent:
             and task_present
             and summary_present
             and findings_present
+            and not underspecified_task
         )
 
         return {

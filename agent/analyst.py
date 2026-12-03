@@ -36,24 +36,102 @@ class AnalystAgent:
         return AnalystAgent._text(item)
 
     @staticmethod
-    def _is_arabic(text: str) -> bool:
+    def _has_arabic_chars(text: str) -> bool:
         return bool(re.search(r"[\u0600-\u06FF]", text or ""))
 
     @staticmethod
-    def _is_underspecified_query(task_text: str, summary: str = "") -> bool:
-        """Detect vague, incomplete, or pronoun-dependent tasks without a clear subject."""
+    def _has_latin_chars(text: str) -> bool:
+        return bool(re.search(r"[A-Za-z]", text or ""))
+
+    @classmethod
+    def _detect_language_is_arabic(
+        cls,
+        task_text: str,
+        summary: str,
+        findings: List[str],
+    ) -> bool:
+        """Follow input task language first; fall back to output text if task has no letters."""
+        cleaned_task = (task_text or "").strip()
+        if cls._has_arabic_chars(cleaned_task):
+            return True
+        if cls._has_latin_chars(cleaned_task):
+            return False
+        return cls._has_arabic_chars(f"{summary} {' '.join(findings[:2])}")
+
+    @staticmethod
+    def _has_gibberish_or_flawed_token(word: str) -> bool:
+        """Detect garbled, random, or likely misspelled single words in Arabic or English."""
+        w = (word or "").strip().casefold()
+        if not w:
+            return True
+
+        # Repeated single character 3+ times
+        if re.search(r"(.)\1\1", w):
+            return True
+
+        # Repeated 2-char pattern 3+ times
+        if re.search(r"(.{2})\1\1", w):
+            return True
+
+        # Single Arabic word (e.g. "تناىعا", "تاةتعهن", "ليعشليهصعغ", "غفبوةىمت"):
+        # Catch words >= 5 chars that lack standard Arabic patterns or have unusual letter combinations
+        if re.fullmatch(r"[\u0600-\u06FF]{5,}", w):
+            starts_with_common_prefix = bool(re.match(r"^(?:ال|بال|كال|ولل|لل|فال|وس|فس)", w))
+            has_alif_maqsura_mid = "ى" in w[:-1]
+            unusual_arabic_combos = ("ىع", "ىا", "ىو", "ىي", "ةت", "ةع", "ةخ", "هخ", "عة")
+            if has_alif_maqsura_mid or any(combo in w for combo in unusual_arabic_combos):
+                return True
+            if len(w) >= 6 and not starts_with_common_prefix:
+                return True
+
+        # Single Latin token with heavy consonant clusters, missing vowels, or random mash
+        if re.fullmatch(r"[a-z]{4,}", w):
+            consonant_clusters = re.findall(r"[^aeiouy]{3,}", w)
+            vowels = re.findall(r"[aeiouy]", w)
+            rare_bigrams = ("jsh", "hgf", "qwr", "zxc", "vbn", "mnb", "fgh", "jkl", "yui", "iop")
+            if (
+                consonant_clusters
+                or len(vowels) == 0
+                or (len(w) <= 6 and len(vowels) <= 1)
+                or any(bg in w for bg in rare_bigrams)
+            ):
+                return True
+
+        return False
+
+    @classmethod
+    def _is_flawed_or_incomplete_input(
+        cls,
+        task_text: str,
+        summary: str = "",
+        findings: Optional[List[str]] = None,
+        sources: Optional[List[Any]] = None,
+        review_result: Optional[Dict[str, Any]] = None,
+    ) -> bool:
+        """Detect vague, incomplete, misspelled, nonsensical, or no-search-evidence inputs."""
         cleaned = re.sub(r"\s+", " ", (task_text or "")).strip()
         if not cleaned:
             return True
 
         words = re.findall(r"[\w\u0600-\u06FF]+", cleaned)
+        if not words:
+            return True
+
+        if len(words) == 1 and len(words[0]) <= 2:
+            return True
+
+        if len(words) == 1 and cls._has_gibberish_or_flawed_token(words[0]):
+            return True
+
         lowered = cleaned.casefold()
-        summary_lower = (summary or "").casefold()
+        joined_findings = " ".join(findings or []).casefold()
+        combined_output = f"{summary or ''} {joined_findings}".casefold()
 
         vague_exact_or_short = {
             "الفرق",
             "فرق",
             "مقارنة",
+            "مقارنه",
             "شرح",
             "اشرح",
             "تحليل",
@@ -61,6 +139,7 @@ class AnalystAgent:
             "difference",
             "compare",
             "explain",
+            "analysis",
         }
         if len(words) <= 2 and lowered in vague_exact_or_short:
             return True
@@ -82,21 +161,77 @@ class AnalystAgent:
             "without details",
             "compare them",
             "how does this work",
+            "tell me about it",
         )
         if any(marker in lowered for marker in ambiguous_markers) and len(words) <= 10:
             return True
 
-        lack_context_summary_markers = (
+        flawed_or_no_search_markers = (
             "بدون توضيح",
             "لا يمكن تحديد",
             "لا يمكن إجراء مقارنة",
             "لا يمكن اجراء مقارنة",
             "عدم توفر معلومات كافية",
             "لا توجد معلومات محددة",
+            "لا توجد معلومات حول",
+            "لا توجد معلومات موثوقة",
+            "لا توجد معلومات متاحة",
+            "لا توجد معلومات",
+            "لا يوجد دليل متاح",
+            "لا توجد مصادر موثوقة",
+            "لا توجد مصادر متاحة",
+            "لا توجد نتائج بحث",
+            "لا توجد نتائج",
+            "لم يتم العثور على أي مصدر",
+            "لم يتم العثور على أي نتيجة",
+            "غير معروف",
+            "غير مفهوم",
+            "غير مفهومة",
+            "خطأ إملائي",
+            "خطأً إملائيًا",
+            "خطا املائي",
+            "أخطاء إملائية",
+            "اخطاء املائية",
             "بدون معرفة ما هو",
             "لا توجد مصادر موثوقة في نتائج البحث",
+            "no confirmed definition",
+            "no web evidence",
+            "no reliable information could be found",
+            "no information about",
+            "no reliable information",
+            "no search results",
+            "no search result",
+            "no available sources",
+            "without supporting evidence",
+            "does not correspond to recognizable",
+            "cannot be determined",
+            "meaning cannot be determined",
+            "unable to determine",
+            "nonsensical",
+            "typographical error",
+            "misspelling",
+            "non-standard form",
+            "non‑standard form",
+            "appears to be unknown",
+            "possibly misspelled",
+            "non-standard word",
+            "non‑standard word",
+            "insufficient information",
+            "not enough context",
+            "unclear request",
+            "ambiguous query",
+            "speculative based on similarity",
         )
-        if any(marker in summary_lower for marker in lack_context_summary_markers):
+        if any(marker in combined_output for marker in flawed_or_no_search_markers):
+            return True
+
+        if isinstance(review_result, dict):
+            checks = review_result.get("checks")
+            if isinstance(checks, dict) and checks.get("task_well_specified") is False:
+                return True
+
+        has_any_sources = bool(sources)
+        if not (summary or findings) and not has_any_sources:
             return True
 
         return False
@@ -113,11 +248,16 @@ class AnalystAgent:
             "يحتاج إلى توضيح",
             "يحتاج الى توضيح",
             "لا توجد مصادر موثوقة",
+            "لم تُظهر نتائج البحث",
+            "لم تظهر نتائج البحث",
             "افتراض:",
             "ملاحظة:",
             "no information",
+            "no confirmed definition",
+            "no web evidence",
             "missing context",
             "unclear",
+            "nonsensical",
             "assumption:",
             "note:",
         )
@@ -426,6 +566,7 @@ class AnalystAgent:
         constraints: Dict[str, Any],
         has_findings_or_summary: bool,
         has_gaps: bool,
+        is_flawed_or_incomplete: bool = False,
     ) -> List[Dict[str, Any]]:
         """Rank recommendations by priority, context, and budget fit without duplicates."""
         deduped: List[str] = []
@@ -452,8 +593,14 @@ class AnalystAgent:
             lower = rec.lower()
             priority_score = 55
 
-            if not has_findings_or_summary and (
-                "research" in lower or "additional" in lower or "بحث" in lower
+            if (not has_findings_or_summary or is_flawed_or_incomplete) and (
+                "research" in lower
+                or "additional" in lower
+                or "بحث" in lower
+                or "حدّد" in lower
+                or "أضف" in lower
+                or "specify" in lower
+                or "provide" in lower
             ):
                 priority_score = 95
             elif any(
@@ -514,17 +661,18 @@ class AnalystAgent:
         summary: str,
         arabic: bool,
         has_sources: bool,
+        is_flawed: bool = False,
     ) -> List[str]:
         """Create concrete, task-specific next steps only when the topic and findings are clear."""
-        if cls._is_underspecified_query(task_text, summary):
+        if is_flawed:
             if arabic:
                 return [
-                    "حدّد الموضوع أو العنصرين أو النظام المطلوب بدقة وأعد صياغة المهمة بوضوح للحصول على تحليل وتوصيات دقيقة.",
-                    "راجع أحدث التوثيقات الرسمية أو المراجع المتخصصة في هذا المجال للتحقق من التفاصيل والتحديثات قبل الاعتماد الكامل.",
+                    "حدّد الموضوع أو العنصرين أو النظام المطلوب بدقة وتحقّق من صحة الإملاء وأعد صياغة المهمة بوضوح للحصول على تحليل دقيق.",
+                    "أضف سياقًا واضحًا أو مصادر مرجعية مرتبطة بالموضوع قبل الاعتماد على أي نتائج أو توصيات.",
                 ]
             return [
-                "Specify the exact subject, items, or system and rephrase the request clearly so the analysis can target your goal.",
-                "Cross-check key details against up-to-date official documentation or domain references before full implementation.",
+                "Specify the exact subject, items, or system clearly, check spelling, and rephrase the request for an accurate analysis.",
+                "Provide clear context or relevant domain references before relying on findings or recommendations.",
             ]
 
         topic = task_text or (findings[0][:80] if findings else "")
@@ -592,7 +740,7 @@ class AnalystAgent:
         findings = self._unique(raw_findings)
         summary = self._text(research_result.get("summary"))
         task_text = self._text(research_result.get("task"))
-        arabic = self._is_arabic(f"{task_text} {summary} {' '.join(findings[:2])}")
+        arabic = self._detect_language_is_arabic(task_text, summary, findings)
 
         limitations = self._unique(
             [self._text(item) for item in self._items(research_result.get("limitations"))]
@@ -622,6 +770,14 @@ class AnalystAgent:
         source_quality = self._source_quality(research_result, review_result)
         constraints = self._extract_context_constraints(research_result)
 
+        is_flawed_or_incomplete = self._is_flawed_or_incomplete_input(
+            task_text=task_text,
+            summary=summary,
+            findings=findings,
+            sources=self._items(research_result.get("sources")),
+            review_result=review_result,
+        )
+
         generated_evidence_gaps: List[str] = []
         for item in findings_needing_evidence:
             if item.get("status") == "no_external_source_text":
@@ -644,47 +800,7 @@ class AnalystAgent:
 
         candidate_recommendations: List[str] = []
 
-        if constraints["has_budget_constraint"] or constraints["has_priority_focus"]:
-            if arabic:
-                candidate_recommendations.append(
-                    "ابدأ بالخطوات عالية الأثر ومنخفضة التكلفة التي تناسب "
-                    "الميزانية والقيود المحددة قبل التوسع."
-                )
-            else:
-                candidate_recommendations.append(
-                    "Prioritize high-impact, low-cost actions first that fit "
-                    "the stated context and budget constraints before expanding scope."
-                )
-
-        for sug in review_suggestions:
-            if self._is_arabic(sug) == arabic:
-                candidate_recommendations.append(sug)
-
-        if findings_needing_evidence and source_quality["total_sources"] > 0:
-            if arabic:
-                candidate_recommendations.append(
-                    "تحقق من النقاط التي لم تجد تطابقًا مباشرًا في المصادر "
-                    "بالرجوع إلى مصادر أولية موثوقة."
-                )
-            else:
-                candidate_recommendations.append(
-                    "Verify claims that lacked direct source match against "
-                    "reliable primary sources."
-                )
-
-        if source_quality["all_sources_rss_only"]:
-            if arabic:
-                candidate_recommendations.append(
-                    "اجلب نصوص المقالات الكاملة للنقاط المحورية عند الحاجة "
-                    "إلى مستوى تحقق أعمق."
-                )
-            else:
-                candidate_recommendations.append(
-                    "Fetch full article pages for key claims when higher "
-                    "verification depth is needed."
-                )
-
-        if (findings or summary) and len(candidate_recommendations) < 2:
+        if is_flawed_or_incomplete:
             candidate_recommendations.extend(
                 self._build_domain_recommendations(
                     task_text=task_text,
@@ -692,8 +808,61 @@ class AnalystAgent:
                     summary=summary,
                     arabic=arabic,
                     has_sources=source_quality["total_sources"] > 0,
+                    is_flawed=True,
                 )
             )
+        else:
+            if constraints["has_budget_constraint"] or constraints["has_priority_focus"]:
+                if arabic:
+                    candidate_recommendations.append(
+                        "ابدأ بالخطوات عالية الأثر ومنخفضة التكلفة التي تناسب "
+                        "الميزانية والقيود المحددة قبل التوسع."
+                    )
+                else:
+                    candidate_recommendations.append(
+                        "Prioritize high-impact, low-cost actions first that fit "
+                        "the stated context and budget constraints before expanding scope."
+                    )
+
+            for sug in review_suggestions:
+                if self._has_arabic_chars(sug) == arabic:
+                    candidate_recommendations.append(sug)
+
+            if findings_needing_evidence and source_quality["total_sources"] > 0:
+                if arabic:
+                    candidate_recommendations.append(
+                        "تحقق من النقاط التي لم تجد تطابقًا مباشرًا في المصادر "
+                        "بالرجوع إلى مصادر أولية موثوقة."
+                    )
+                else:
+                    candidate_recommendations.append(
+                        "Verify claims that lacked direct source match against "
+                        "reliable primary sources."
+                    )
+
+            if source_quality["all_sources_rss_only"]:
+                if arabic:
+                    candidate_recommendations.append(
+                        "اجلب نصوص المقالات الكاملة للنقاط المحورية عند الحاجة "
+                        "إلى مستوى تحقق أعمق."
+                    )
+                else:
+                    candidate_recommendations.append(
+                        "Fetch full article pages for key claims when higher "
+                        "verification depth is needed."
+                    )
+
+            if (findings or summary) and len(candidate_recommendations) < 2:
+                candidate_recommendations.extend(
+                    self._build_domain_recommendations(
+                        task_text=task_text,
+                        findings=findings,
+                        summary=summary,
+                        arabic=arabic,
+                        has_sources=source_quality["total_sources"] > 0,
+                        is_flawed=False,
+                    )
+                )
 
         if not findings and not summary:
             candidate_recommendations.insert(
@@ -712,13 +881,28 @@ class AnalystAgent:
             constraints=constraints,
             has_findings_or_summary=has_content,
             has_gaps=has_real_gaps,
+            is_flawed_or_incomplete=is_flawed_or_incomplete,
         )
         recommendations = [entry["recommendation"] for entry in prioritized]
 
-        if summary:
+        if is_flawed_or_incomplete:
+            if arabic:
+                executive_summary = (
+                    f"النص المدخل «{task_text}» غير واضح أو ناقص أو غير معروف، "
+                    "ولا تتوفر نتائج بحث موثوقة لتحديد معنى أو تحليل دقيق."
+                )
+            else:
+                executive_summary = (
+                    f"The input '{task_text}' is unclear, incomplete, or unknown, "
+                    "and no reliable search results are available to determine its meaning."
+                )
+        elif summary and (self._has_arabic_chars(summary) == arabic):
             executive_summary = summary
         elif findings:
-            executive_summary = " ".join(findings[:3])
+            localized_findings = [f for f in findings if self._has_arabic_chars(f) == arabic]
+            executive_summary = " ".join((localized_findings or findings)[:3])
+        elif summary:
+            executive_summary = summary
         else:
             executive_summary = (
                 "لم يتم إنتاج مخرجات مهيكلة كافية؛ راجع السياق المتاح "
@@ -730,6 +914,10 @@ class AnalystAgent:
 
         score = review_result.get("score") if review_result else None
         approved = review_result.get("approved") if review_result else None
+        if is_flawed_or_incomplete:
+            approved = False
+            if isinstance(score, (int, float)) and not isinstance(score, bool):
+                score = min(int(score), 35)
 
         evidence_review_available = evidence_analysis["evidence_review_available"]
         all_sources_rss_only = source_quality["all_sources_rss_only"]
@@ -742,6 +930,20 @@ class AnalystAgent:
                 else "No substantive summary or findings were produced yet."
             )
             evidence_review_status = "insufficient_output"
+        elif is_flawed_or_incomplete:
+            confidence = "low"
+            confidence_basis = (
+                "المدخل غير مكتمل المعالم أو خاطئ أو يفتقر إلى نتائج بحث موثوقة، "
+                "لذلك تم ضبط مستوى الثقة على منخفض."
+                if arabic
+                else "The input is underspecified, flawed, incomplete, or lacks reliable search evidence, "
+                "so confidence is set to low."
+            )
+            evidence_review_status = (
+                "needs_evidence_review"
+                if findings_needing_evidence
+                else "not_available"
+            )
         elif findings_needing_evidence:
             confidence = "medium" if (score is None or score >= 50) else "low"
             confidence_basis = (
